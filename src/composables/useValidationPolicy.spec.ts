@@ -86,13 +86,25 @@ describe("useValidationPolicy", () => {
       expect(scenario.value).toBeNull();
     });
 
-    it("detects no scenario when minMarks=0 and no selections", () => {
+    it("detects blank vote when minMarks=0 and no selections", () => {
       const contest = makeContest({
         markingType: { ...getContest(["multi"]).markingType, minMarks: 0, maxMarks: 3 },
       });
       const pile = getSelectionPile([]);
       const { scenario } = useValidationPolicy(ref(contest), ref(pile), ref("ballot_page"));
+      expect(scenario.value).toBe("blank_vote");
+    });
+
+    it("detects no scenario for an explicit blank choice", () => {
+      const contest = makeContest();
+      const pile = { ...getSelectionPile([]), explicitBlank: true };
+      const { scenario, validationResults } = useValidationPolicy(
+        ref(contest),
+        ref(pile),
+        ref("ballot_page"),
+      );
       expect(scenario.value).toBeNull();
+      expect(validationResults.value).toEqual([]);
     });
   });
 
@@ -331,15 +343,114 @@ describe("useValidationPolicy", () => {
         markingType: { ...getContest(["multi"]).markingType, minMarks: 0, maxMarks: 3 },
       });
       const pile = getSelectionPile([]);
-      const { validationResults, isComplete, scenario } = useValidationPolicy(
+      const { validationResults, inlineResults, isComplete, scenario } = useValidationPolicy(
         ref(contest),
         ref(pile),
         ref("ballot_page"),
       );
 
-      expect(scenario.value).toBeNull();
+      expect(scenario.value).toBe("blank_vote");
       expect(isComplete.value).toBe(true);
+      expect(validationResults.value).toHaveLength(1);
+      expect(validationResults.value[0]).toMatchObject({
+        scenario: "blank_vote",
+        allowed: true,
+        warning: true,
+        blocked: false,
+      });
+      expect(inlineResults.value).toHaveLength(1);
+    });
+
+    it("produces no result when minMarks=0 and blank vote feedback disabled", () => {
+      const contest = makeContest({
+        markingType: { ...getContest(["multi"]).markingType, minMarks: 0, maxMarks: 3 },
+      });
+      const pile = getSelectionPile([]);
+      const { validationResults, isComplete } = useValidationPolicy(
+        ref(contest),
+        ref(pile),
+        ref("ballot_page"),
+      );
+
       expect(validationResults.value).toEqual([]);
+      expect(isComplete.value).toBe(true);
+    });
+
+    it("warns without blocking when minMarks=1 and blank submission is implicit", () => {
+      const policy = makePolicy({
+        blankVoteFeedback: {
+          enabled: true,
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+          inlineMessage: { en: "Blank vote?" },
+        },
+      });
+      const base = makeContest();
+      const contest = makeContest({
+        validationPolicy: policy,
+        markingType: { ...base.markingType, minMarks: 1, maxMarks: 1, blankSubmission: "implicit" },
+      });
+      const pile = getSelectionPile([]);
+      const { validationResults, inlineResults, isComplete } = useValidationPolicy(
+        ref(contest),
+        ref(pile),
+        ref("ballot_page"),
+      );
+
+      expect(isComplete.value).toBe(true);
+      expect(validationResults.value).toHaveLength(1);
+      expect(validationResults.value[0]).toMatchObject({
+        scenario: "blank_vote",
+        allowed: true,
+        warning: true,
+        blocked: false,
+        isRawMessage: true,
+        feedbackMessage: "Blank vote?",
+      });
+      expect(inlineResults.value).toHaveLength(1);
+    });
+
+    it("keeps both split results non-blocking for an implicit blank with on_screen_message_and_alert", () => {
+      const policy = makePolicy({
+        blankVoteFeedback: {
+          enabled: true,
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message_and_alert",
+        },
+      });
+      const base = makeContest();
+      const contest = makeContest({
+        validationPolicy: policy,
+        markingType: { ...base.markingType, minMarks: 1, maxMarks: 1, blankSubmission: "implicit" },
+      });
+      const pile = getSelectionPile([]);
+      const { validationResults, pendingAlerts, inlineResults } = useValidationPolicy(
+        ref(contest),
+        ref(pile),
+        ref("ballot_page"),
+      );
+
+      expect(validationResults.value).toHaveLength(2);
+      expect(validationResults.value.every((r) => !r.blocked && r.warning)).toBe(true);
+      expect(pendingAlerts.value).toHaveLength(1);
+      expect(inlineResults.value).toHaveLength(1);
+    });
+
+    it("keeps undervote_below_min blocking when minMarks=1, implicit blank and feedback disabled", () => {
+      const base = makeContest();
+      const contest = makeContest({
+        markingType: { ...base.markingType, minMarks: 1, maxMarks: 1, blankSubmission: "implicit" },
+      });
+      const pile = getSelectionPile([]);
+      const { validationResults } = useValidationPolicy(
+        ref(contest),
+        ref(pile),
+        ref("ballot_page"),
+      );
+
+      expect(validationResults.value).toHaveLength(1);
+      expect(validationResults.value[0].scenario).toBe("undervote_below_min");
+      expect(validationResults.value[0].blocked).toBe(true);
     });
 
     it("blocks when minMarks=1 and blank vote feedback enabled", () => {
