@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "@vue/test-utils";
+import { mount, flushPromises } from "@vue/test-utils";
 import { getContestSelection, getContest, getLiveResult } from "@/examples";
 import type { ContestContent, ContestSelection, VitestEmitted } from "@/types";
 import localI18n from "@/i18n";
@@ -792,5 +792,99 @@ describe("AVSplitHelper with an overvote policy", () => {
         behavior,
       );
     }
+  });
+});
+
+// AB#31233: an implicit-blank contest with blank vote feedback must warn the voter on screen while
+// still letting them abstain (Continue stays enabled through update:complete).
+describe("AVSplitHelper with blank vote feedback", () => {
+  const blankWarningContest = (): ContestContent => {
+    const contest = getContest([]);
+    return {
+      ...contest,
+      markingType: {
+        ...contest.markingType,
+        minMarks: 1,
+        maxMarks: 1,
+        maxPiles: 1,
+        blankSubmission: "implicit",
+      },
+      validationPolicy: {
+        blankVoteFeedback: {
+          enabled: true,
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+          inlineMessage: { en: "Blank vote?" },
+        },
+      },
+    };
+  };
+
+  // Mirrors the host's v-model: the contest selection the component emits is fed back as a prop.
+  const mountBlank = () => {
+    const wrapper = mount(AVSplitHelper, {
+      props: {
+        locale: "en" as const,
+        contest: blankWarningContest(),
+        contestSelection: { reference: "exampleContest", piles: [] },
+        weight: 1,
+        showSubmissionHelper: true,
+        // Deferred: the first emit happens while mounting, before `wrapper` exists.
+        "onUpdate:contestSelection": (contestSelection: ContestSelection) =>
+          queueMicrotask(() => wrapper.setProps({ contestSelection })),
+      },
+      global: {
+        components: {
+          AVBallot,
+          AVPileSummary,
+          AVSummaryOption,
+          AVSplitWizardHeader,
+          AVSplitWeightHelper,
+          AVSubmissionHelper,
+          AVBlankOption,
+          AVOption,
+          AVOptionCheckbox,
+          AVOptionSelect,
+          AVCollapser,
+          AVAnimatedTransition,
+          AVSearchBallot,
+          AVTooltip,
+          AVOptionLiveResults,
+          AVOptionCounter,
+        },
+        provide: { i18n: localI18n },
+        directives: { tooltip: () => {} },
+        stubs: { AVIcon: { template: "<span />" } },
+      },
+    });
+    return wrapper;
+  };
+
+  it("shows the blank-vote warning on an empty contest and still reports it complete", async () => {
+    const wrapper = mountBlank();
+    await flushPromises();
+
+    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").text()).to.eq(
+      "Blank vote?",
+    );
+    expect(wrapper.find("[data-test=submission-helper]").classes()).not.to.contain(
+      "bg-theme-danger",
+    );
+    expect(wrapper.emitted("update:complete")?.at(-1)?.[0]).to.eq(true);
+  });
+
+  it("hides the warning once an option is selected", async () => {
+    const wrapper = mountBlank();
+    await flushPromises();
+
+    wrapper.findComponent(AVBallot).vm.$emit("update:selectionPile", {
+      multiplier: 1,
+      optionSelections: [{ reference: "exampleOption1" }],
+      explicitBlank: false,
+    });
+    await flushPromises();
+
+    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
+    expect(wrapper.emitted("update:complete")?.at(-1)?.[0]).to.eq(true);
   });
 });

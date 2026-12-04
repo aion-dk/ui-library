@@ -170,3 +170,43 @@ export const PolicyWarningOnReviewPage = {
     activeScreen: "review_page",
   },
 };
+
+// Implicit-blank contest (or minMarks=0): the voter may abstain, so the blank vote only warns.
+export const BlankVoteWarning = {
+  render: Template,
+  args: {
+    minMarks: 1,
+    maxMarks: 1,
+    chosenCount: 0,
+    errors: [],
+    hasExclusiveOptions: false,
+    policyInlineResults: [
+      {
+        scenario: "blank_vote",
+        allowed: true,
+        warning: true,
+        blocked: false,
+        feedbackMessage: "warnings.blank_vote",
+        feedbackScreen: "ballot_page",
+        feedbackType: "on_screen_message",
+      },
+    ],
+    activeScreen: "ballot_page",
+  },
+};
+
+// The contest does not accept an empty selection, so the blank vote blocks.
+export const BlankVoteBlocked = {
+  render: Template,
+  args: {
+    ...BlankVoteWarning.args,
+    policyInlineResults: [
+      {
+        ...BlankVoteWarning.args.policyInlineResults[0],
+        allowed: false,
+        warning: false,
+        blocked: true,
+      },
+    ],
+  },
+};

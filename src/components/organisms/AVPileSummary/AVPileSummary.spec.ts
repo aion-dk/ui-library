@@ -325,6 +325,28 @@ describe("AVPileSummary in summary state", () => {
     expect(lastPendingAlerts(wrapper)).to.deep.eq([]);
   });
 
+  // AB#31233: a contest that accepts an empty pile as a blank vote only warns the voter.
+  it("styles an accepted blank vote as a warning and an unaccepted one as blocking", () => {
+    const contest = getContest([]);
+    for (const [blankSubmission, warning] of [
+      ["implicit", true],
+      ["active_choice", false],
+    ] as const) {
+      const wrapper = mountSummary(
+        {
+          ...contest,
+          markingType: { ...contest.markingType, minMarks: 1, maxMarks: 1, blankSubmission },
+          validationPolicy: getValidationPolicy("blank_vote_feedback"),
+        },
+        getSelectionPile([]),
+      );
+
+      const classes = feedback(wrapper).classes();
+      expect(classes.includes("bg-warning"), blankSubmission).to.eq(warning);
+      expect(classes.includes("bg-theme-danger"), blankSubmission).to.eq(!warning);
+    }
+  });
+
   // Regression: the watcher is lazy, so a summary mounted with an unchanged pile never
   // reported its review alerts to the host.
   it("reports pending alerts when mounted directly in summary state", () => {
