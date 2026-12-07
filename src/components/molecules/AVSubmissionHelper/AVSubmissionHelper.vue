@@ -98,11 +98,13 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       <AVIcon icon="chevron-down" />
       {{ t("js.components.AVSubmissionHelper.go_to_bottom") }}
     </button>
+    <!-- The neutral surface is an inverted panel that follows data-bs-theme (Colors.mdx), so the
+         white highlights below only belong on the danger surface; in dark mode that panel is light. -->
     <div
       class="p-3"
       :class="{
-        'bg-gray-700': !isDanger,
-        'text-white': !isDanger,
+        'bg-body-alt-90': !isDanger,
+        'text-body-alt': !isDanger,
         'bg-theme-danger': isDanger,
       }"
       data-test="submission-helper"
@@ -112,7 +114,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         v-if="voiceCredits"
         class="AVSubmissionHelper--quadratic"
         :class="{
-          'text-white': !errors.length,
+          'text-white': isDanger && !errors.length,
         }"
         data-test="submission-helper-quadratic"
       >
@@ -138,7 +140,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           :key="result.scenario"
           role="alert"
           :class="{
-            'text-white': result.warning || result.blocked,
+            'text-white': isDanger && (result.warning || result.blocked),
           }"
           data-test="submission-helper-policy-feedback"
         >

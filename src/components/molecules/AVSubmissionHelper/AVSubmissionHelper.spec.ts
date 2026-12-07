@@ -305,9 +305,13 @@ describe("AVSubmissionHelper with policy inline results", () => {
     const feedback = wrapper.find("[data-test=submission-helper-policy-feedback]");
     expect(feedback.text()).to.eq("Blank vote?");
     expect(feedback.attributes("role")).to.eq("alert");
+    // Inverted surface that follows data-bs-theme: the feedback text inherits the adaptive foreground
+    // instead of a fixed white that would be unreadable on the light dark-mode panel.
     const helper = wrapper.find("[data-test=submission-helper]").classes();
-    expect(helper).to.contain("bg-gray-700");
+    expect(helper).to.contain("bg-body-alt-90");
+    expect(helper).to.contain("text-body-alt");
     expect(helper).not.to.contain("bg-theme-danger");
+    expect(feedback.classes()).to.not.contain("text-white");
 
     await wrapper.setProps({ policyInlineResults: [] });
     expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
@@ -356,7 +360,8 @@ describe("AVSubmissionHelper with policy inline results", () => {
 
     expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
     const helper = wrapper.find("[data-test=submission-helper]").classes();
-    expect(helper).to.contain("bg-gray-700");
+    expect(helper).to.contain("bg-body-alt-90");
+    expect(helper).to.contain("text-body-alt");
     expect(helper).not.to.contain("bg-theme-danger");
 
     await wrapper.setProps({ errors: [], policyInlineResults: [] });
