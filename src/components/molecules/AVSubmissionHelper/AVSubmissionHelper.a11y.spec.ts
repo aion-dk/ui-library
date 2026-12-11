@@ -27,4 +27,23 @@ describe("AVSubmissionHelper accessibility", () => {
     });
     expect(result).toHaveNoViolations();
   });
+
+  it("has no violations with a blank-vote warning and nothing selected", async () => {
+    const result = await mountHelper({
+      chosenCount: 0,
+      policyInlineResults: [
+        {
+          scenario: "blank_vote",
+          allowed: true,
+          warning: true,
+          blocked: false,
+          feedbackMessage: "Blank vote?",
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+          isRawMessage: true,
+        },
+      ],
+    });
+    expect(result).toHaveNoViolations();
+  });
 });

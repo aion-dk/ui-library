@@ -43,7 +43,7 @@ function detectScenario(
   minMarks: number,
   maxMarks: number,
 ): ValidationScenario | null {
-  if (selectedCount === 0 && minMarks > 0) return "blank_vote";
+  if (selectedCount === 0) return "blank_vote";
   if (selectedCount > maxMarks) return "overvote";
   if (selectedCount > 0 && selectedCount < minMarks) return "undervote_below_min";
   if (selectedCount >= minMarks && selectedCount < maxMarks && selectedCount > 0)
@@ -51,7 +51,20 @@ function detectScenario(
   return null;
 }
 
-function handleBlankVote(policy: ValidationPolicy, minMarks: number): ValidationResult | null {
+/**
+ * True when the contest accepts an empty selection as a valid blank vote: either nothing is
+ * required (minMarks=0) or the SDK treats an empty pile as an implicit blank.
+ */
+export function acceptsImplicitBlank(contest: ContestContent): boolean {
+  const { minMarks, blankSubmission } = contest.markingType;
+  return minMarks === 0 || blankSubmission === "implicit";
+}
+
+function handleBlankVote(
+  policy: ValidationPolicy,
+  minMarks: number,
+  acceptsBlank: boolean,
+): ValidationResult | null {
   const blankPolicy: BlankVoteFeedbackPolicy = policy.blankVoteFeedback ?? {
     enabled: false,
     feedbackScreen: "ballot_page",
@@ -59,16 +72,21 @@ function handleBlankVote(policy: ValidationPolicy, minMarks: number): Validation
   };
 
   if (blankPolicy.enabled) {
+    // Blank vote feedback only notifies: whether the voter may proceed follows the contest's own
+    // marking rules, so an accepted blank is a warning and an unaccepted one stays blocking.
     return {
       scenario: "blank_vote",
-      allowed: false,
-      warning: false,
-      blocked: true,
+      allowed: acceptsBlank,
+      warning: acceptsBlank,
+      blocked: !acceptsBlank,
       feedbackMessage: "warnings.blank_vote",
       feedbackScreen: blankPolicy.feedbackScreen,
       feedbackType: blankPolicy.feedbackType,
     };
   }
+
+  // Nothing to report when no mark is required and the admin did not ask for blank feedback.
+  if (minMarks === 0) return null;
 
   const belowMinPolicy: UndervoteBelowMinPolicy = policy.undervoteBelowMin ?? {
     behavior: "do_not_allow",
@@ -120,6 +138,7 @@ function evaluateScenario(
   policy: ValidationPolicy,
   selectedCount: number,
   minMarks: number,
+  acceptsBlank = false,
 ): ValidationResult | null {
   switch (scenario) {
     case "undervote_between": {
@@ -160,7 +179,7 @@ function evaluateScenario(
     }
 
     case "blank_vote":
-      return handleBlankVote(policy, minMarks);
+      return handleBlankVote(policy, minMarks, acceptsBlank);
 
     case "overvote":
       return handleOvervote(policy);
@@ -281,7 +300,13 @@ export function useValidationPolicy(
   const validationResults = computed<ValidationResult[]>(() => {
     const s = scenario.value;
     if (s === null) return [];
-    const result = evaluateScenario(s, policy.value, selectedCount.value, minMarks.value);
+    const result = evaluateScenario(
+      s,
+      policy.value,
+      selectedCount.value,
+      minMarks.value,
+      acceptsImplicitBlank(resolveContest.value),
+    );
     if (!result) return [];
 
     if (result.scenario === "blank_vote" && blankPolicy.value) {

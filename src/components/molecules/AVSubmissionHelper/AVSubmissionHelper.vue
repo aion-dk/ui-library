@@ -64,6 +64,20 @@ const errorMessages = computed(() => {
   });
 });
 
+// Policy feedback normally waits for a first selection, so an untouched ballot stays quiet. A blank
+// vote is the exception: it only exists with nothing selected, so its message must show right away.
+const showPolicyFeedback = computed(
+  () =>
+    props.policyInlineResults.length > 0 &&
+    (props.chosenCount > 0 || props.policyInlineResults.some((r) => r.scenario === "blank_vote")),
+);
+
+const isDanger = computed(
+  () =>
+    (props.errors.length > 0 && props.chosenCount > 0) ||
+    (showPolicyFeedback.value && props.policyInlineResults.some((r) => r.blocked)),
+);
+
 const scrollToBottom = (): void =>
   document
     .querySelector("#ballot-action-buttons")
@@ -84,15 +98,14 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       <AVIcon icon="chevron-down" />
       {{ t("js.components.AVSubmissionHelper.go_to_bottom") }}
     </button>
+    <!-- The neutral surface is an inverted panel that follows data-bs-theme (Colors.mdx), so the
+         white highlights below only belong on the danger surface; in dark mode that panel is light. -->
     <div
       class="p-3"
       :class="{
-        'bg-gray-700':
-          (!errors.length && !policyInlineResults.some((r) => r.blocked)) || chosenCount === 0,
-        'text-white':
-          (!errors.length && !policyInlineResults.some((r) => r.blocked)) || chosenCount === 0,
-        'bg-theme-danger':
-          (errors.length > 0 || policyInlineResults.some((r) => r.blocked)) && chosenCount > 0,
+        'bg-body-alt-90': !isDanger,
+        'text-body-alt': !isDanger,
+        'bg-theme-danger': isDanger,
       }"
       data-test="submission-helper"
     >
@@ -101,7 +114,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         v-if="voiceCredits"
         class="AVSubmissionHelper--quadratic"
         :class="{
-          'text-white': !errors.length,
+          'text-white': isDanger && !errors.length,
         }"
         data-test="submission-helper-quadratic"
       >
@@ -121,13 +134,13 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           data-test="submission-helper-error"
         ></div>
       </div>
-      <div v-if="policyInlineResults.length > 0 && chosenCount > 0">
+      <div v-if="showPolicyFeedback">
         <div
           v-for="result in policyInlineResults"
           :key="result.scenario"
           role="alert"
           :class="{
-            'text-white': result.warning || result.blocked,
+            'text-white': isDanger && (result.warning || result.blocked),
           }"
           data-test="submission-helper-policy-feedback"
         >
@@ -141,10 +154,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           }}
         </div>
       </div>
-      <hr
-        v-if="errors.length > 0 || (policyInlineResults.length > 0 && chosenCount > 0)"
-        class="my-3"
-      />
+      <hr v-if="errors.length > 0 || showPolicyFeedback" class="my-3" />
 
       <div v-if="maxMarks > 1">
         <div class="d-block justify-content-between align-items-center">
