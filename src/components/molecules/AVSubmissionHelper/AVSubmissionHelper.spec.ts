@@ -259,18 +259,15 @@ describe("AVSubmissionHelper with policy inline results", () => {
     expect(wrapper.findAll("[data-test=submission-helper-policy-feedback]").length).to.eq(0);
   });
 
-  // Intentional: on the ballot page inline policy feedback waits for a selection, so the
-  // blank-vote message (only produced at zero selections) is not shown inline here. Blank votes
-  // are flagged by the alert on submit and inline on the review page (AVPileSummary).
-  it("renders raw policy messages verbatim, only once something is chosen", async () => {
+  it("renders raw policy messages verbatim", async () => {
     await wrapper.setProps({
-      chosenCount: 0,
+      chosenCount: 1,
       policyInlineResults: [
         {
-          scenario: "blank_vote",
-          allowed: false,
-          warning: false,
-          blocked: true,
+          scenario: "undervote_between",
+          allowed: true,
+          warning: true,
+          blocked: false,
           feedbackMessage: "A custom message written by the election administrator.",
           feedbackScreen: "ballot_page",
           feedbackType: "on_screen_message",
@@ -279,15 +276,95 @@ describe("AVSubmissionHelper with policy inline results", () => {
       ],
     });
 
-    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
-
-    await wrapper.setProps({ chosenCount: 1 });
-
     expect(wrapper.find("[data-test=submission-helper-policy-feedback]").text()).to.eq(
       "A custom message written by the election administrator.",
     );
 
+    await wrapper.setProps({ chosenCount: 0, policyInlineResults: [] });
+  });
+
+  // A blank vote only exists with nothing selected, so its message cannot wait for a selection.
+  it("shows a blank-vote warning with zero selections, on a neutral background", async () => {
+    await wrapper.setProps({
+      chosenCount: 0,
+      errors: [],
+      policyInlineResults: [
+        {
+          scenario: "blank_vote",
+          allowed: true,
+          warning: true,
+          blocked: false,
+          feedbackMessage: "Blank vote?",
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+          isRawMessage: true,
+        },
+      ],
+    });
+
+    const feedback = wrapper.find("[data-test=submission-helper-policy-feedback]");
+    expect(feedback.text()).to.eq("Blank vote?");
+    expect(feedback.attributes("role")).to.eq("alert");
+    // Inverted surface that follows data-bs-theme: the feedback text inherits the adaptive foreground
+    // instead of a fixed white that would be unreadable on the light dark-mode panel.
+    const helper = wrapper.find("[data-test=submission-helper]").classes();
+    expect(helper).to.contain("bg-body-alt-90");
+    expect(helper).to.contain("text-body-alt");
+    expect(helper).not.to.contain("bg-theme-danger");
+    expect(feedback.classes()).to.not.contain("text-white");
+
     await wrapper.setProps({ policyInlineResults: [] });
+    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
+  });
+
+  it("uses the danger background for a blocking blank vote with zero selections", async () => {
+    await wrapper.setProps({
+      chosenCount: 0,
+      errors: [],
+      policyInlineResults: [
+        {
+          scenario: "blank_vote",
+          allowed: false,
+          warning: false,
+          blocked: true,
+          feedbackMessage: "warnings.blank_vote",
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+        },
+      ],
+    });
+
+    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.true;
+    expect(wrapper.find("[data-test=submission-helper]").classes()).to.contain("bg-theme-danger");
+
+    await wrapper.setProps({ policyInlineResults: [] });
+  });
+
+  it("hides non-blank policy results and keeps a neutral background with zero selections", async () => {
+    await wrapper.setProps({
+      chosenCount: 0,
+      errors: [{ message: "too_few" }],
+      policyInlineResults: [
+        {
+          scenario: "undervote_below_min",
+          allowed: false,
+          warning: false,
+          blocked: true,
+          feedbackMessage: "errors.undervote_below_min",
+          feedbackScreen: "ballot_page",
+          feedbackType: "on_screen_message",
+          feedbackParams: { min_marks: 1 },
+        },
+      ],
+    });
+
+    expect(wrapper.find("[data-test=submission-helper-policy-feedback]").exists()).to.be.false;
+    const helper = wrapper.find("[data-test=submission-helper]").classes();
+    expect(helper).to.contain("bg-body-alt-90");
+    expect(helper).to.contain("text-body-alt");
+    expect(helper).not.to.contain("bg-theme-danger");
+
+    await wrapper.setProps({ errors: [], policyInlineResults: [] });
   });
 
   it("interpolates error params, localizing translatable ones", async () => {
