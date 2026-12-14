@@ -1,4 +1,7 @@
-# CLAUDE.md — @assemblyvoting/electa-ui
+# AGENTS.md — @assemblyvoting/electa-ui
+
+Project rules for every coding agent and reviewer (Claude Code reads it through the
+`CLAUDE.md` symlink).
 
 Vue 3 + Bootstrap 5.3 component library ("Electa UI") for Assembly Voting / Lumi election
 products. Published to npm; consumed by election-client, conference,

@@ -1,6 +1,6 @@
 # Project Guidelines
 
-> Companion docs: [CLAUDE.md](../CLAUDE.md) (extended rules incl. styling sharp edges and
+> Companion docs: [AGENTS.md](../AGENTS.md) (extended rules incl. styling sharp edges and
 > the release/branch model) and [doc/architecture.md](../doc/architecture.md) (the "why"
 > behind the build, styling, i18n, and release design). Step-by-step procedures live in
 > [.claude/skills/](../.claude/skills/). This file stays the quick style reference.

@@ -72,7 +72,7 @@ Untranslated components omit the composable, the `locale` prop, and the messages
 
 Template/style rules: Bootstrap utilities for layout; class names `AVFoo--modifier`;
 `data-test="kebab-case"` on anything a test will touch; `var(--bs-*)` tokens, never color
-literals (typo'd prefixes compile silently — see CLAUDE.md styling rules); RTL via logical
+literals (typo'd prefixes compile silently — see AGENTS.md styling rules); RTL via logical
 properties (`ms-*`, `margin-inline-start`), never `left/right`; do NOT `@import` any
 bootstrap scss inside this scoped file.
 
