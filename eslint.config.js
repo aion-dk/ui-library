@@ -2,6 +2,17 @@ import pluginVue from "eslint-plugin-vue";
 import vueTsEslintConfig from "@vue/eslint-config-typescript";
 import pluginVitest from "@vitest/eslint-plugin";
 import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
+import oxlint from "eslint-plugin-oxlint";
+import storybook from "eslint-plugin-storybook";
+
+// The plugin turns oxlint's ignorePatterns into global ESLint ignores; apply them only to
+// its rules-off entries instead, so ESLint still lints the files oxlint skips (specs, stories).
+const oxlintConfigs = oxlint.buildFromOxlintConfigFile("./.oxlintrc.json");
+const oxlintIgnores =
+  oxlintConfigs.find(({ name }) => name === "oxlint/oxlint-config-ignore-patterns")?.ignores ?? [];
+const oxlintRulesOff = oxlintConfigs
+  .filter(({ rules }) => rules)
+  .map((config) => ({ ...config, ignores: [...(config.ignores ?? []), ...oxlintIgnores] }));
 
 export default [
   {
@@ -22,6 +33,8 @@ export default [
     files: ["src/**/__tests__/*"],
   },
 
+  ...storybook.configs["flat/recommended"],
+
   skipFormatting,
 
   {
@@ -30,4 +43,7 @@ export default [
       "@typescript-eslint/no-unused-expressions": "off",
     },
   },
+
+  // Must stay last: turns off the ESLint rules oxlint already runs.
+  ...oxlintRulesOff,
 ];

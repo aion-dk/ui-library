@@ -128,7 +128,7 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 10. **Always prefer the body-opacity utilities for neutrals**, in this order:
     1. `text-body-{10..90}` / `bg-body-{10..90}` (and the `-alt-*` counterparts for
        inverted surfaces) from `_body_opacity.scss` — derived from `--bs-body-color-rgb`,
-       so they follow `data-bs-theme` *and* give 10% emphasis steps.
+       so they follow `data-bs-theme` _and_ give 10% emphasis steps.
     2. Plain Bootstrap body tokens (`text-body`, `bg-body`, `bg-body-tertiary`) when a
        coarse step is genuinely all you need.
     3. Never `text-muted` (deprecated in Bootstrap 5.3 — it's now just an alias for
@@ -188,9 +188,12 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   (`emptyOutDir: !isWatch` in `vite.config.ts`) — keep it that way.
 - Playwright is pinned in three places that must move together: `package.json`
   `resolutions`, and the CircleCI `mcr.microsoft.com/playwright:v<X>-noble` executor image.
-- Pre-commit (husky) runs `yarn format` over all of `src/` then lint-staged eslint.
-  oxlint runs only via `yarn lint`/CI — a clean commit can still fail CI lint.
-- Two lint-staged configs exist; the `package.json` one wins, `.lintstagedrc.json` is dead.
+- Pre-commit (husky) runs lint-staged (config in `package.json`) on staged files only:
+  oxlint, eslint and prettier, the same linters as `yarn lint` in CI.
+- ESLint only runs what oxlint can't (mainly Vue template rules): `eslint-plugin-oxlint` turns
+  off the rest, except in files oxlint ignores (specs, stories), which ESLint lints in full.
+  To silence an oxlint rule use `oxlint-disable-next-line <rule>`; `eslint --fix` deletes
+  `eslint-disable` comments for rules ESLint no longer runs.
 - The SCSS layer still uses `@import` (deprecated by Sass; deprecations silenced in
   `vite.config.ts`). A `@use` migration is pending — don't half-migrate single files.
 - `vue/max-props` is capped at 14 (oxlint). If a component needs more, its API is wrong —

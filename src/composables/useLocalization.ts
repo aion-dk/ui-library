@@ -60,7 +60,7 @@ interface Localization {
 export const useLocalization = (
   localeProp: () => SupportedLocale | null = (): null => null,
 ): Localization => {
-  /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+  /* oxlint-disable-next-line typescript/no-explicit-any */
   const i18n: any = inject("i18n", localI18n);
 
   const inheritedLocale = inject<ComputedRef<SupportedLocale> | null>(AV_LOCALE, null);

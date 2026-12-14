@@ -98,7 +98,12 @@ Done when every component has dark-mode coverage in CI, and every list-like comp
 
 ### 7. Accessibility lint as an error
 
-- `eslint-plugin-vuejs-accessibility` rules are downgraded to `warn` in `eslint.config.js`. Count the current warnings, fix them, then remove the downgrade so they fail lint. The Storybook axe gate stays as it is.
+Nothing lints accessibility in templates today: oxlint's a11y rules are JSX-only, and the axe checks in `test-storybook` only see what the stories render.
+
+- Add `eslint-plugin-vuejs-accessibility` (MIT, supports ESLint 10) and its `flat/recommended` config to `eslint.config.js`, with every rule set to `warn` at first.
+- Count the warnings, fix them, then remove the downgrade so they fail lint. The Storybook axe gate stays as it is.
+
+Done when a template accessibility error, such as an `<img>` without `alt`, fails `yarn lint`.
 
 ### 8. `CLAUDE.md` becomes `AGENTS.md`
 

@@ -1,12 +1,12 @@
 import { useEffect, useGlobals } from "storybook/preview-api";
 import type { Decorator } from "@storybook/vue3-vite";
 import { switchLocale } from "../src/i18n";
-import { computed, ref, watch } from "vue";
+import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
 
 const sbLocale = ref<Locale>("en");
 
 const decorators: Decorator[] = [
-  (story, context) => {
+  (story, context): ReturnType<Decorator> => {
     const [{ locale }] = useGlobals();
 
     useEffect(() => {
@@ -16,7 +16,7 @@ const decorators: Decorator[] = [
     return {
       template: `<div ref="element" :data-bs-theme="colorMode"><story /></div>`,
       components: { story },
-      setup() {
+      setup(): { element: Ref<string>; colorMode: ComputedRef<"dark" | "light"> } {
         const element = ref("");
         const colorMode = computed(() =>
           context.globals.backgrounds?.value === "dark" ? "dark" : "light",
