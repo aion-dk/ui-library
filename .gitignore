@@ -42,3 +42,5 @@ App.vue
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+*.tsbuildinfo

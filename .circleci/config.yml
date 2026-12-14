@@ -1,7 +1,7 @@
 version: 2.1
 orbs:
-  node: circleci/node@7.2.1
-  docker: assemblyvoting/docker@1.6.4
+  node: circleci/node@7.3.0
+  docker: assemblyvoting/docker@1.8.0
 executors:
   playwright:
     docker:
@@ -70,12 +70,25 @@ jobs:
             echo "npm $(npm --version)"
             export NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')
             package_version=$(jq -r '.version' package.json)
-            if echo "${package_version}" | grep -E "alpha|beta" > /dev/null; then
-              prerelease=$(echo "${package_version}" | grep -E -o "alpha|beta")
-              echo "Publishing prerelease with tag ${prerelease} to NPM"
-              npm publish --tag ${prerelease}
+            if [ "${CIRCLE_TAG}" != "v${package_version}" ]; then
+              echo "Tag ${CIRCLE_TAG} does not match package.json version ${package_version}"
+              exit 1
+            fi
+            # Dist-tag = first pre-release identifier: 6.2.0-beta.1 -> beta,
+            # 5.9.0-sprintname.0 -> sprintname, 5.3.13-hotfix.1 -> hotfix.
+            prerelease=$(echo "${package_version}" | sed -nE 's/^[0-9]+\.[0-9]+\.[0-9]+-([0-9A-Za-z-]+).*$/\1/p')
+            if [ -n "${prerelease}" ]; then
+              echo "Publishing prerelease ${package_version} with tag ${prerelease} to NPM"
+              npm publish --tag "${prerelease}"
             else
-              echo "Publishing release with to NPM"
+              # Release versions go to `latest` and may only come from main.
+              git fetch origin main
+              if ! git merge-base --is-ancestor "${CIRCLE_SHA1}" origin/main; then
+                echo "Release versions (X.Y.Z) can only be published from main."
+                echo "Use a pre-release version (X.Y.Z-<name>.N) to publish from a branch."
+                exit 1
+              fi
+              echo "Publishing release ${package_version} to NPM"
               npm publish
             fi
 workflows:

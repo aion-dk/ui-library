@@ -42,6 +42,14 @@
     "typescript/explicit-function-return-type": "error",
     "unicorn/no-array-for-each": "warn",
     "unicorn/no-array-reduce": "warn",
-  }
+  },
+  "overrides": [
+    {
+      // Node CLI scripts run in CI; printing is their output.
+      "files": ["scripts/**"],
+      "env": { "node": true },
+      "rules": { "eslint/no-console": "off" },
+    },
+  ],
 }
 

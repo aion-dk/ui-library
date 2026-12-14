@@ -151,20 +151,28 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   WCAG AA. Exceptions require a justified rule-disable in `.storybook/parameters.ts`
   or story-level `parameters` (see `AVIcon.stories.ts` for the pattern).
 
-## Release & branches (tribal knowledge — nothing automated)
+## Release & branches
 
-- **Versioning is manual**: bump `package.json` version inside the feature PR.
+- **Two kinds of version**: releases `X.Y.Z` are published **only from main** and go to
+  npm `latest`. Pre-releases `X.Y.Z-<name>.N` (`-beta.0`, `-sprintname.0`, `-hotfix.1`, ...)
+  are published from any other branch and go to the dist-tag `<name>` (the first
+  pre-release identifier: `6.2.0-beta.1` → `--tag beta`).
+- **PRs into main are checked** by the `version-check` GitHub Action
+  (`scripts/check-version.mjs`):
+  - a pre-release version never merges into main, no exceptions;
+  - a PR that changes `src/` (stories, specs and `App.vue` excluded) or runtime
+    dependencies must bump the version above main's, to one not yet on npm.
+  - Exempt from the bump (not from the pre-release rule): dependabot PRs, and PRs with the
+    `skip-version` label or `[skip version]` in the title — give the reason in the PR.
 - **Publishing is tag-driven**: after merge, push a `vX.Y.Z` git tag that exactly matches
   `package.json`. The tag triggers the CircleCI `publish` job (only after lint/test/build,
-  license check, and Playwright all pass). `prepublishOnly` rebuilds, so the publish is
-  always from a fresh build.
-- **Dist-tag routing**: on `main`, a version containing `alpha`/`beta` publishes to that
-  npm dist-tag; plain versions go to `latest`. The `SPRINT/ontario` branch carries a
-  generalized script (commit `8c3e225`) that routes **any** `-suffix` (e.g.
-  `5.7.2-ontario` → `--tag ontario`) — expect it on main after the next sync.
-- **Branch strategy**: `main` = stable line. `SPRINT/ontario` = long-lived customer branch,
-  version-suffixed `-ontario`, periodically synced **from** main ("Sync ontario with main"
-  PRs) — never the other direction without review. `v*-hotfix*` branches patch old lines.
+  license check, and Playwright all pass). The job fails if the tag doesn't match
+  `package.json`, or if a release version's commit isn't on main. `prepublishOnly`
+  rebuilds, so the publish is always from a fresh build.
+- **Branch strategy**: `main` = stable line. `SPRINT/sprintname` = long-lived customer branch,
+  version-suffixed `-sprintname`, periodically synced **from** main ("Sync sprintname with main"
+  PRs) — never the other direction without review. `v*-hotfix*` branches patch old lines
+  and publish as `X.Y.Z-hotfix.N`.
 - **License gate**: any new dependency with a license not already permitted in
   `doc/dependency_decisions.yml` fails the `docker/license-checker` job. Add a decision
   entry (license_finder format) in the same PR.
