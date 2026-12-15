@@ -76,8 +76,15 @@ statements 80 / branches 70 over `src/components/**` + `src/helpers/**` (exclusi
   would stay in the admin language while content translated. Only entry-point components
   need `:locale`; it reaches children via `provide`, so don't hand-forward it.
 - Translation keys: `t("js.components.AVFoo.snake_case_key")`; HTML-bearing strings get
-  an `_html` suffix. Messages files must cover **all 20 locales** in `SUPPORTED_LOCALES`
-  (ar ca cy da de en es fi fr is it ja ko nl pl pt ro ru sv zh).
+  an `_html` suffix. Messages files must cover **every locale** in `SUPPORTED_LOCALES`
+  (from `@assemblyvoting/types`). These files are only used locally (Storybook, tests,
+  playground). In production the translations come from the host app: in most cases from
+  conference's translations endpoint (`js.components.*` keys in conference's
+  `config/locales/frontend/js.<locale>.yml`); some apps ship their own, such as
+  rustee-app (`src/locales/<locale>.yml`). So no translator ever fills these files in.
+  Whenever you add or change a key, write the translation in every locale yourself: never
+  leave it empty or in English. `src/i18n/messages.spec.ts` fails on a missing locale, a
+  key that differs from `en`, an empty value or an unregistered messages file.
 - Styles: external file linked as `<style scoped lang="scss" src="./AVFoo.scss" />`;
   class names `AVFoo--modifier`; layout via Bootstrap utilities in the template, SCSS only
   for what utilities can't express.

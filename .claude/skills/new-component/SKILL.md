@@ -40,11 +40,11 @@ import { useLocalization } from "@/composables/useLocalization";
 const props = defineProps({
   someProp: {
     type: String as PropType<SomeUnion>,
-    default: "value",           // runtime object form; NEVER withDefaults / defineProps<T>()
+    default: "value", // runtime object form; NEVER withDefaults / defineProps<T>()
   },
   locale: {
     type: String as PropType<SupportedLocale>,
-    default: null,              // only for translated components
+    default: null, // only for translated components
   },
 });
 
@@ -78,7 +78,7 @@ bootstrap scss inside this scoped file.
 
 ### `AVFoo.messages.ts` (translated components)
 
-All 20 locales, alphabetical: ar ca cy da de en es fi fr is it ja ko nl pl pt ro ru sv zh.
+Every locale in `SUPPORTED_LOCALES`, alphabetical, each translated (never empty or English).
 snake_case keys; `_html` suffix if the string carries markup.
 
 ```ts
@@ -177,16 +177,16 @@ justified exclusion in `vitest.config.ts`.
 
 ## 2. Wire it up (the part everyone forgets)
 
-| # | File | What |
-|---|------|------|
-| 1 | `src/components/index.ts` | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
-| 2 | `src/index.ts` — import list | add `AVFoo` under the right section comment |
-| 3 | `src/index.ts` — `install()` | `app.component("AVFoo", AVFoo);` |
-| 4 | `src/index.ts` — named exports | add `AVFoo` to the final `export { ... }` block |
-| 5 | `src/i18n/LocalMessages.ts` | translated only: import messages + add to the `components` object |
-| 6 | `src/types/components.ts` | only if `.types.ts` exists: re-export in the right section |
-| 7 | `src/constants/components.ts` | only if new option arrays: `as const` array under `// AVFoo` |
-| 8 | `.storybook/preview.ts` | only if other components' stories render AVFoo as a child |
+| #   | File                           | What                                                                                                    |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| 1   | `src/components/index.ts`      | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
+| 2   | `src/index.ts` — import list   | add `AVFoo` under the right section comment                                                             |
+| 3   | `src/index.ts` — `install()`   | `app.component("AVFoo", AVFoo);`                                                                        |
+| 4   | `src/index.ts` — named exports | add `AVFoo` to the final `export { ... }` block                                                         |
+| 5   | `src/i18n/LocalMessages.ts`    | translated only: import messages + add to the `components` object                                       |
+| 6   | `src/types/components.ts`      | only if `.types.ts` exists: re-export in the right section                                              |
+| 7   | `src/constants/components.ts`  | only if new option arrays: `as const` array under `// AVFoo`                                            |
+| 8   | `.storybook/preview.ts`        | only if other components' stories render AVFoo as a child                                               |
 
 Spots 2–4 are all in `src/index.ts`; missing any one leaves the component working in some
 consumers and broken in others.
