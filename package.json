@@ -37,7 +37,7 @@
     "prepare": "husky",
     "precommit": "yarn lint",
     "prepublishOnly": "yarn build",
-    "test-storybook": "vitest run --project=storybook"
+    "test-storybook": "vitest run --project=storybook --project=storybook-dark"
   },
   "dependencies": {
     "@assemblyvoting/js-client": "^7.1.3",

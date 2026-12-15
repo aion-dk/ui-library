@@ -36,6 +36,7 @@ const { t } = useLocalization(() => props.locale);
   <div
     v-show="checked"
     class="AVOptionSelect"
+    :role="optionAriaLabel ? 'img' : undefined"
     :aria-label="optionAriaLabel"
     data-test="option-select"
   >

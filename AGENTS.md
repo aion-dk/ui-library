@@ -20,7 +20,7 @@ yarn dev                    # playground (src/App.vue) — hack freely, NEVER co
 yarn storybook              # Storybook dev on :6006
 yarn test                   # unit tests, watch mode (jsdom)
 yarn test-coverage          # unit tests + coverage — CI gate
-yarn test-storybook         # every story rendered in headless Chromium + axe a11y — CI gate
+yarn test-storybook         # every story in headless Chromium + axe, light and dark — CI gate
 yarn lint                   # oxlint, eslint, then stylelint, all --fix
 yarn build                  # type-check (vue-tsc) + vite lib build → dist/
 yarn build-storybook        # already sets NODE_OPTIONS=--max_old_space_size=8096; raw `storybook build` OOMs
@@ -188,9 +188,12 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   (import from `@/i18n`), real children in `global.components`, stub `AVIcon` as
   `{ template: "<span />" }` and the FloatingVue directive as `tooltip: () => {}`.
 - **Storybook** (`yarn test-storybook`): every story is smoke-rendered in Chromium with
-  axe checks at `test: "error"` — an a11y violation fails CI. Components must meet
+  axe checks at `test: "error"`, twice: in light mode (`storybook` project) and in dark
+  mode (`storybook-dark`). An a11y violation in either fails CI. Components must meet
   WCAG AA. Exceptions require a justified rule-disable in `.storybook/parameters.ts`
-  or story-level `parameters` (see `AVIcon.stories.ts` for the pattern).
+  or story-level `parameters` (see `AVIcon.stories.ts` for the pattern). Never give a
+  disabled rule a `selector`: axe then limits the rule to that selector instead of
+  skipping it, so it ends up off everywhere. To skip elements, use `context.exclude`.
 
 ## Release & branches
 

@@ -11,6 +11,9 @@
 }
 
 [data-bs-theme="dark"] {
+  --av-theme-background: #c4a4ec;
+  --av-theme-text: black;
+  --av-theme-rgb: 196, 164, 236;
   --av-theme-secondary: #3b2652;
   --av-theme-secondary-text: white;
 }
