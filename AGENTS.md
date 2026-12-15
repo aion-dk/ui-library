@@ -85,6 +85,22 @@ statements 80 / branches 70 over `src/components/**` + `src/helpers/**` (exclusi
   Whenever you add or change a key, write the translation in every locale yourself: never
   leave it empty or in English. `src/i18n/messages.spec.ts` fails on a missing locale, a
   key that differs from `en`, an empty value or an unregistered messages file.
+- Untranslated text in component templates fails lint, through two rules in
+  `eslint.config.js`: `vue/no-bare-strings-in-template` (plain text and static attributes
+  such as `aria-label="..."`) and `@intlify/vue-i18n/no-raw-text` (string literals inside
+  `{{ }}`, such as `{{ ok ? "Yes" : "No" }}`). Text made only of punctuation is allowed.
+  - If a new symbol trips them (say `±`), add it to the `ignorePattern` in
+    `eslint.config.js` instead of adding a disable comment on that line.
+  - A disable comment is only for text no voter ever sees (Storybook-only content). Name
+    the rule and give a reason after `--`. When the text starts on the comment's own line,
+    `disable-next-line` doesn't apply; use an `eslint-disable` / `eslint-enable` pair (see
+    `AVResourceSection.vue`).
+  - Punctuation that is part of a sentence or depends on the locale belongs in the
+    translation, not the template: French writes `50 %` and `Statut :`.
+  - **Reviewers:** lint can't see text that reaches the template any other way. Check for
+    untranslated strings in bound attributes (`:title="'Close'"`, ``:aria-label="`...`"``),
+    in values returned by methods and computed properties, in props passed to child
+    components, and in messages built in `<script>` (toasts, errors, `alert`).
 - Styles: external file linked as `<style scoped lang="scss" src="./AVFoo.scss" />`;
   class names `AVFoo--modifier`; layout via Bootstrap utilities in the template, SCSS only
   for what utilities can't express.

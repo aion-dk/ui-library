@@ -385,9 +385,9 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                   class="bg-black text-white text-center p-4"
                   style="width: 100%; height: 100%; min-height: 400px"
                 >
-                  <!-- eslint-disable vue/no-bare-strings-in-template -- Storybook only, never shown to voters -->
+                  <!-- eslint-disable vue/no-bare-strings-in-template, @intlify/vue-i18n/no-raw-text -- Storybook only, never shown to voters -->
                   Video not available in Storybook.
-                  <!-- eslint-enable vue/no-bare-strings-in-template -->
+                  <!-- eslint-enable vue/no-bare-strings-in-template, @intlify/vue-i18n/no-raw-text -->
                 </div>
                 <iframe
                   v-else

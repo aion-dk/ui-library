@@ -4,6 +4,7 @@ import pluginVitest from "@vitest/eslint-plugin";
 import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
 import oxlint from "eslint-plugin-oxlint";
 import storybook from "eslint-plugin-storybook";
+import vueI18n from "@intlify/eslint-plugin-vue-i18n";
 
 // The plugin turns oxlint's ignorePatterns into global ESLint ignores; apply them only to
 // its rules-off entries instead, so ESLint still lints the files oxlint skips (specs, stories).
@@ -46,8 +47,10 @@ export default [
 
   {
     files: ["src/components/**/*.vue"],
+    plugins: { "@intlify/vue-i18n": vueI18n },
     rules: {
       "vue/no-bare-strings-in-template": "error",
+      "@intlify/vue-i18n/no-raw-text": ["error", { ignorePattern: "^[-#:()&/%+,.!?|*\\s]*$" }],
     },
   },
 
