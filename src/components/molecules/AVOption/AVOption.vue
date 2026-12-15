@@ -413,7 +413,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <div
           class="position-absolute pointer-events-none"
           :class="{
-            'bg-ballot': !invalid,
+            'AVOption--credit-usage': !invalid,
             'bg-theme-danger': invalid,
           }"
           :style="`${usageOnBackground}; ${backgroundHeight}; opacity: 0.1;`"
@@ -588,7 +588,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                   ></textarea>
                   <div
                     class="small"
-                    :class="writeInInvalid ? 'text-theme-danger' : 'text-muted'"
+                    :class="writeInInvalid ? 'text-theme-danger' : 'text-body-70'"
                     data-test="space-counter"
                   >
                     {{ `${writeInSize} / ${option.writeIn?.maxSize}` }}
@@ -615,9 +615,9 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
               v-else-if="votesAllowedPerOption >= 1 && contest.mode !== 'gallery'"
               :ref="`crossesFor${option.reference}`"
               :class="{
-                'AVOption--multivote-aside hstack gap-2 justify-content-end bg-secondary':
+                'AVOption--multivote-aside hstack gap-2 justify-content-end bg-body-alt-10':
                   votesAllowedPerOption <= 5 && votesAllowedPerOption !== 1,
-                'AVOption--multivote-footer hstack gap-2 flex-wrap justify-content-end border-top bg-secondary':
+                'AVOption--multivote-footer hstack gap-2 flex-wrap justify-content-end border-top bg-body-alt-10':
                   votesAllowedPerOption > 5,
                 'AVOption--singlevote': votesAllowedPerOption === 1,
               }"

@@ -35,7 +35,7 @@ const { t } = useLocalization(() => props.locale);
 <template>
   <div
     v-show="checked"
-    class="text-white AVOptionSelect"
+    class="AVOptionSelect"
     :aria-label="optionAriaLabel"
     data-test="option-select"
   >
@@ -44,7 +44,7 @@ const { t } = useLocalization(() => props.locale);
       v-else
       width="26"
       height="26"
-      stroke="white"
+      stroke="currentColor"
       stroke-width="0.25rem"
       aria-hidden="true"
       data-test="check"

@@ -157,7 +157,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 <template>
   <div v-if="activeState === 'summary'" class="d-grid flex-grow-1">
     <header
-      class="bg-secondary hstack gap-2 px-3 py-2 position-relative"
+      class="bg-body-alt-10 hstack gap-2 px-3 py-2 position-relative"
       data-test="pile-summary-header"
     >
       <button
@@ -227,10 +227,10 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       }"
     >
       <header
-        class="hstack justify-content-between gap-2 py-2 px-3 mb-0 rounded-0 btn btn-secondary border-0 border-bottom position-relative"
+        class="hstack justify-content-between gap-2 py-2 px-3 mb-0 rounded-0 btn bg-body-alt-10 border-0 border-bottom position-relative"
         data-test="pile-summary-header"
       >
-        <div class="hstack gap-2 text-dark">
+        <div class="hstack gap-2">
           <button
             type="button"
             class="btn btn-link btn-sm stretched-link"
@@ -252,7 +252,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         </span>
       </header>
 
-      <div class="bg-white p-3" data-test="pile-summary-body">
+      <div class="bg-body p-3" data-test="pile-summary-body">
         <p v-if="blankSelected" class="mb-0">
           {{ t("js.components.AVPileSummary.blank") }}
         </p>
@@ -267,7 +267,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           }}
           <span v-if="!!getWriteInOption(option.reference)">
             -
-            <span class="text-muted badge text-bg-secondary">
+            <span class="badge bg-body-alt-10 text-body-70">
               <AVIcon icon="signature" />
               {{ t("js.components.AVSummaryOption.write_in") }}
             </span>
@@ -277,7 +277,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <p
           v-if="remainingOptions > 0"
           role="button"
-          class="mb-0 text-dark"
+          class="mb-0"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = true"
         >
@@ -290,7 +290,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <p
           v-if="showAllOptions"
           role="button"
-          class="mb-0 text-dark"
+          class="mb-0"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = false"
         >

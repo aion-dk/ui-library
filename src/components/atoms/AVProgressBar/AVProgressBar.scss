@@ -3,6 +3,8 @@
 }
 
 .AVProgressBar--percentage {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- white text on the brand and success fills; dark mode overrides it below */
+  color: var(--bs-white);
   width: 3rem;
   transition: all 1000ms ease-in-out;
   font-weight: 600;
@@ -11,4 +13,14 @@
 
 .AVProgressBar--filling {
   transition: all 1000ms ease-in-out;
+}
+
+.AVProgressBar--in-progress {
+  background-color: var(--bs-brand-dark);
+
+  // Same light navy tint as the dark-mode links ($link-color-dark).
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-link-color);
+    color: var(--bs-body-bg);
+  }
 }

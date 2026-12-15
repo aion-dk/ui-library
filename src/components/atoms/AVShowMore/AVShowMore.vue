@@ -52,7 +52,7 @@ const { t } = useLocalization(() => props.locale);
   </div>
   <button
     v-if="!displayAll"
-    class="w-100 bg-white border-0 p-3 small text-decoration-underline"
+    class="w-100 bg-body text-body border-0 p-3 small text-decoration-underline"
     :aria-expanded="displayFullContent || isOpened"
     :aria-controls="id"
     @click="isOpened = !isOpened"

@@ -27,6 +27,8 @@
 }
 
 .AVOptionCheckbox {
+  --av-ballot-mark: var(--bs-ballot);
+
   background-color: var(--bs-body-bg);
   cursor: pointer;
   display: grid;
@@ -36,6 +38,10 @@
   place-content: center;
   width: 1.875rem;
   height: 1.875rem;
+
+  [data-bs-theme="dark"] & {
+    --av-ballot-mark: var(--bs-body-color);
+  }
 
   &.AVOptionCheckbox--disabled {
     &:not(.AVOptionCheckbox--checked) {
@@ -49,8 +55,8 @@
   }
 
   &.AVOptionCheckbox--checked {
-    background-color: var(--bs-ballot);
-    border-color: var(--bs-ballot);
+    background-color: var(--av-ballot-mark);
+    border-color: var(--av-ballot-mark);
 
     &.AVOptionCheckbox--error {
       background-color: var(--av-theme-danger-background);

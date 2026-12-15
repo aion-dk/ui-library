@@ -64,7 +64,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     data-test="result-option"
   >
     <div
-      class="hstack justify-content-between w-100"
+      class="hstack justify-content-between gap-3 w-100"
       v-tooltip="
         getMeaningfulLabel(
           option as unknown as IterableObject,
@@ -73,7 +73,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         )
       "
     >
-      <div class="hstack gap-3 overflow-hidden text-nowrap">
+      <div class="hstack flex-grow-1 gap-3 overflow-hidden text-nowrap">
         <img
           v-if="option.imageUrl"
           :src="option.imageUrl"
@@ -91,7 +91,10 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           }}
         </span>
       </div>
-      <div class="vstack align-items-end justify-content-center gap-1" data-test="result-results">
+      <div
+        class="vstack flex-grow-0 flex-shrink-0 align-items-end justify-content-center gap-1"
+        data-test="result-results"
+      >
         <p class="mb-0">{{ truncatedVotes }}</p>
         <p v-if="!hidePercentage" class="mb-0">{{ optionPercent }}%</p>
       </div>

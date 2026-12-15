@@ -24,9 +24,9 @@ Prefer them over the alternatives:
 Every step is generated from `--bs-body-color-rgb`, which Bootstrap redefines under `data-bs-theme`, so the same class resolves differently per mode. In light mode `--bs-body-color-rgb` is `33, 37, 41` (near-black) while `--bs-body-color-alt-rgb` is `222, 226, 230` (near-white); in dark mode the two swap. The `-alt-*` family is therefore built from the **opposite** mode's colour, which is what makes it useful for inverted surfaces.
 
 - `.text-body-10` … `.text-body-90` — the current mode's body colour at 10–90%. Use for text emphasis: `text-body-70` for muted copy, `text-body-90` for near-full strength.
-- `.bg-body-10` … `.bg-body-90` — the _opposite_ mode's body colour at 10–90%. Use for subtle surfaces that follow the mode: table headers, cards, wells.
+- `.bg-body-10` … `.bg-body-90` — the _opposite_ mode's body colour at 10–90%. In dark mode that is close to the page background, so these barely show: don't use them for a surface that must stand out.
 - `.text-body-alt-10` … `.text-body-alt-90` — the _opposite_ mode's body colour. Use for text sitting on an inverted surface.
-- `.bg-body-alt-10` … `.bg-body-alt-90` — the current mode's body colour. Use for deliberately inverted surfaces.
+- `.bg-body-alt-10` … `.bg-body-alt-90` — the current mode's body colour. Low steps (`bg-body-alt-10`, `-20`) are the subtle grey surfaces that show in both modes: table headers, cards, badges, wells. High steps are deliberately inverted surfaces.
 - `.text-body-alt` / `.bg-body-alt` — full-strength inverted text colour and background.
 - `.text-body-secondary-alt` / `.bg-body-secondary-alt` / `.text-body-tertiary-alt` / `.bg-body-tertiary-alt` — inverted equivalents of Bootstrap's secondary and tertiary tokens.
 
@@ -68,14 +68,14 @@ The swatches below are the **light mode** resolutions; in dark mode the two ramp
   />
 </ColorPalette>
 
-The rule of thumb is to keep a surface and its text in the same family. On a normal surface pair `bg-body-*` with `text-body-*`; on an inverted one pair `bg-body-alt-*` with `text-body-alt-*`:
+On a subtle surface (`bg-body-alt-10`, `-20`) keep the normal `text-body-*` text; on a strongly inverted one (`bg-body-alt-70` and up) switch to `text-body-alt-*`:
 
 <Source
   language="html"
   dark
   format={false}
-  code={`<!-- follows the colour mode: light grey header in light mode, dark grey in dark mode -->
-<thead class="bg-body-80 border-bottom">
+  code={`<!-- subtle grey header that shows in both modes -->
+<thead class="bg-body-alt-10 border-bottom">
   <tr><th class="text-body">Candidate</th></tr>
 </thead>
 

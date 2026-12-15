@@ -105,7 +105,7 @@ const { t } = useLocalization(() => props.locale);
       >
         <div
           :id="`option_${optionReference}_dropdown`"
-          class="hstack gap-2 text-dark"
+          class="hstack gap-2 text-body"
           aria-hidden="true"
           data-test="option-expander"
         >
@@ -129,7 +129,7 @@ const { t } = useLocalization(() => props.locale);
           class="badge"
           :class="{
             'bg-theme-danger': invalid,
-            'bg-dark': !invalid,
+            'AVCollapser--selected-badge': !invalid,
           }"
           data-test="option-child-selected"
         >

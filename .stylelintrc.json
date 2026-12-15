@@ -21,10 +21,15 @@
         "color-named": "never",
         "declaration-property-value-disallowed-list": [
           {
-            "/.*/": ["/var\\(\\s*(?!--)/", "/--bs-gray-/", "/(?:rgba?|hsla?)\\(\\s*[\\d.]/"]
+            "/.*/": [
+              "/var\\(\\s*(?!--)/",
+              "/--bs-gray-/",
+              "/--bs-(?:light|dark|white|black)(?![-\\w])/",
+              "/(?:rgba?|hsla?)\\(\\s*[\\d.]/"
+            ]
           },
           {
-            "message": "Use var(--bs-*) tokens: no literal rgb()/hsl() colours, no --bs-gray-* (use the body-opacity tokens), and var() must reference a --custom-property"
+            "message": "Use var(--bs-*) tokens that follow the colour mode: no literal rgb()/hsl() colours, no --bs-gray-* or --bs-light/dark/white/black (use the body-opacity or body tokens), and var() must reference a --custom-property"
           }
         ]
       }

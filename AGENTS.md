@@ -124,9 +124,11 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 3. Use `var(--bs-*)` tokens, not literal colors, and check the prefix character by
    character: `var(bg-gray-300)` compiles fine and renders nothing (commit `1760437`).
    Stylelint (`.stylelintrc.json`) enforces this in component SCSS: no hex, named or
-   numeric `rgb()`/`hsl()` colours, no `--bs-gray-*`, and `var()` must name a `--`
-   property. A token inside `rgb()` is fine, e.g. `rgb(var(--bs-black-rgb), 0.1)` for a
-   shadow. Keep the comma form: the `--bs-*-rgb` variables hold comma triplets, so
+   numeric `rgb()`/`hsl()` colours, no `--bs-gray-*` or `--bs-light/dark/white/black`
+   (they ignore dark mode), and `var()` must name a `--` property. A token inside
+   `rgb()` is fine, e.g. `rgb(var(--bs-black-rgb), 0.1)` for a shadow. A deliberate
+   fixed colour (text on a coloured fill) takes a `stylelint-disable-next-line` with the
+   reason. Keep the comma form: the `--bs-*-rgb` variables hold comma triplets, so
    `rgb(var(--bs-black-rgb) / 10%)` is invalid CSS.
 4. `--av-theme-*` variables are the host app's contract — the library only consumes them.
    `src/bootstrap/mock.scss` mocks them for Storybook/dev and must never ship.
@@ -145,7 +147,7 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 9. Dark mode is Bootstrap-native (`$enable-dark-mode`, `$color-mode-type: data`): the host
    app sets `data-bs-theme="dark"` on an ancestor and components inherit it. Components
    **never** take a `theme` prop and never branch on one in the template — paint with
-   body tokens (`text-body`, `text-body-70`, `bg-body-80`, from `_body_opacity.scss`) and
+   body tokens (`text-body`, `text-body-70`, `bg-body-alt-10`, from `_body_opacity.scss`) and
    put anything that needs a real dark-mode override behind a `[data-bs-theme="dark"]`
    selector in the component's SCSS or in `_dark_mode.scss`. `AVVerticalStep` and
    `AVAnimatedMenuButton` still carry the legacy `theme` prop (`Theme` from
@@ -156,7 +158,10 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 10. **Always prefer the body-opacity utilities for neutrals**, in this order:
     1. `text-body-{10..90}` / `bg-body-{10..90}` (and the `-alt-*` counterparts for
        inverted surfaces) from `_body_opacity.scss` — derived from `--bs-body-color-rgb`,
-       so they follow `data-bs-theme` _and_ give 10% emphasis steps.
+       so they follow `data-bs-theme` _and_ give 10% emphasis steps. `bg-body-*` is the
+       opposite mode's body colour, so in dark mode it nearly matches the page: for a grey
+       surface that must stand out in both modes (badges, panels, the old `bg-secondary`)
+       use `bg-body-alt-*`, e.g. `bg-body-alt-10`.
     2. Plain Bootstrap body tokens (`text-body`, `bg-body`, `bg-body-tertiary`) when a
        coarse step is genuinely all you need.
     3. Never `text-muted` (deprecated in Bootstrap 5.3 — it's now just an alias for
@@ -166,10 +171,14 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
        utilities either. `bg-secondary`/`text-secondary` resolve to the brand `$secondary`
        (`#eeeeee`), a fixed light grey that stays light in dark mode; `--bs-gray-*` is a
        frozen palette. `text-body-secondary` does adapt, but it's one coarse step with no
-       emphasis control, so reach for `text-body-70` instead. Replacing exactly these
-       (`text-gray-800` → `text-body`, `bg-secondary` → `bg-body-80`) is what the dark-mode
-       migration consisted of — don't reintroduce them. `text-muted` still survives in
-       `AVOption`, `AVSummaryOption` and `AVPileSummary`; migrate when touched.
+       emphasis control, so reach for `text-body-70` instead.
+    5. Not `text-dark`, `bg-white`, `bg-light` or `bg-dark` either: fixed colours that
+       don't follow the mode. Use `text-body`, `bg-body`, `bg-body-tertiary` or
+       `bg-body-alt-*`.
+
+    In component templates, `vue/no-restricted-class` fails lint on all of these. For a
+    deliberate fixed colour (e.g. a white card on a coloured hero), disable it on that line
+    with a reason.
 
 ## Testing
 

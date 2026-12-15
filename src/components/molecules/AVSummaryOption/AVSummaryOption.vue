@@ -244,7 +244,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <div v-if="Boolean(writeIn)" class="pt-2" data-test="write-in-section">
           <hr class="m-0 me-4" />
           <div class="hstack mt-3 gap-2">
-            <div class="text-muted badge text-bg-secondary" data-test="write-in-badge">
+            <div class="badge bg-body-alt-10 text-body-70" data-test="write-in-badge">
               <AVIcon icon="signature" /> {{ t("js.components.AVSummaryOption.write_in") }}
             </div>
             <span>{{ writeIn }}</span>
@@ -271,7 +271,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <!-- IF MULTIVOTE -->
     <div
       v-if="useFooter"
-      class="card-footer bg-light d-flex gap-2 justify-content-end py-3 flex-wrap"
+      class="card-footer bg-body-alt-10 d-flex gap-2 justify-content-end py-3 flex-wrap"
     >
       <div
         v-for="groupIndex in optionGroups"

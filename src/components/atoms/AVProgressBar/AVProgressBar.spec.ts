@@ -34,7 +34,7 @@ describe("AVProgressBar", () => {
     );
 
     expect(wrapper.html()).to.not.contain("bg-success");
-    expect(wrapper.html()).to.contain("bg-brand-dark");
+    expect(wrapper.html()).to.contain("AVProgressBar--in-progress");
     expect(wrapper.html()).to.contain('style="width: 37%;"');
   });
 

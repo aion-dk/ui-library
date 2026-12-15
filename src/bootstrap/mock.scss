@@ -10,6 +10,11 @@
   --av-darker: #27272a;
 }
 
+[data-bs-theme="dark"] {
+  --av-theme-secondary: #3b2652;
+  --av-theme-secondary-text: white;
+}
+
 .btn-theme {
   --bs-btn-color: var(--av-theme-text) !important;
   --bs-btn-bg: var(--av-theme-background) !important;

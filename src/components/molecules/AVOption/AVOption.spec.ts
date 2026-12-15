@@ -324,7 +324,7 @@ describe("AVOption", () => {
     expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain(
       "AVOption--singlevote",
     );
-    expect(wrapper.find("[data-test=option-multivote]").classes()).to.not.contain("bg-secondary");
+    expect(wrapper.find("[data-test=option-multivote]").classes()).to.not.contain("bg-body-alt-10");
 
     await wrapper.setProps({
       contest: getContest(["multiple_votes_sm"]),
@@ -337,7 +337,7 @@ describe("AVOption", () => {
     expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain(
       "AVOption--multivote-aside",
     );
-    expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain("bg-secondary");
+    expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain("bg-body-alt-10");
 
     await wrapper.find("[data-test=option-section]").trigger("click");
     expect((wrapper.emitted().checked as VitestEmitted)[1][0].reference).to.eq("exampleOption1");

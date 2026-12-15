@@ -18,9 +18,6 @@ const meta: Meta<typeof AVOptionSelect> = {
       options: SUPPORTED_LOCALES,
     },
   },
-  globals: {
-    backgrounds: { value: "dark" },
-  },
 };
 
 export default meta;
@@ -30,7 +27,8 @@ const Template = (args: Meta) => ({
   setup() {
     return { args };
   },
-  template: '<AVOptionSelect v-bind="args" />',
+  template:
+    '<div class="hstack justify-content-center align-items-center p-1 bg-body-alt" style="width: 50px; height: 50px;"><AVOptionSelect v-bind="args" /></div>',
 });
 
 export const Unchecked = {

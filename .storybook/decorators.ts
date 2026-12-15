@@ -14,7 +14,7 @@ const decorators: Decorator[] = [
     }, [locale]);
 
     return {
-      template: `<div ref="element" :data-bs-theme="colorMode"><story /></div>`,
+      template: `<div ref="element" :data-bs-theme="colorMode" class="text-body"><story /></div>`,
       components: { story },
       setup(): { element: Ref<string>; colorMode: ComputedRef<"dark" | "light"> } {
         const element = ref("");

@@ -79,7 +79,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 <template>
   <div class="table-responsive">
     <table class="table border" id="dhondt_summary_table" data-test="table">
-      <thead class="bg-body-80 border-bottom">
+      <thead class="bg-body-alt-10 border-bottom">
         <tr>
           <th>
             {{ t("js.components.AVDhondtAPSummary.header.title") }}

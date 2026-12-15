@@ -189,7 +189,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             h5: card,
             'mb-0': card && !subtitle,
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
           }"
           data-test="heading-title"
         >
@@ -204,7 +204,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             h6: card,
             'mb-0': card,
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
           }"
           data-test="heading-subtitle"
         >
@@ -217,7 +217,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
           class="gap-2"
           :class="{
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
             'd-flex flex-column flex-md-row': groups?.surplus && !groupsOpened,
             vstack: groups?.surplus && groupsOpened,
             'mb-3': groups?.remaining.length,
@@ -248,7 +248,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             class="small w-fit cursor-pointer"
             :class="{
               'AVResourceSection--header-text': !forceLightTheme,
-              'text-gray-800': forceLightTheme,
+              'text-body': forceLightTheme,
             }"
             style="font-size: 14px"
             @click="toggleGroups"
@@ -280,7 +280,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             v-else
             :class="{
               'AVResourceSection--header-text': !forceLightTheme,
-              'text-gray-800': forceLightTheme,
+              'text-body': forceLightTheme,
             }"
           >
             <AVIcon icon="certificate" />

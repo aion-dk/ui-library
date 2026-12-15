@@ -166,13 +166,13 @@ const { t } = useLocalization(() => props.locale);
           v-if="orderedRecommendations.length >= summaryRecommenders && !isOpen"
           class="vstack gap-3"
         >
-          <p class="hstack gap-1 text-dark mb-0" data-test="recommendation-summary">
+          <p class="hstack gap-1 text-body mb-0" data-test="recommendation-summary">
             <AVIcon icon="user-check" class="align-self-start py-1" />
             {{ previewRecommendations.short }}
           </p>
         </div>
 
-        <div class="hstack gap-2 text-dark align-self-end" data-test="list-collapse">
+        <div class="hstack gap-2 text-body-70 align-self-end" data-test="list-collapse">
           <span class="small text-nowrap">
             {{
               isOpen
@@ -201,7 +201,7 @@ const { t } = useLocalization(() => props.locale);
         <p
           v-for="recommendation in orderedRecommendations"
           :key="`recommendation_${recommendation.id}`"
-          class="hstack gap-1 text-dark mb-0 cursor-help"
+          class="hstack gap-1 text-body mb-0 cursor-help"
           data-test="recommendation"
           v-tooltip="recommendation.label"
         >
@@ -221,7 +221,7 @@ const { t } = useLocalization(() => props.locale);
     class="AVRecommendationList--header d-flex flex-column flex-sm-row"
   >
     <div class="vstack gap-3">
-      <p class="hstack gap-1 text-dark mb-0" data-test="recommendation-summary">
+      <p class="hstack gap-1 text-body mb-0" data-test="recommendation-summary">
         <AVIcon icon="user-check" class="align-self-start py-1" />
         {{ previewRecommendations.short }}
       </p>
@@ -235,7 +235,7 @@ const { t } = useLocalization(() => props.locale);
     class="AVRecommendationList--header d-flex flex-column flex-sm-row"
   >
     <div class="vstack gap-3">
-      <p class="hstack gap-1 text-dark mb-0" data-test="recommendation-summary">
+      <p class="hstack gap-1 text-body mb-0" data-test="recommendation-summary">
         <AVIcon icon="user-check" class="align-self-start py-1" />
         {{
           t(`js.components.AVRecommendationList.${resourceType}.public_count_text`, {
@@ -251,7 +251,7 @@ const { t } = useLocalization(() => props.locale);
     class="AVRecommendationList--header d-flex flex-column flex-sm-row"
   >
     <div class="vstack gap-3">
-      <p class="hstack gap-1 text-dark mb-0" data-test="recommendation-summary">
+      <p class="hstack gap-1 text-body mb-0" data-test="recommendation-summary">
         <AVIcon icon="user-check" class="align-self-start py-1" />
         {{ t(`js.components.AVRecommendationList.${resourceType}.no_recommendations`) }}
       </p>

@@ -279,7 +279,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <!-- WEIGHT -->
     <div
       v-if="!contest.disregardVoterWeight && weight"
-      class="hstack justify-content-end py-1 text-gray-700 small"
+      class="hstack justify-content-end py-1 text-body-80 small"
       data-test="ballot-voter-weight"
     >
       <span>{{ t("js.components.AVBallot.your_vote_weight", { weight }) }}</span>

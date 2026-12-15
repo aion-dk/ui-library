@@ -230,7 +230,7 @@ export const CollapsableWithChildren = {
   render: Template,
 
   args: {
-    option: getOption(["selectable", "children"], 1),
+    option: getOption(["selectable", "children"], 2),
     selections: [],
     contest: getContest(["children_options", "collapsable"]),
     invalid: false,

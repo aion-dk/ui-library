@@ -78,7 +78,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           id="ranked_summary_table"
           data-test="table"
         >
-          <thead class="AVInstantRunoffSummary--heading bg-body-80 border-bottom">
+          <thead class="AVInstantRunoffSummary--heading bg-body-alt-10 border-bottom">
             <tr>
               <th>
                 {{ t("js.components.AVInstantRunoffSummary.header.candidate") }}

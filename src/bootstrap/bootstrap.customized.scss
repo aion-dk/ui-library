@@ -103,6 +103,9 @@ $custom-file-text: (
 // Boostrap variable overrides
 $card-border-radius: 0 !default;
 
+// Bootstrap's 40% tint of our near-black $primary is unreadable on dark backgrounds.
+$link-color-dark: tint-color($primary, 70%) !default;
+
 @import "../../node_modules/bootstrap/scss/variables";
 
 $utilities: () !default;

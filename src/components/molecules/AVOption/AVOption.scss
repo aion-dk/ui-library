@@ -110,3 +110,11 @@
     outline: transparent solid 1rem;
   }
 }
+
+.AVOption--credit-usage {
+  background-color: var(--bs-ballot);
+
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-body-color);
+  }
+}

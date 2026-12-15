@@ -51,6 +51,20 @@ export default [
     rules: {
       "vue/no-bare-strings-in-template": "error",
       "@intlify/vue-i18n/no-raw-text": ["error", { ignorePattern: "^[-#:()&/%+,.!?|*\\s]*$" }],
+      // Fixed colours that ignore dark mode: use text-body-* / bg-body-* (AGENTS.md, styling rule 10).
+      "vue/no-restricted-class": [
+        "error",
+        "text-muted",
+        "/^text-gray-\\d+$/",
+        "/^bg-gray-\\d+$/",
+        "bg-secondary",
+        "text-secondary",
+        "text-bg-secondary",
+        "text-dark",
+        "bg-white",
+        "bg-light",
+        "bg-dark",
+      ],
     },
   },
 

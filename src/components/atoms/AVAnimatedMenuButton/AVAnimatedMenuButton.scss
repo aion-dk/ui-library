@@ -44,6 +44,7 @@
 }
 
 .AVAnimatedMenuButton--icon-dark > * {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- legacy theme="dark" always sits on a dark surface; remove with AB#31421 */
   background-color: var(--bs-white);
 }
 

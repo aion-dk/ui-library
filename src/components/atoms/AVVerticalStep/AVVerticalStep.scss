@@ -147,6 +147,7 @@
   }
 
   .AVVerticalStep--step-active {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- legacy theme="dark" always sits on a dark surface; remove with AB#31421 */
     background-color: var(--bs-white);
   }
 
@@ -154,7 +155,7 @@
     background-color: rgb(var(--bs-white-rgb), 0.7);
   }
 
-  .AVVerticalStep--icon {
+  .AVVerticalStep--step {
     color: var(--bs-brand-dark);
   }
 
@@ -163,6 +164,7 @@
   }
 
   .AVVerticalStep--text-active {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- legacy theme="dark" always sits on a dark surface; remove with AB#31421 */
     color: var(--bs-white);
   }
 
@@ -181,30 +183,21 @@
   }
 
   .AVVerticalStep--step-default {
-    background-color: var(--bs-white);
+    background-color: var(--bs-body-bg);
     border: solid var(--bs-body-color-30) 1px;
-
-    .AVVerticalStep--icon {
-      color: var(--bs-body-color-90);
-    }
+    color: var(--bs-body-color-90);
   }
 
   .AVVerticalStep--step-active {
     background-color: var(--bs-body-color-90);
     border: solid var(--bs-body-color-90) 1px;
-
-    .AVVerticalStep--icon {
-      color: var(--bs-white);
-    }
+    color: var(--bs-body-bg);
   }
 
   .AVVerticalStep--step-done {
     background-color: var(--bs-body-color-10);
     border: solid var(--bs-body-color-30) 1px;
-
-    .AVVerticalStep--icon {
-      color: var(--bs-body-color-60);
-    }
+    color: var(--bs-body-color-60);
   }
 
   .AVVerticalStep--text-default {
