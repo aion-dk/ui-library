@@ -181,7 +181,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
   >
     <!-- ANCESTRY (NORMAL) -->
     <div v-if="ancestryTitles && !galleryMode" class="AVSummaryOption--ancestry card-header small">
-      <div aria-label="breadcrumb">
+      <div :aria-label="t('js.components.AVSummaryOption.aria_label.breadcrumb')">
         <ol class="breadcrumb mb-0" data-test="summary-option-ancestry">
           <li
             v-for="(title, index) in ancestryTitles"

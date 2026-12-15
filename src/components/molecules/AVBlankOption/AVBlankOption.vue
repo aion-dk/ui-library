@@ -64,6 +64,8 @@ onMounted(() => {
 onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
 
 const { t } = useLocalization(() => props.locale);
+
+const optionReference = "blank";
 </script>
 
 <template>
@@ -90,10 +92,10 @@ const { t } = useLocalization(() => props.locale);
         <h5 id="option_blank_title" class="AVBlankOption--title m-0">
           {{ t("js.components.AVBlankOption.title") }}
         </h5>
-        <span id="option_blank_handle" class="visually-hidden">blank</span>
+        <span id="option_blank_handle" class="visually-hidden">{{ optionReference }}</span>
         <div class="p-1">
           <AVOptionCheckbox
-            option-reference="blank"
+            :option-reference="optionReference"
             :rank="null"
             :checked="checked"
             :exclusive-error="error"
@@ -106,7 +108,7 @@ const { t } = useLocalization(() => props.locale);
         </div>
         <AVOptionLiveResults
           v-if="partialResults && (observerMode || disabled)"
-          option-reference="blank"
+          :option-reference="optionReference"
           :partial-results="partialResults"
           mode="internal"
           :show-percentage="partialResults.showPercentage"
@@ -116,7 +118,7 @@ const { t } = useLocalization(() => props.locale);
 
     <AVOptionLiveResults
       v-if="!disabled && partialResults && !observerMode"
-      option-reference="blank"
+      :option-reference="optionReference"
       :partial-results="partialResults"
       mode="external"
       :show-percentage="partialResults.showPercentage"

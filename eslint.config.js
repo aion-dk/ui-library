@@ -44,6 +44,13 @@ export default [
     },
   },
 
+  {
+    files: ["src/components/**/*.vue"],
+    rules: {
+      "vue/no-bare-strings-in-template": "error",
+    },
+  },
+
   // Must stay last: turns off the ESLint rules oxlint already runs.
   ...oxlintRulesOff,
 ];
