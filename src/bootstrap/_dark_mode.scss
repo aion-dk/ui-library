@@ -47,7 +47,7 @@
 
   @each $color, $value in $theme-colors {
     .bg-#{$color}-faded {
-      background-color: rgba(var(--bs-#{$color}-rgb), 0.1) !important;
+      background-color: rgb(var(--bs-#{$color}-rgb), 0.1) !important;
     }
   }
 

@@ -5,7 +5,7 @@
 }
 
 .AVOption {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 1px rgb(var(--bs-black-rgb), 0.1);
 }
 
 .AVOption--disabled {
@@ -103,8 +103,9 @@
 
 @keyframes grow-in-highlight {
   from {
-    outline: var(--bs-gray-600) solid 0;
+    outline: var(--bs-body-color-60) solid 0;
   }
+
   to {
     outline: transparent solid 1rem;
   }

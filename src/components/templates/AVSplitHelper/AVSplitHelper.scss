@@ -25,8 +25,8 @@
     box-shadow 0.15s ease-in-out;
 
   &:hover {
-    background-color: var(--bs-gray-200) !important;
-    box-shadow: 0rem 0rem 1rem 1px rgba(0, 0, 0, 0.05);
+    background-color: var(--bs-body-color-10) !important;
+    box-shadow: 0 0 1rem 1px rgb(var(--bs-black-rgb), 0.05);
   }
 }
 

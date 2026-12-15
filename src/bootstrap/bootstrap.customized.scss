@@ -1,3 +1,4 @@
+/* stylelint-disable scss/no-global-function-names, no-invalid-position-at-import-rule -- this file still uses @import, whose order is load-bearing; fix with the pending @use migration */
 @import "@fontsource/open-sans/300";
 @import "@fontsource/open-sans/300-italic";
 @import "@fontsource/open-sans/400";
@@ -8,14 +9,12 @@
 @import "@fontsource/open-sans/700-italic";
 @import "@fontsource/open-sans/800";
 @import "@fontsource/open-sans/800-italic";
-
 @import "@fontsource/pt-mono";
 @import "@fontsource/rubik";
 
 $font-family-base: "Open Sans", sans-serif;
 $font-rubik: "Rubik", sans-serif;
 $font-mono: "PT Mono", monospace;
-
 $enable-caret: true !default;
 $enable-rounded: true !default;
 $enable-shadows: false !default;
@@ -32,7 +31,6 @@ $enable-validation-icons: true !default;
 $enable-negative-margins: true;
 $enable-deprecation-messages: true !default;
 $enable-important-utilities: true !default;
-
 $enable-dark-mode: true !default;
 $color-mode-type: data !default; // `data` or `media-query`
 
@@ -51,7 +49,7 @@ $grid-breakpoints: (
 @import "../../node_modules/bootstrap/scss/functions";
 
 $primary: #00203e; // LUMI's Midnight blue
-$secondary: #eeeeee; // LUMI's Mist grey
+$secondary: #eee; // LUMI's Mist grey
 $brand-dark: #061128; // LUMI's Oxford blue
 $accent: #f39200; // LUMI's Golden bell orange
 $dark: #26425c;
@@ -62,13 +60,13 @@ $primary-30: #99a6b2;
 $primary-50: #738594;
 $primary-70: #4d6378;
 $primary-90: #26425c;
+
 // For now these colors will mantain AV's blue because orange looks weird and we didn't get guidance on how are they planning to apply it (plus this will be revisited on the future from their side).
 $accent-10: #acb6f6;
 $accent-30: #8291f2;
 $accent-50: #596ded;
 $accent-70: #2f48e9;
 $accent-90: #1226aa;
-
 $custom-colors: (
   "brand-dark": $brand-dark,
   "accent": $accent,
@@ -84,7 +82,6 @@ $custom-colors: (
   "accent-70": $accent-70,
   "accent-90": $accent-90,
 );
-
 $custom-file-text: (
   ar: "تصفح",
   ca: "Navega",
@@ -151,9 +148,11 @@ $theme-colors: map-merge($theme-colors, $custom-colors);
     0% {
       box-shadow: 0 0 0 0 rgba($value, 0.5);
     }
+
     50% {
       box-shadow: 0 0 0 4px rgba($value, 0.3);
     }
+
     100% {
       box-shadow: 0 0 0 7px #0000;
     }

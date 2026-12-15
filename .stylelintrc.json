@@ -1,0 +1,33 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": "^[A-Za-z][A-Za-z0-9]*(?:[-_]{1,2}[A-Za-z0-9]+)*$",
+    "selector-id-pattern": "^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$",
+    "no-empty-source": null,
+    "declaration-property-value-disallowed-list": [
+      {
+        "/.*/": ["/var\\(\\s*(?!--)/"]
+      },
+      {
+        "message": "var() must reference a custom property starting with \"--\""
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/**/*.scss"],
+      "rules": {
+        "color-no-hex": true,
+        "color-named": "never",
+        "declaration-property-value-disallowed-list": [
+          {
+            "/.*/": ["/var\\(\\s*(?!--)/", "/--bs-gray-/", "/(?:rgba?|hsla?)\\(\\s*[\\d.]/"]
+          },
+          {
+            "message": "Use var(--bs-*) tokens: no literal rgb()/hsl() colours, no --bs-gray-* (use the body-opacity tokens), and var() must reference a --custom-property"
+          }
+        ]
+      }
+    }
+  ]
+}

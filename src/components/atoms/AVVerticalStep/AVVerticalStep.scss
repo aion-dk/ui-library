@@ -129,21 +129,21 @@
 
 .AVVerticalStep--dark {
   .AVVerticalStep--line {
-    background-color: var(--bs-gray-500);
+    background-color: rgb(var(--bs-white-rgb), 0.7);
   }
 
   .AVVerticalStep--link-container:hover > .AVVerticalStep--step-default {
-    background-color: var(--bs-gray-300);
+    background-color: rgb(var(--bs-white-rgb), 0.9);
   }
 
   .AVVerticalStep--link-container:hover
     > .AVVerticalStep--text:not(.AVVerticalStep--text-link-active)
     > * {
-    color: var(--bs-gray-300);
+    color: rgb(var(--bs-white-rgb), 0.9);
   }
 
   .AVVerticalStep--step-default {
-    background-color: var(--bs-gray-400);
+    background-color: rgb(var(--bs-white-rgb), 0.8);
   }
 
   .AVVerticalStep--step-active {
@@ -151,7 +151,7 @@
   }
 
   .AVVerticalStep--step-done {
-    background-color: var(--bs-gray-500);
+    background-color: rgb(var(--bs-white-rgb), 0.7);
   }
 
   .AVVerticalStep--icon {
@@ -159,7 +159,7 @@
   }
 
   .AVVerticalStep--text-default {
-    color: var(--bs-gray-400);
+    color: rgb(var(--bs-white-rgb), 0.8);
   }
 
   .AVVerticalStep--text-active {
@@ -167,7 +167,7 @@
   }
 
   .AVVerticalStep--text-done {
-    color: var(--bs-gray-500);
+    color: rgb(var(--bs-white-rgb), 0.7);
   }
 
   .AVVerticalStep--in-progress {
@@ -177,21 +177,21 @@
 
 .AVVerticalStep--light {
   .AVVerticalStep--line {
-    background-color: var(--bs-gray-600);
+    background-color: var(--bs-body-color-60);
   }
 
   .AVVerticalStep--step-default {
     background-color: var(--bs-white);
-    border: solid var(--bs-gray-500) 1px;
+    border: solid var(--bs-body-color-30) 1px;
 
     .AVVerticalStep--icon {
-      color: var(--bs-gray-800);
+      color: var(--bs-body-color-90);
     }
   }
 
   .AVVerticalStep--step-active {
-    background-color: var(--bs-gray-800);
-    border: solid var(--bs-gray-800) 1px;
+    background-color: var(--bs-body-color-90);
+    border: solid var(--bs-body-color-90) 1px;
 
     .AVVerticalStep--icon {
       color: var(--bs-white);
@@ -199,24 +199,24 @@
   }
 
   .AVVerticalStep--step-done {
-    background-color: var(--bs-gray-300);
-    border: solid var(--bs-gray-500) 1px;
+    background-color: var(--bs-body-color-10);
+    border: solid var(--bs-body-color-30) 1px;
 
     .AVVerticalStep--icon {
-      color: var(--bs-gray-600);
+      color: var(--bs-body-color-60);
     }
   }
 
   .AVVerticalStep--text-default {
-    color: var(--bs-gray-600);
+    color: var(--bs-body-color-60);
   }
 
   .AVVerticalStep--text-active {
-    color: var(--bs-gray-900);
+    color: var(--bs-body-color);
   }
 
   .AVVerticalStep--text-done {
-    color: var(--bs-gray-600);
+    color: var(--bs-body-color-60);
   }
 
   .AVVerticalStep--in-progress {

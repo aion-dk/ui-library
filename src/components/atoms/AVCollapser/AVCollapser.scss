@@ -1,10 +1,10 @@
 .AVCollapser {
   cursor: pointer;
   transition: all 300ms ease-in-out;
-  box-shadow: 0 0 0 0.125rem rgb(82 88 93 / 0%);
+  box-shadow: 0 0 0 0.125rem transparent;
 
   &:hover {
-    box-shadow: 0 0 0 0.125rem rgb(82 88 93 / 50%);
+    box-shadow: 0 0 0 0.125rem var(--bs-body-color-40);
   }
 }
 
@@ -13,7 +13,7 @@
 }
 
 .AVCollapser-collapse-btn:hover {
-  background-color: var(--bs-gray-200);
+  background-color: var(--bs-body-color-10);
 }
 
 .AVCollapser--expander-icon {

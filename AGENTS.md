@@ -20,7 +20,7 @@ yarn storybook              # Storybook dev on :6006
 yarn test                   # unit tests, watch mode (jsdom)
 yarn test-coverage          # unit tests + coverage — CI gate
 yarn test-storybook         # every story rendered in headless Chromium + axe a11y — CI gate
-yarn lint                   # oxlint then eslint, both --fix
+yarn lint                   # oxlint, eslint, then stylelint, all --fix
 yarn build                  # type-check (vue-tsc) + vite lib build → dist/
 yarn build-storybook        # already sets NODE_OPTIONS=--max_old_space_size=8096; raw `storybook build` OOMs
 ```
@@ -123,6 +123,11 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
    `bundledDependencies: ["bootstrap"]` exists).
 3. Use `var(--bs-*)` tokens, not literal colors, and check the prefix character by
    character: `var(bg-gray-300)` compiles fine and renders nothing (commit `1760437`).
+   Stylelint (`.stylelintrc.json`) enforces this in component SCSS: no hex, named or
+   numeric `rgb()`/`hsl()` colours, no `--bs-gray-*`, and `var()` must name a `--`
+   property. A token inside `rgb()` is fine, e.g. `rgb(var(--bs-black-rgb), 0.1)` for a
+   shadow. Keep the comma form: the `--bs-*-rgb` variables hold comma triplets, so
+   `rgb(var(--bs-black-rgb) / 10%)` is invalid CSS.
 4. `--av-theme-*` variables are the host app's contract — the library only consumes them.
    `src/bootstrap/mock.scss` mocks them for Storybook/dev and must never ship.
 5. Fonts are self-hosted `@fontsource` only — election clients must not call third-party
@@ -205,6 +210,13 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 
 ## Pitfalls
 
+- The library's compiled CSS targets the oldest browsers conference supports
+  (`build.cssTarget` in `vite.config.ts`, copied from conference's `browsers.json`), so the
+  minifier writes `min-width` media queries and adds the vendor prefixes those browsers
+  need. Don't hand-write vendor prefixes, and update the target when `browsers.json` changes.
+- `bootstrap.customized.scss` disables two stylelint rules at the top
+  (`scss/no-global-function-names`, `no-invalid-position-at-import-rule`). Both go away
+  with the pending `@use` migration, not before.
 - `src/App.vue` is a playground. Use it, never commit changes to it.
 - In devbox, consuming apps bind-mount this repo's `dist/` directly into their
   `node_modules`. `vite build --watch` deliberately does NOT empty `dist/`

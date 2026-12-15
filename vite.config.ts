@@ -104,6 +104,9 @@ export default defineConfig((env: ConfigEnv) => {
       chunkSizeWarningLimit: 2000,
       minify: true,
       cssMinify: true,
+      // Oldest browsers conference supports (its browsers.json). Without this the CSS minifier
+      // emits syntax they ignore, e.g. `@media (width>=576px)` breakpoints.
+      cssTarget: ["chrome81", "edge81", "firefox76", "safari13.1", "ios13.3"],
     },
     resolve: {
       alias: {
