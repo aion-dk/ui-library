@@ -9,7 +9,8 @@ verification site and rustee app — both as an npm dependency and live via devb
 
 Also read: [.github/copilot-instructions.md](.github/copilot-instructions.md) (team style
 rules) and [doc/architecture.md](doc/architecture.md) (the "why" behind the design).
-Repeatable procedures: `.claude/skills/new-component/`.
+Repeatable procedures: `.claude/skills/new-component/`. Reviewing a PR: also follow
+[REVIEW.md](REVIEW.md), which Copilot code review reads on every PR.
 
 ## Commands (Yarn 1 only — never npm/pnpm; `packageManager: yarn@1.22.22`)
 
