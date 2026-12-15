@@ -4,8 +4,6 @@ const translations: DefineLocaleMessage = {
   ar: {
     info_link_text_html: "معلومات",
     video_link_text_html: "فيديو",
-    vote_count_singular: "صوت",
-    vote_count_plural: "أصوات",
     view_candidate: "عرض المرشح",
     aria_labels: {
       option: "خيار",
@@ -18,8 +16,6 @@ const translations: DefineLocaleMessage = {
   ca: {
     info_link_text_html: "Informació",
     video_link_text_html: "Vídeo",
-    vote_count_singular: "vot",
-    vote_count_plural: "vots",
     view_candidate: "Veure candidat/a",
     aria_labels: {
       option: "Opció",
@@ -32,9 +28,7 @@ const translations: DefineLocaleMessage = {
   cy: {
     info_link_text_html: "Gwybodaeth",
     video_link_text_html: "Fideo",
-    vote_count_singular: "vot",
-    vote_count_plural: "vots",
-    view_candidate: "Veure candidat/a",
+    view_candidate: "Gweld ymgeisydd",
     aria_labels: {
       option: "Opsiwn",
       option_image: "Delwedd opsiwn",
@@ -202,6 +196,7 @@ const translations: DefineLocaleMessage = {
   pt: {
     info_link_text_html: "Informação",
     video_link_text_html: "Vídeo",
+    view_candidate: "Ver candidato",
     aria_labels: {
       option: "Opção",
       option_image: "Opção imagem",
@@ -213,8 +208,6 @@ const translations: DefineLocaleMessage = {
   ro: {
     info_link_text_html: "Info",
     video_link_text_html: "Video",
-    vote_count_singular: "vot",
-    vote_count_plural: "voturi",
     view_candidate: "Vedeți candidatul",
     aria_labels: {
       option: "Opțiune",

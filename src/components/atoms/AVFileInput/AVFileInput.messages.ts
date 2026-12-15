@@ -31,6 +31,21 @@ const translations: DefineLocaleMessage = {
     remove_file: "Eliminar",
     download_file: "Descarregar",
   },
+  cy: {
+    acceptedFormats: "Mathau o ffeiliau a dderbynnir:",
+    primary: "Llusgwch a gollwng unrhyw ffeil yma",
+    secondary: {
+      start: "neu",
+      strong: "porwch am ffeil",
+      end: "o'r ddyfais",
+    },
+    release: "Rhyddhewch i ollwng ffeiliau yma.",
+    current: "Fersiwn gyfredol:",
+    uploading: "Yn llwytho i fyny:",
+    alt_preview: "Rhagolwg o'r ddelwedd gyfredol",
+    remove_file: "Tynnu",
+    download_file: "Lawrlwytho",
+  },
   da: {
     acceptedFormats: "Tilladte filtyper:",
     primary: "Træk og slip en fil her",
@@ -135,6 +150,21 @@ const translations: DefineLocaleMessage = {
     alt_preview: "Núverandi forskoðun mynd",
     remove_file: "Fjarlægja",
     download_file: "Sækja",
+  },
+  it: {
+    acceptedFormats: "Tipi di file accettati:",
+    primary: "Trascina e rilascia qui un file",
+    secondary: {
+      start: "oppure",
+      strong: "sfoglia i file",
+      end: "dal dispositivo",
+    },
+    release: "Rilascia per caricare i file qui.",
+    current: "Versione attuale:",
+    uploading: "Caricamento:",
+    alt_preview: "Anteprima dell'immagine attuale",
+    remove_file: "Rimuovi",
+    download_file: "Scarica",
   },
   nl: {
     acceptedFormats: "Geaccepteerde bestandstypen:",

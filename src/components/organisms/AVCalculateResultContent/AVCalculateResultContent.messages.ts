@@ -53,6 +53,32 @@ const translations: DefineLocaleMessage = {
       label: "Transcorregut:",
     },
   },
+  cy: {
+    roles: {
+      label: "Eich rôl:",
+      mixer: "Cymysgydd",
+      decrypter: "Dadgryptiwr",
+      observer: "Arsylwr",
+      all: "Cymysgydd a Dadgryptiwr",
+    },
+    status: {
+      label: "Statws:",
+      initial: "Yn cychwyn",
+      mixing: "Yn cymysgu",
+      decrypting: "Yn dadgryptio",
+      aggregating: "Yn cyfuno",
+      finished: "Wedi gorffen",
+    },
+    mixes: {
+      label: "Cymysgiadau:",
+    },
+    decryptions: {
+      label: "Dadgryptiadau:",
+    },
+    elapsed: {
+      label: "Amser a aeth heibio:",
+    },
+  },
   da: {
     roles: {
       label: "Din rolle:",
