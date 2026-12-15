@@ -1,6 +1,7 @@
 import type { Meta } from "@/types";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { AVSubmissionHelper } from "@/components";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVSubmissionHelper> = {
   title: "Design System/Molecules/AVSubmissionHelper",
@@ -100,4 +101,10 @@ export const MultipleWithExclusivesError = {
     errors: [{ message: "too_many" }, { message: "exclusive" }],
     hasExclusiveOptions: true,
   },
+};
+
+export const Mobile = {
+  ...MultipleWithExclusivesError,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

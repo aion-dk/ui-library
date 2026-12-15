@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVDhondtSummary } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getOption, getVoteCounts } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVDhondtSummary> = {
   title: "Design System/Organisms/AVDhondtSummary",
@@ -498,4 +499,10 @@ export const TiedAndHideTied = {
     ],
     voteCounts: getVoteCounts(),
   },
+};
+
+export const Mobile = {
+  ...TiedAndElected,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

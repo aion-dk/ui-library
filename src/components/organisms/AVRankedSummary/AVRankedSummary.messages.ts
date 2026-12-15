@@ -2,6 +2,7 @@ import type { DefineLocaleMessage } from "@/types";
 
 const translations: DefineLocaleMessage = {
   ar: {
+    table_label: "النتائج",
     header: {
       position: "المنصب",
       candidate: "المرشح",
@@ -17,6 +18,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ca: {
+    table_label: "Resultats",
     header: {
       position: "Posició",
       candidate: "Candidata",
@@ -32,6 +34,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   cy: {
+    table_label: "Canlyniadau",
     header: {
       position: "Swydd",
       candidate: "Ymgeisydd",
@@ -47,6 +50,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   da: {
+    table_label: "Resultater",
     header: {
       position: "Position",
       candidate: "Kandidat",
@@ -62,6 +66,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   de: {
+    table_label: "Ergebnisse",
     header: {
       position: "Position",
       candidate: "Kandidat",
@@ -77,6 +82,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   en: {
+    table_label: "Results",
     header: {
       position: "Position",
       candidate: "Candidate",
@@ -92,6 +98,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   es: {
+    table_label: "Resultados",
     header: {
       position: "Posición",
       candidate: "Candidato",
@@ -107,6 +114,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fi: {
+    table_label: "Tulokset",
     header: {
       position: "Sija",
       candidate: "Ehdokas",
@@ -122,6 +130,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fr: {
+    table_label: "Résultats",
     header: {
       position: "Position",
       candidate: "Candidat",
@@ -137,6 +146,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   is: {
+    table_label: "Niðurstöður",
     header: {
       position: "Staða",
       candidate: "Frambjóðandi",
@@ -152,6 +162,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   it: {
+    table_label: "Risultati",
     header: {
       position: "Posizione",
       candidate: "Candidato",
@@ -167,6 +178,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   nl: {
+    table_label: "Resultaten",
     header: {
       position: "Positie",
       candidate: "Kandidaat",
@@ -182,6 +194,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pl: {
+    table_label: "Wyniki",
     header: {
       position: "Pozycja",
       candidate: "Kandydat",
@@ -197,6 +210,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pt: {
+    table_label: "Resultados",
     header: {
       position: "Posição",
       candidate: "Candidato",
@@ -212,6 +226,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ro: {
+    table_label: "Rezultate",
     header: {
       position: "Poziție",
       candidate: "Candidat",
@@ -227,6 +242,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ru: {
+    table_label: "Результаты",
     header: {
       position: "Место",
       candidate: "Кандидат",
@@ -242,6 +258,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   sv: {
+    table_label: "Resultat",
     header: {
       position: "Position",
       candidate: "Kandidat",
@@ -257,6 +274,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ja: {
+    table_label: "結果",
     header: {
       position: "位置",
       candidate: "候補者",
@@ -272,6 +290,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ko: {
+    table_label: "결과",
     header: {
       position: "위치",
       candidate: "후보자",
@@ -287,6 +306,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   zh: {
+    table_label: "结果",
     header: {
       position: "位置",
       candidate: "侦选人",

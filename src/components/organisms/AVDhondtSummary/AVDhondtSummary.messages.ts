@@ -2,6 +2,7 @@ import type { DefineLocaleMessage } from "@/types";
 
 const translations: DefineLocaleMessage = {
   ar: {
+    table_label: "النتائج",
     header: {
       party: "الحفلة",
       seat_n: "المقعد {n}",
@@ -19,6 +20,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ca: {
+    table_label: "Resultats",
     header: {
       party: "Partit",
       seat_n: "Seient {n}",
@@ -36,6 +38,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   cy: {
+    table_label: "Canlyniadau",
     header: {
       party: "Parti",
       seat_n: "Sedd {n}",
@@ -53,6 +56,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   da: {
+    table_label: "Resultater",
     header: {
       party: "Parti",
       seat_n: "Sæde {n}",
@@ -70,6 +74,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   de: {
+    table_label: "Ergebnisse",
     header: {
       party: "Party",
       seat_n: "Sitz {n}",
@@ -87,6 +92,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   en: {
+    table_label: "Results",
     header: {
       party: "Party",
       seat_n: "Seat {n}",
@@ -104,6 +110,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   es: {
+    table_label: "Resultados",
     header: {
       party: "Partido",
       seat_n: "Escaño {n}",
@@ -121,6 +128,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fi: {
+    table_label: "Tulokset",
     header: {
       party: "Puolue",
       seat_n: "Istuin {n}",
@@ -138,6 +146,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fr: {
+    table_label: "Résultats",
     header: {
       party: "Parti",
       seat_n: "Siège {n}",
@@ -155,6 +164,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   is: {
+    table_label: "Niðurstöður",
     header: {
       party: "Veisla",
       seat_n: "Sæti {n}",
@@ -172,6 +182,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   it: {
+    table_label: "Risultati",
     header: {
       party: "Partito",
       seat_n: "Sedile {n}",
@@ -189,6 +200,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   nl: {
+    table_label: "Resultaten",
     header: {
       party: "Feest",
       seat_n: "Stoel {n}",
@@ -206,6 +218,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pl: {
+    table_label: "Wyniki",
     header: {
       party: "Impreza",
       seat_n: "Siedzenie {n}",
@@ -223,6 +236,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pt: {
+    table_label: "Resultados",
     header: {
       party: "Festa",
       seat_n: "Assento {n}",
@@ -240,6 +254,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ro: {
+    table_label: "Rezultate",
     header: {
       party: "Partidul",
       seat_n: "Scaun {n}",
@@ -257,6 +272,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ru: {
+    table_label: "Результаты",
     header: {
       party: "Вечеринка",
       seat_n: "Место {n}",
@@ -274,6 +290,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   sv: {
+    table_label: "Resultat",
     header: {
       party: "Partiet",
       seat_n: "Sittplats {n}",
@@ -291,6 +308,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ja: {
+    table_label: "結果",
     header: {
       party: "様",
       seat_n: "称号 {n}",
@@ -308,6 +326,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ko: {
+    table_label: "결과",
     header: {
       party: "정당",
       seat_n: "메메 {n}",
@@ -325,6 +344,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   zh: {
+    table_label: "结果",
     header: {
       party: "正党",
       seat_n: "位置 {n}",

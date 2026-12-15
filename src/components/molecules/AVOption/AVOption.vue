@@ -486,7 +486,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
               </div>
             </div>
             <div
-              class="vstack gap-2 p-3 align-items-start justify-content-center"
+              class="AVOption--content vstack gap-2 p-3 align-items-start justify-content-center"
               :style="`max-width: calc(100% - ${getCrossesWidth}px);`"
               data-test="option-content"
             >

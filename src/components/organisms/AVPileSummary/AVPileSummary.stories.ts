@@ -1,7 +1,8 @@
 import type { Meta } from "@/types";
 import { AVPileSummary } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
-import { getContest, getSelectionPile } from "@/examples";
+import { getContest, getSelectionPile, withLongText } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVPileSummary> & {
   argTypes: {
@@ -277,4 +278,67 @@ export const EditableSummary = {
     ...Summary.args,
     editable: true,
   },
+};
+
+export const LongText = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: getContest(["long_text", "children_options", "multi"]),
+    activeState: "assign",
+    isEditing: false,
+    maximumOptionsShown: 3,
+    pileIndex: 0,
+    totalPiles: 0,
+    selectionPile: getSelectionPile(["children", "weighted"]),
+  },
+};
+
+export const LongTextSummary = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: getContest(["long_text", "children_options", "multi"]),
+    activeState: "summary",
+    isEditing: false,
+    maximumOptionsShown: 3,
+    pileIndex: 0,
+    totalPiles: 3,
+    selectionPile: getSelectionPile(["children", "weighted"]),
+  },
+};
+
+const contestWithLongParents = getContest(["children_options", "multi"]);
+contestWithLongParents.options = contestWithLongParents.options.map((option) => ({
+  ...option,
+  title: withLongText(option.title),
+}));
+
+export const LongParentTextSummary = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: contestWithLongParents,
+    activeState: "summary",
+    isEditing: false,
+    maximumOptionsShown: 3,
+    pileIndex: 0,
+    totalPiles: 3,
+    selectionPile: getSelectionPile(["children", "weighted"]),
+  },
+};
+
+export const MobileAssign = {
+  ...Ballot,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
+};
+
+export const MobileSummary = {
+  ...Summary,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

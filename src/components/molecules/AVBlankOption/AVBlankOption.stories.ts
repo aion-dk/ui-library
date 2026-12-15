@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVBlankOption } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getLiveResult } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVBlankOption> & {
   argTypes: { onToggleBlank: { action: string } };
@@ -179,9 +180,10 @@ export const ExclusiveError = {
 
 export const GalleryMode = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     checked: false,

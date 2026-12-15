@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVOption } from "@/components";
 import { SUPPORTED_LOCALES, IMAGE_OPTIONS } from "@/constants";
 import { getOption, getContest, getLiveResult } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVOption> & {
   argTypes: {
@@ -391,9 +392,10 @@ export const WithEverything = {
 
 export const GalleryMode = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -410,9 +412,10 @@ export const GalleryMode = {
 
 export const GalleryModeChildrenDifferentColor = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -429,9 +432,10 @@ export const GalleryModeChildrenDifferentColor = {
 
 export const GalleryModeChildrenNoColors = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -447,9 +451,10 @@ export const GalleryModeChildrenNoColors = {
 
 export const GalleryModeNoImage = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -466,9 +471,10 @@ export const GalleryModeNoImage = {
 
 export const GalleryModeNoImageNoDescription = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: getOption(["selectable"], 1),

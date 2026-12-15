@@ -3,6 +3,7 @@ import { AVSearchBallot } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getContest } from "@/examples";
 import { flattenOptions } from "@/helpers/contestHelpers";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVSearchBallot> = {
   title: "Design System/Molecules/AVSearchBallot",
@@ -122,4 +123,39 @@ export const Children = {
       },
     ]),
   },
+};
+
+const searchFor =
+  (term: string) =>
+  async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const input = canvasElement.querySelector<HTMLInputElement>("#ballot_search");
+    if (!input) return;
+    input.value = term;
+    input.dispatchEvent(new Event("input"));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await expectNoOverflow({ canvasElement });
+  };
+
+export const ManyItems = {
+  render: Template,
+  play: searchFor("Example"),
+
+  args: {
+    options: getContest(["many"]).options,
+  },
+};
+
+export const LongText = {
+  render: Template,
+  play: searchFor("Child"),
+
+  args: {
+    options: flattenOptions(getContest(["children_options", "long_text"]).options),
+  },
+};
+
+export const Mobile = {
+  ...LongText,
+  play: LongText.play,
+  globals: { viewport: { value: "mobile375" } },
 };

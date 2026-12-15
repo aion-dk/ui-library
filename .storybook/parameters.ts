@@ -11,6 +11,15 @@ const parameters = {
       dark: { name: "Dark", value: "#2A3034" },
     },
   },
+  viewport: {
+    options: {
+      mobile375: {
+        name: "Mobile 375",
+        styles: { width: "375px", height: "667px" },
+        type: "mobile",
+      },
+    },
+  },
   controls: {
     matchers: {
       color: /(background|color)$/i,

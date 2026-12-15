@@ -284,7 +284,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           @view-candidate="viewCandidate"
         />
 
-        <div id="ballot-action-buttons" class="mt-3 row">
+        <div id="ballot-action-buttons" class="mt-3 row g-0">
           <div class="col-12 col-sm-6 order-2 order-sm-1 d-flex justify-content-sm-start">
             <button
               v-if="selectionPiles.length > 0"
@@ -354,7 +354,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           "
         />
 
-        <div class="mt-3 row gap-3 gap-sm-0">
+        <div class="mt-3 row g-0 gap-3 gap-sm-0">
           <div class="col-12 col-sm-6 order-2 order-sm-1 d-flex justify-content-sm-start">
             <button
               type="button"

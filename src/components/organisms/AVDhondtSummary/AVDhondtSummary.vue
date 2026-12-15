@@ -111,7 +111,12 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 </script>
 
 <template>
-  <div class="table-responsive">
+  <div
+    class="table-responsive"
+    tabindex="0"
+    role="region"
+    :aria-label="t('js.components.AVDhondtSummary.table_label')"
+  >
     <table class="table border" id="dhondt_summary_table" data-test="table">
       <thead class="bg-body-alt-10 border-bottom">
         <tr>

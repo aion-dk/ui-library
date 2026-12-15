@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVSplitHelper } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getContestSelection, getContest } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVSplitHelper> & {
   argTypes: {
@@ -143,8 +144,20 @@ export const QuadraticVoting = {
   render: Template,
 
   args: {
-    contest: getContest(["multiple_votes_lg", "huge", "quadratic_voting"]),
+    contest: getContest(["multiple_votes_lg", "many", "quadratic_voting"]),
     contestSelection: getContestSelection([]),
     weight: 1,
   },
+};
+
+export const Mobile = {
+  ...NormalBallot,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
+};
+
+export const MobileOverview = {
+  ...OverviewIncomplete,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

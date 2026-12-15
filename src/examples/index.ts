@@ -1,5 +1,5 @@
 import getContest from "@/examples/contest";
-import { getOptions, getOption } from "@/examples/option";
+import { getOptions, getOption, withLongText } from "@/examples/option";
 import { getContestSelection } from "@/examples/contestSelection";
 import { getSelectionPile } from "@/examples/selectionPile";
 import { getLiveResult } from "@/examples/liveResult";
@@ -11,6 +11,7 @@ export {
   getContest,
   getOptions,
   getOption,
+  withLongText,
   getContestSelection,
   getSelectionPile,
   getLiveResult,

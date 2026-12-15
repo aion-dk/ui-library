@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVInstantRunoffSummary } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getOption, getVoteCounts } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVInstantRunoffSummary> = {
   title: "Design System/Organisms/AVInstantRunoffSummary",
@@ -117,4 +118,10 @@ export const Default = {
     votesNotIncluded: null,
     voteCounts: getVoteCounts(),
   },
+};
+
+export const Mobile = {
+  ...Default,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };
