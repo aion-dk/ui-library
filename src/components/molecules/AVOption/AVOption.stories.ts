@@ -97,6 +97,17 @@ export const Selected = {
   },
 };
 
+export const Ranked = {
+  render: Template,
+
+  args: {
+    option: getOption(["selectable"], 1),
+    selections: [{ reference: "exampleOption2" }, { reference: "exampleOption1" }],
+    contest: getContest(["ranked"]),
+    invalid: false,
+  },
+};
+
 export const WriteIn = {
   render: Template,
 

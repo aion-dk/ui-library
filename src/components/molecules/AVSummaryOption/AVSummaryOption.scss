@@ -3,6 +3,21 @@
   min-height: 4rem;
 }
 
+// Isolating the card lets the credit bar sit above its background but below its content.
+.AVSummaryOption--quadratic {
+  isolation: isolate;
+}
+
+.AVSummaryOption--credit-usage {
+  z-index: -1;
+  opacity: 0.1;
+  background-color: var(--bs-ballot);
+
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-body-color);
+  }
+}
+
 .AVSummaryOption--img {
   max-width: 70px;
   max-height: 90px;

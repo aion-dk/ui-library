@@ -45,7 +45,7 @@ type ContestArg =
   | "long_text";
 
 type SelectionPileArg =
-  "single" | "multi" | "weighted" | "blank" | "many" | "children" | "multivote";
+  "single" | "multi" | "weighted" | "blank" | "many" | "children" | "multivote" | "quadratic";
 
 type ContestSelectionArg = "half" | "complete";
 

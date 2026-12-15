@@ -57,6 +57,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  totalVoiceCredits: {
+    type: Number,
+    default: null,
+  },
 });
 
 const isRtl = ref<boolean>(false);
@@ -73,6 +77,12 @@ const useFooter = computed(
     !props.isQuadratic &&
     !props.blank,
 );
+
+const creditUsageStyle = computed(() => {
+  if (!props.isQuadratic || !props.totalVoiceCredits || !props.option?.crosses) return null;
+  const percentage = (props.option.crosses ** 2 / props.totalVoiceCredits) * 100;
+  return `width: ${Math.min(percentage, 100)}%;`;
+});
 
 const ancestryTitles = computed(() => {
   if (props.parents.length < 1) return null;
@@ -175,10 +185,18 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 <template>
   <div
     class="AVSummaryOption card rounded-0 position-relative"
+    :class="{ 'AVSummaryOption--quadratic': creditUsageStyle }"
     :style="coloredEdgeStyle"
     :aria-label="t('js.components.AVSummaryOption.aria_label.option')"
     data-test="summary-option"
   >
+    <div
+      v-if="creditUsageStyle"
+      class="AVSummaryOption--credit-usage position-absolute top-0 bottom-0 pe-none"
+      :class="isRtl ? 'end-0' : 'start-0'"
+      :style="creditUsageStyle"
+      data-test="summary-option-credit-usage"
+    />
     <!-- ANCESTRY (NORMAL) -->
     <div v-if="ancestryTitles && !galleryMode" class="AVSummaryOption--ancestry card-header small">
       <div :aria-label="t('js.components.AVSummaryOption.aria_label.breadcrumb')">

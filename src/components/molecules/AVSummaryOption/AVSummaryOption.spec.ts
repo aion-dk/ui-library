@@ -326,4 +326,17 @@ describe("AVSummaryOption", () => {
     expect(wrapper.findAll("[data-test=summary-cross]").length).to.eq(0);
     expect(wrapper.findAll("[data-test=option-counter]").length).to.eq(1);
   });
+
+  it("draws the share of voice credits an option uses", async () => {
+    const bar = () => wrapper.find("[data-test=summary-option-credit-usage]");
+    await wrapper.setProps({ isQuadratic: true, totalVoiceCredits: 100 });
+
+    expect(bar().attributes("style")).to.contain("width: 25%");
+
+    await wrapper.setProps({ totalVoiceCredits: 10 });
+    expect(bar().attributes("style")).to.contain("width: 100%");
+
+    await wrapper.setProps({ totalVoiceCredits: null });
+    expect(bar().exists()).to.eq(false);
+  });
 });

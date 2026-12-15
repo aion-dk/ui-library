@@ -193,6 +193,34 @@ export const Summary = {
   },
 };
 
+export const SummaryMultipleVotes = {
+  render: Template,
+
+  args: {
+    contest: getContest(["multiple_votes_lg", "counter"]),
+    activeState: "summary",
+    isEditing: false,
+    maximumOptionsShown: 3,
+    pileIndex: 0,
+    totalPiles: 3,
+    selectionPile: getSelectionPile(["multivote", "weighted"]),
+  },
+};
+
+export const SummaryQuadraticVoting = {
+  render: Template,
+
+  args: {
+    contest: getContest(["multiple_votes_lg", "counter", "quadratic_voting"]),
+    activeState: "summary",
+    isEditing: false,
+    maximumOptionsShown: 5,
+    pileIndex: 0,
+    totalPiles: 3,
+    selectionPile: getSelectionPile(["quadratic", "weighted"]),
+  },
+};
+
 export const SummaryWithDescriptions = {
   render: Template,
 

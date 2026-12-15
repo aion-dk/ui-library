@@ -80,6 +80,30 @@ export const MultipleWithExclusives = {
   },
 };
 
+export const QuadraticVoting = {
+  render: Template,
+
+  args: {
+    minMarks: 1,
+    maxMarks: 5,
+    chosenCount: 3,
+    errors: [],
+    voiceCredits: { total: 25, remaining: 9, credits: new Map([["exampleOption1", 16]]) },
+  },
+};
+
+export const QuadraticVotingError = {
+  render: Template,
+
+  args: {
+    minMarks: 1,
+    maxMarks: 5,
+    chosenCount: 3,
+    errors: [{ message: "too_many_credits" }],
+    voiceCredits: { total: 25, remaining: 0, credits: new Map([["exampleOption1", 25]]) },
+  },
+};
+
 export const Error = {
   render: Template,
 

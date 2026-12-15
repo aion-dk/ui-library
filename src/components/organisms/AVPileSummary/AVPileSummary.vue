@@ -135,6 +135,14 @@ const optionSummaries = computed(() => {
   return summaryOptions;
 });
 
+const remainingCredits = computed(() => {
+  const { quadraticVoting, quadraticVotingVoiceCredits } = props.contest.markingType;
+  if (!quadraticVoting || !quadraticVotingVoiceCredits) return 0;
+
+  const usedCredits = optionSummaries.value.reduce((sum, option) => sum + option.crosses ** 2, 0);
+  return Math.max(quadraticVotingVoiceCredits - usedCredits, 0);
+});
+
 const getWriteInOption = (reference: string): string | undefined => {
   return props.selectionPile.optionSelections.find(
     (selectedOption) => selectedOption.reference === reference,
@@ -179,7 +187,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           >{{ t("js.components.AVPileSummary.selection") }} {{ pileIndex + 1 }} /
           {{ totalPiles }}</span
         >
-        <span class="AVPileSummary--summary-header-text my-0 ms-auto">
+        <span class="AVPileSummary--summary-header-text my-0">
           {{ selectionPile.multiplier }} {{ t("js.components.AVPileSummary.ballots") }}
         </span>
       </template>
@@ -210,12 +218,21 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         :write-in="option.writeIn"
         :counter-interface="contest.multipleVotingInterface === 'counter'"
         :is-quadratic="contest.markingType.quadraticVoting"
+        :total-voice-credits="contest.markingType.quadraticVotingVoiceCredits"
       />
       <AVSummaryOption
         v-if="blankSelected"
         :blank="blankSelected"
         :blank-accent-color="contest.blankOptionColor"
       />
+      <p
+        v-if="remainingCredits > 0"
+        class="AVPileSummary--remaining-credits text-body-70 small mb-0"
+        data-test="pile-summary-remaining-credits"
+      >
+        {{ t("js.components.AVSubmissionHelper.remaining_credits") }}
+        <strong>{{ remainingCredits }}</strong>
+      </p>
     </div>
   </div>
 

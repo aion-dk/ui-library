@@ -4,7 +4,9 @@
 }
 
 .AVPileSummary--summary-header-text {
+  flex-grow: 1;
   font-weight: 500;
+  text-align: end;
 }
 
 .AVPileSummary--assign {
@@ -22,4 +24,8 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
+}
+
+.AVPileSummary--remaining-credits {
+  grid-column: 1 / -1;
 }

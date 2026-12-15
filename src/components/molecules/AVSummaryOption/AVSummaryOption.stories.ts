@@ -30,6 +30,9 @@ const meta: Meta<typeof AVSummaryOption> = {
     isQuadratic: {
       control: { type: "boolean" },
     },
+    totalVoiceCredits: {
+      control: { type: "number", min: 1, step: 1 },
+    },
     locale: {
       control: { type: "select" },
       options: SUPPORTED_LOCALES,
@@ -212,6 +215,7 @@ export const QuadraticVoting = {
     multipleVotesAllowed: true,
     counterInterface: true,
     isQuadratic: true,
+    totalVoiceCredits: 100,
   },
 };
 

@@ -11,6 +11,12 @@ const getOptionSelections = (args: SelectionPileArg[]) => {
       { reference: "exampleOption1" },
       { reference: "exampleOption1" },
     ];
+  if (args.includes("quadratic"))
+    return [
+      ...Array.from({ length: 6 }, () => ({ reference: "exampleOption1" })),
+      ...Array.from({ length: 5 }, () => ({ reference: "exampleOption2" })),
+      ...Array.from({ length: 3 }, () => ({ reference: "exampleOption3" })),
+    ];
   if (args.includes("children"))
     return [{ reference: "exampleOption2" }, { reference: "exampleChildren1-2" }];
   if (args.includes("many"))
