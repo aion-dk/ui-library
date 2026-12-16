@@ -20,6 +20,7 @@ const RUNTIME_DEP_FIELDS = [
   "peerDependencies",
   "optionalDependencies",
   "bundledDependencies",
+  "bundleDependencies",
 ];
 
 const baseRef = process.env.BASE_REF || "origin/main";
@@ -87,7 +88,9 @@ if (parse(headVersion).prerelease) {
 } else if (labels.includes(SKIP_LABEL) || /\[skip version\]/i.test(title)) {
   pass(`"${SKIP_LABEL}" label or "[skip version]" in title, no version bump required.`);
 } else {
-  const changed = git("diff", "--name-only", `${mergeBase}...HEAD`).split("\n").filter(Boolean);
+  const changed = git("diff", "--name-only", "--no-renames", `${mergeBase}...HEAD`)
+    .split("\n")
+    .filter(Boolean);
   const codeFiles = changed.filter(shipsCode);
   const basePkg = pkgAt(mergeBase);
   const headPkg = JSON.parse(readFileSync("package.json", "utf8"));
