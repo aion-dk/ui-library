@@ -12,6 +12,9 @@ rules) and [doc/architecture.md](doc/architecture.md) (the "why" behind the desi
 Repeatable procedures: `.claude/skills/new-component/`. Reviewing a PR: also follow
 [REVIEW.md](REVIEW.md), which Copilot code review reads on every PR.
 
+Where CI enforces a rule, the rule names the check that fails. A rule without one relies
+on review (REVIEW.md).
+
 ## Commands (Yarn 1 only — never npm/pnpm; `packageManager: yarn@1.22.22`)
 
 ```sh
@@ -50,7 +53,8 @@ Full procedure + file templates: `.claude/skills/new-component/SKILL.md`. The 7 
 2. `src/components/index.ts` — export in the correct `// ATOMS/MOLECULES/...` section.
 3. `src/index.ts` — **three** spots: the import list, `app.component("AVFoo", AVFoo)` in
    `install()`, and the named-export block. Missing one leaves the component half-wired.
-4. Translated? Register the messages file in `src/i18n/LocalMessages.ts`.
+4. Translated? Register the messages file in `src/i18n/LocalMessages.ts`
+   (`src/i18n/messages.spec.ts` fails if you don't).
 5. Has `.types.ts`? Re-export from `src/types/components.ts`.
 6. New option unions? `as const` array in `src/constants/components.ts` (SCREAMING_SNAKE,
    grouped under a `// AVFoo` comment) + derived type; reuse the array as Storybook options.
@@ -166,7 +170,10 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
    put anything that needs a real dark-mode override behind a `[data-bs-theme="dark"]`
    selector in the component's SCSS or in `_dark_mode.scss`. `AVVerticalStep` and
    `AVAnimatedMenuButton` still carry the legacy `theme` prop (`Theme` from
-   `@assemblyvoting/types`); migrate them when touched, don't copy them.
+   `@assemblyvoting/types`; AB#31421); migrate them when touched, don't copy them.
+   `yarn test-storybook` runs axe on every story in dark mode too, so unreadable dark-mode
+   text fails CI. Non-text contrast (borders, icons, surfaces) and a new `theme` prop
+   aren't checked: review catches those.
    Any new partial `bootstrap.customized.scss` `@import`s must also be added to the
    `viteStaticCopy` targets in `vite.config.ts` — the raw SCSS ships and a missing
    partial breaks the consumer's Sass build, not ours.
@@ -267,5 +274,5 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   `eslint-disable` comments for rules ESLint no longer runs.
 - The SCSS layer still uses `@import` (deprecated by Sass; deprecations silenced in
   `vite.config.ts`). A `@use` migration is pending — don't half-migrate single files.
-- `vue/max-props` is capped at 14 (oxlint). If a component needs more, its API is wrong —
+- `vue/max-props` is capped at 14 (oxlint fails above it). If a component needs more, its API is wrong —
   group props into an object type in `.types.ts` instead.
