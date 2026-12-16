@@ -115,22 +115,19 @@
   height: 0.625rem;
   width: 0.625rem;
   margin-top: 0.125rem;
-}
-
-.AVVerticalStep--in-progress {
   margin-inline-start: 1.5rem;
-}
 
-// inset-inline-start is too new for our target browsers.
-/* stylelint-disable property-disallowed-list */
-*[dir="ltr"] .AVVerticalStep--in-progress {
+  // inset-inline-start is too new for our target browsers. Left is the default, so it also
+  // works when the host app sets no dir.
+  /* stylelint-disable property-disallowed-list */
   left: 0;
-}
 
-*[dir="rtl"] .AVVerticalStep--in-progress {
-  right: 0;
+  [dir="rtl"] & {
+    right: 0;
+    left: auto;
+  }
+  /* stylelint-enable property-disallowed-list */
 }
-/* stylelint-enable property-disallowed-list */
 
 .AVVerticalStep--dark {
   .AVVerticalStep--line {

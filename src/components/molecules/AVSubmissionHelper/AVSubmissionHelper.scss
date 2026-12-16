@@ -13,11 +13,10 @@
   @include media-breakpoint-up(lg) {
     width: fit-content;
 
-    // float: inline-end is too new for our target browsers.
+    // float: inline-end is too new for our target browsers. Right is the default, so it also
+    // works when the host app sets no dir.
     /* stylelint-disable declaration-property-value-disallowed-list */
-    [dir="ltr"] & {
-      float: right;
-    }
+    float: right;
 
     [dir="rtl"] & {
       float: left;

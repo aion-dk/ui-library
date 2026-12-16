@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { computed } from "vue";
 import type {
   PropType,
   SupportedLocale,
@@ -62,12 +62,6 @@ const props = defineProps({
     default: null,
   },
 });
-
-const isRtl = ref<boolean>(false);
-
-const mutationObserver = ref<MutationObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
 
 const useFooter = computed(
   () =>
@@ -164,19 +158,6 @@ const parentStyle = computed(() => {
   } else return "";
 });
 
-onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-});
-
-onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
-
 const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 </script>
 
@@ -188,15 +169,12 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     :aria-label="t('js.components.AVSummaryOption.aria_label.option')"
     data-test="summary-option"
   >
-    <!-- eslint-disable vue/no-restricted-class -- inset-inline-* is too new for our target browsers, so the side comes from isRtl -->
     <div
       v-if="creditUsageStyle"
       class="AVSummaryOption--credit-usage position-absolute top-0 bottom-0 pe-none"
-      :class="isRtl ? 'end-0' : 'start-0'"
       :style="creditUsageStyle"
       data-test="summary-option-credit-usage"
     />
-    <!-- eslint-enable vue/no-restricted-class -->
     <!-- ANCESTRY (NORMAL) -->
     <div v-if="ancestryTitles && !galleryMode" class="AVSummaryOption--ancestry card-header small">
       <div :aria-label="t('js.components.AVSummaryOption.aria_label.breadcrumb')">

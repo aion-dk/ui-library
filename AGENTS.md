@@ -148,9 +148,10 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
    Stylelint fails on `margin-left`, `padding-right`, `text-align: left` and the like in
    SCSS, and ESLint in `style`, `:style` and style strings built in `<script>`. Not every
    logical property works in our target browsers (see Pitfalls): `inset-inline-*` (for
-   `left`/`right`) and `float: inline-*` don't. For those
-   use a `[dir="ltr"]` / `[dir="rtl"]` pair in SCSS with a `stylelint-disable` comment, or
-   the `isRtl` MutationObserver pattern with an `eslint-disable` comment (see `AVOption.vue`).
+   `left`/`right`) and `float: inline-*` don't. For those, set the LTR side as the default
+   and override it under `[dir="rtl"] &` in SCSS, with a `stylelint-disable` comment (see
+   `AVOption.scss`). Don't use a `[dir="ltr"]` rule: hosts that set no `dir` would get
+   neither side. Don't read the direction in JavaScript either.
    Wrap data text (option titles, write-ins, values) that sits next to punctuation or
    other text in `<bdi>`, so a Latin name in an Arabic sentence doesn't reorder the line.
    In Storybook, the RTL toolbar toggle or the Arabic locale sets `dir` on `<html>`, as the

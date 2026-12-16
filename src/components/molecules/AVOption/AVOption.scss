@@ -83,6 +83,19 @@
   padding: 1.25rem;
 }
 
+// The logical version is too new for our target browsers. The LTR side is the default, so it
+// also works when the host app sets no dir.
+/* stylelint-disable property-disallowed-list */
+.AVOption--gallery-cross {
+  right: 0;
+
+  [dir="rtl"] & {
+    right: auto;
+    left: 0;
+  }
+}
+/* stylelint-enable property-disallowed-list */
+
 .AVOption--singlevote {
   align-items: flex-start;
   padding: 1.25rem;

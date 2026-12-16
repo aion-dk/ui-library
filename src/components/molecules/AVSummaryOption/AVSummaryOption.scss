@@ -18,6 +18,19 @@
   }
 }
 
+// The logical version is too new for our target browsers. The LTR side is the default, so it
+// also works when the host app sets no dir.
+/* stylelint-disable property-disallowed-list */
+.AVSummaryOption--credit-usage {
+  left: 0;
+
+  [dir="rtl"] & {
+    right: 0;
+    left: auto;
+  }
+}
+/* stylelint-enable property-disallowed-list */
+
 .AVSummaryOption--img {
   max-width: 70px;
   max-height: 90px;

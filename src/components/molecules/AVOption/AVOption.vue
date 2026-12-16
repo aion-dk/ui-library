@@ -235,15 +235,9 @@ const handleHighlightOptionChange = (reference: string): void => {
   }
 };
 
-const isRtl = ref<boolean>(false);
-
 const writeInText = ref<string>("");
 
-const mutationObserver = ref<MutationObserver | null>(null);
-
 const resizeObserver = ref<ResizeObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
 
 const openChildrenCandidate = (contestReference: string, optionReference: string): void => {
   emits("view-candidate", contestReference, optionReference);
@@ -339,15 +333,6 @@ watch(
 );
 
 onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-
   if (el.value) {
     resizeObserver.value = new ResizeObserver(() => {
       elHeight.value = el.value?.clientHeight ?? 0;
@@ -372,7 +357,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  mutationObserver.value?.disconnect();
   resizeObserver.value?.disconnect();
 });
 
@@ -456,12 +440,10 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             data-test="option-container"
           >
             <!-- CROSS (GALLERY MODE - ONLY SUPPORTS SINGLE CROSS) -->
-            <!-- eslint-disable vue/no-restricted-class -- inset-inline-* is too new for our target browsers, so the side comes from isRtl -->
             <div
               v-if="contest.mode === 'gallery'"
               :ref="`crossesFor${option.reference}`"
-              class="AVOption--singlevote top-0 position-absolute"
-              :class="isRtl ? 'start-0' : 'end-0'"
+              class="AVOption--singlevote AVOption--gallery-cross top-0 position-absolute"
               data-test="option-multivote"
             >
               <div class="hstack gap-2 flex-nowrap">
@@ -485,7 +467,6 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                 />
               </div>
             </div>
-            <!-- eslint-enable vue/no-restricted-class -->
             <div
               class="AVOption--content vstack gap-2 p-3 align-items-start justify-content-center"
               :style="`max-width: calc(100% - ${getCrossesWidth}px);`"

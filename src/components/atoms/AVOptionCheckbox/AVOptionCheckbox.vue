@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { computed } from "vue";
 import type { PropType, SupportedLocale } from "@/types";
 import { useLocalization } from "@/composables/useLocalization";
 
@@ -46,12 +46,6 @@ const emits = defineEmits(["toggled"]);
 
 const onToggled = (): void => emits("toggled");
 
-const isRtl = ref<boolean>(false);
-
-const mutationObserver = ref<MutationObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
-
 const accessibilityAttributes = computed(() => {
   if (!props.optionReference) return {};
 
@@ -65,19 +59,6 @@ const accessibilityAttributes = computed(() => {
 
   return attrs;
 });
-
-onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-});
-
-onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
 
 const { t } = useLocalization(() => props.locale);
 </script>
@@ -93,14 +74,11 @@ const { t } = useLocalization(() => props.locale);
         {{ t("js.components.AVOptionCheckbox.exclusive_option") }}
       </div>
     </div>
-    <!-- eslint-disable vue/no-restricted-class -- float: inline-start/end is too new for our target browsers, so the side comes from isRtl -->
     <button
       role="checkbox"
       type="button"
       class="AVOptionCheckbox p-0 m-0"
       :class="{
-        'float-end': !isRtl,
-        'float-start': isRtl,
         'AVOptionCheckbox--checked': checked,
         'AVOptionCheckbox--disabled': disabled,
         'AVOptionCheckbox--error': (exclusiveError || invalid) && checked,
@@ -128,7 +106,6 @@ const { t } = useLocalization(() => props.locale);
         data-test="select"
       />
     </button>
-    <!-- eslint-enable vue/no-restricted-class -->
   </div>
 </template>
 

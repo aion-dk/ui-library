@@ -74,3 +74,15 @@
     cursor: default;
   }
 }
+
+// The logical version is too new for our target browsers. The LTR side is the default, so it
+// also works when the host app sets no dir.
+/* stylelint-disable declaration-property-value-disallowed-list */
+.AVOptionCheckbox--container > .AVOptionCheckbox {
+  float: right;
+
+  [dir="rtl"] & {
+    float: left;
+  }
+}
+/* stylelint-enable declaration-property-value-disallowed-list */
