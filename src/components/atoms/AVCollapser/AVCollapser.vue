@@ -84,7 +84,7 @@ const { t } = useLocalization(() => props.locale);
       }"
       data-test="collapser-button"
       @click="triggerAccordion()"
-      @keydown.enter.space.prevent="!useDeferredButton && triggerAccordion()"
+      @keydown.enter.space.self.prevent="!useDeferredButton && triggerAccordion()"
     >
       <slot name="toggle" :is-open="isOpen" :collapsable="collapsable" />
     </div>

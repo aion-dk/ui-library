@@ -116,6 +116,36 @@ describe("AVCollapser", () => {
     document.body.removeChild(el);
   });
 
+  it("toggles with Enter on itself, but leaves keys on controls inside it alone", async () => {
+    const keyWrapper = mount(AVCollapser, {
+      props: { paneId: "keys", collapsable: true, startCollapsed: true },
+      slots: {
+        toggle: '<button type="button" data-test="inner-button">Inner</button>',
+        pane: "Key content",
+      },
+      global: {
+        provide: { i18n: localI18n },
+        components: { AVAnimatedTransition },
+        stubs: { AVIcon: { template: "<span />" } },
+      },
+    });
+
+    const innerKey = new KeyboardEvent("keydown", {
+      key: "Enter",
+      bubbles: true,
+      cancelable: true,
+    });
+    keyWrapper.find("[data-test=inner-button]").element.dispatchEvent(innerKey);
+    await keyWrapper.vm.$nextTick();
+
+    expect(innerKey.defaultPrevented).to.be.false;
+    expect(keyWrapper.find("#keys").attributes().style).to.contain("display: none");
+
+    await keyWrapper.find("[data-test=collapser-button]").trigger("keydown", { key: "Enter" });
+
+    expect(keyWrapper.find("#keys").attributes().style).to.not.contain("display: none");
+  });
+
   it("emits accordionOpen event when opening", async () => {
     const emitWrapper = mount(AVCollapser, {
       props: {

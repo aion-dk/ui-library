@@ -15,7 +15,12 @@ import { readFileSync } from "node:fs";
 const PACKAGE = "@assemblyvoting/electa-ui";
 const SKIP_LABEL = "skip-version";
 const BOT_AUTHORS = new Set(["dependabot[bot]"]);
-const RUNTIME_DEP_FIELDS = ["dependencies", "peerDependencies", "bundledDependencies"];
+const RUNTIME_DEP_FIELDS = [
+  "dependencies",
+  "peerDependencies",
+  "optionalDependencies",
+  "bundledDependencies",
+];
 
 const baseRef = process.env.BASE_REF || "origin/main";
 const title = process.env.PR_TITLE || "";
