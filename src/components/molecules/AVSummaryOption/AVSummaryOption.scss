@@ -82,6 +82,12 @@
   color: var(--bs-body-color-80);
 }
 
+// Breadcrumb items are flex items, which can't shrink below their longest word by default.
+.breadcrumb-item {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 // Bootstrap's breadcrumb separator floats left with padding on the right, which breaks in RTL.
 .breadcrumb-item + .breadcrumb-item {
   padding: 0;
