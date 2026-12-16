@@ -160,6 +160,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
 <template>
   <div class="w-100 h-100 vstack">
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- drag-and-drop only; the file input it labels handles keyboard and click -->
     <label
       :for="id"
       class="AVFileInput--dropzone-container rounded vstack justify-content-center align-items-center"
@@ -227,6 +228,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <div class="AVFileInput--header hstack align-items-center gap-2">
           <img
             v-if="showPreview"
+            alt=""
             class="AVFileInput--preview-img rounded-1"
             :src="generateURL(file)"
           />

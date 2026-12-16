@@ -78,6 +78,7 @@
     "eslint-plugin-oxlint": "^1.97.0",
     "eslint-plugin-storybook": "^10.6.8",
     "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "git-format-staged": "^4.0.2",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",

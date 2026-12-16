@@ -402,6 +402,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           }"
           :style="`${usageOnBackground}; ${backgroundHeight}; opacity: 0.1;`"
         ></div>
+        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the checkbox or counter inside is the keyboard control -->
         <section
           ref="el"
           class="AVOption card"

@@ -408,6 +408,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           </button>
         </div>
 
+        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the pile's edit button inside is the keyboard control, and its click bubbles up here -->
         <article
           v-for="(pile, index) in selectionPiles"
           :key="`preview-${index}`"

@@ -291,43 +291,37 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             <bdi>{{ getWriteInOption(option.reference) }}</bdi>
           </span>
         </p>
-        <p
+        <button
           v-if="remainingOptions > 0"
-          role="button"
-          class="mb-0"
+          type="button"
+          class="btn btn-link d-block p-0 text-reset"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = true"
         >
-          <u>
-            <em>
-              {{ t("js.components.AVPileSummary.and_n_more", { n: remainingOptions }) }}
-            </em>
-          </u>
-        </p>
-        <p
+          <em>{{ t("js.components.AVPileSummary.and_n_more", { n: remainingOptions }) }}</em>
+        </button>
+        <button
           v-if="showAllOptions"
-          role="button"
-          class="mb-0"
+          type="button"
+          class="btn btn-link d-block p-0 text-reset"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = false"
         >
-          <u
-            ><em>{{ t("js.components.AVPileSummary.show_less") }}</em></u
-          >
-        </p>
+          <em>{{ t("js.components.AVPileSummary.show_less") }}</em>
+        </button>
       </div>
     </div>
 
-    <div
+    <button
       v-if="activeState === 'overview'"
+      type="button"
       class="hstack btn btn-theme-danger-outline rounded-0"
-      role="button"
       :aria-label="t('js.components.AVPileSummary.aria_labels.delete_selection')"
       data-test="pile-summary-delete"
       @click.stop.prevent="emits('deleteSelection')"
     >
       <AVIcon icon="trash-can" />
-    </div>
+    </button>
   </div>
 </template>
 

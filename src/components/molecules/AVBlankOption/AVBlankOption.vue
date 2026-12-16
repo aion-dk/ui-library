@@ -49,6 +49,7 @@ const optionReference = "blank";
 </script>
 
 <template>
+  <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the checkbox inside is the keyboard control -->
   <div
     class="cursor-pointer"
     :class="{

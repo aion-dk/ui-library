@@ -79,6 +79,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                 :src="item.imageUrl"
                 style="object-fit: cover; max-height: 35px; max-width: 35px"
                 class="AVResultOption--image ratio ratio-1x1"
+                alt=""
                 aria-hidden="true"
                 data-test="result-image"
               />

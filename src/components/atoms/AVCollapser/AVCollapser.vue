@@ -73,14 +73,18 @@ const { t } = useLocalization(() => props.locale);
 
 <template>
   <template v-if="collapsable">
+    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- with the deferred button, that button is the keyboard control and this is a bigger target for the mouse -->
     <div
       :aria-controls="paneId"
-      tabindex="0"
+      :aria-expanded="useDeferredButton ? undefined : isOpen"
+      :role="useDeferredButton ? undefined : 'button'"
+      :tabindex="useDeferredButton ? undefined : 0"
       :class="{
         AVCollapser: !useDeferredButton,
       }"
       data-test="collapser-button"
       @click="triggerAccordion()"
+      @keydown.enter.space.prevent="!useDeferredButton && triggerAccordion()"
     >
       <slot name="toggle" :is-open="isOpen" :collapsable="collapsable" />
     </div>

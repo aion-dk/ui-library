@@ -245,9 +245,10 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             </h6>
           </template>
 
-          <a
+          <button
             v-if="groups?.remaining.length"
-            class="small w-fit cursor-pointer"
+            type="button"
+            class="btn btn-link p-0 small w-fit"
             :class="{
               'AVResourceSection--header-text': !forceLightTheme,
               'text-body': forceLightTheme,
@@ -260,7 +261,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                 ? t("js.components.AVResourceSection.show_less")
                 : t("js.components.AVResourceSection.show_all")
             }}
-          </a>
+          </button>
         </div>
 
         <!-- Party leader tag (when is party profile) -->
@@ -411,7 +412,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                   v-else
                   style="width: 100%; height: 100%; min-height: 400px"
                   :src="item.form_content.toString()"
-                  :aria-label="t('js.components.AVResourceSection.video')"
+                  :title="t('js.components.AVResourceSection.video')"
                 ></iframe>
               </div>
 

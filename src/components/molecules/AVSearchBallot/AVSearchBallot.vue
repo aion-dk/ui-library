@@ -111,6 +111,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           :id="`search_result_${option.reference}`"
           class="AVSearchBallot--option card-body"
           role="button"
+          tabindex="0"
           :aria-label="`${t('js.components.AVSearchBallot.aria_labels.go_to_option')} ${getMeaningfulLabel(
             option as unknown as IterableObject,
             i18nLocale,
@@ -118,6 +119,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           )}`"
           data-test="search-result"
           @click.prevent="highlightOption(option)"
+          @keydown.enter.space.prevent="highlightOption(option)"
         >
           <span
             class="text-decoration-underline"

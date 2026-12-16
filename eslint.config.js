@@ -5,6 +5,7 @@ import skipFormatting from "@vue/eslint-config-prettier/skip-formatting";
 import oxlint from "eslint-plugin-oxlint";
 import storybook from "eslint-plugin-storybook";
 import vueI18n from "@intlify/eslint-plugin-vue-i18n";
+import vueA11y from "eslint-plugin-vuejs-accessibility";
 
 // Inline styles (style="", :style, style strings built in <script>) that don't flip in RTL.
 // Stylelint covers the SCSS files; this covers what it can't see (AGENTS.md, styling rule 7).
@@ -42,6 +43,7 @@ export default [
   },
 
   ...pluginVue.configs["flat/essential"],
+  ...vueA11y.configs["flat/recommended"],
   ...vueTsEslintConfig(),
 
   {
@@ -65,6 +67,8 @@ export default [
     plugins: { "@intlify/vue-i18n": vueI18n },
     rules: {
       "vue/no-bare-strings-in-template": "error",
+      // A label needs either to wrap its input or point at it with for/id, not both.
+      "vuejs-accessibility/label-has-for": ["error", { required: { some: ["nesting", "id"] } }],
       "no-restricted-syntax": ["error", ...physicalStyleSelectors],
       "vue/no-restricted-syntax": [
         "error",

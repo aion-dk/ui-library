@@ -208,6 +208,10 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   or story-level `parameters` (see `AVIcon.stories.ts` for the pattern). Never give a
   disabled rule a `selector`: axe then limits the rule to that selector instead of
   skipping it, so it ends up off everywhere. To skip elements, use `context.exclude`.
+- **Accessibility lint** (`yarn lint`): `eslint-plugin-vuejs-accessibility` checks templates
+  (missing `alt`, clickable elements without a keyboard handler, ...). Use a real `<button>`
+  for anything clickable. A wrapper whose click only gives the mouse a bigger target, while
+  a control inside handles the keyboard, takes a disable comment naming that control.
 - **Layout stories:** components that render lists or lay out buttons get `Mobile` stories
   (`globals: { viewport: { value: "mobile375" } }`) and, for lists, `ManyItems` and
   `LongText` stories built from the `many` / `long_text` factory arguments. Give them

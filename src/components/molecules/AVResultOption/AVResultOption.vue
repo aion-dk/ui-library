@@ -78,6 +78,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           v-if="option.imageUrl"
           :src="option.imageUrl"
           class="AVResultOption--image ratio ratio-1x1"
+          alt=""
           aria-hidden="true"
           data-test="result-image"
         />
