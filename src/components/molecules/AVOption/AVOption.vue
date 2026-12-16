@@ -128,7 +128,7 @@ const hasChildren = computed(() => props.option.children && props.option.childre
 const votesAllowedPerOption = computed(() => {
   if (!props.option.selectable) return 0;
   if (exclusive.value) return 1;
-  return props.option.voteLimit || props.contest.markingType.votesAllowedPerOption || 1;
+  return props.contest.markingType.votesAllowedPerOption || 1;
 });
 
 const subOptionSelected = computed(() => {
