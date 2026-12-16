@@ -117,15 +117,20 @@
   margin-top: 0.125rem;
 }
 
+.AVVerticalStep--in-progress {
+  margin-inline-start: 1.5rem;
+}
+
+// inset-inline-start is too new for our target browsers.
+/* stylelint-disable property-disallowed-list */
 *[dir="ltr"] .AVVerticalStep--in-progress {
   left: 0;
-  margin-left: 1.5rem;
 }
 
 *[dir="rtl"] .AVVerticalStep--in-progress {
   right: 0;
-  margin-right: 1.5rem;
 }
+/* stylelint-enable property-disallowed-list */
 
 .AVVerticalStep--dark {
   .AVVerticalStep--line {

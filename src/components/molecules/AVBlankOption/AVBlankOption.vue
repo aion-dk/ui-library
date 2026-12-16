@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, ref, onUnmounted } from "vue";
 import type { PropType, SupportedLocale, PartialResult } from "@/types";
 import { useLocalization } from "@/composables/useLocalization";
 
@@ -44,25 +43,6 @@ const props = defineProps({
 
 const emits = defineEmits(["toggleBlank"]);
 
-const isRtl = ref<boolean>(false);
-
-const mutationObserver = ref<MutationObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
-
-onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-});
-
-onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
-
 const { t } = useLocalization(() => props.locale);
 
 const optionReference = "blank";
@@ -84,7 +64,7 @@ const optionReference = "blank";
         'AVBlankOption--accent': accentColor,
         'h-100': galleryMode,
       }"
-      :style="accentColor ? `border-${isRtl ? 'right' : 'left'}-color: ${accentColor};` : ''"
+      :style="accentColor ? `border-inline-start-color: ${accentColor};` : ''"
       :aria-label="t('js.components.AVBlankOption.aria_labels.option')"
       data-test="option-container"
     >

@@ -240,7 +240,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <div
       class="AVPileSummary--assign-card vstack border pb-0"
       :class="{
-        'border-end-0': activeState === 'overview',
+        'AVPileSummary--assign-card-overview': activeState === 'overview',
       }"
     >
       <header
@@ -275,20 +275,20 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         </p>
         <p v-for="(option, index) in shownOptions" :key="index" class="mb-0">
           {{ option.rank ? `${option.rank}: ` : "" }}
-          {{
+          <bdi>{{
             getMeaningfulLabel(
               option as unknown as IterableObject,
               i18nLocale,
               t("js.components.AVOption.aria_labels.option"),
             )
-          }}
+          }}</bdi>
           <span v-if="!!getWriteInOption(option.reference)">
             -
             <span class="badge bg-body-alt-10 text-body-70">
               <AVIcon icon="signature" />
               {{ t("js.components.AVSummaryOption.write_in") }}
             </span>
-            {{ getWriteInOption(option.reference) }}
+            <bdi>{{ getWriteInOption(option.reference) }}</bdi>
           </span>
         </p>
         <p

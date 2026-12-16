@@ -39,6 +39,11 @@
   width: 70px;
 }
 
+.AVOption--parent-badge {
+  padding-inline: 0.25rem 0.5rem;
+  text-align: start;
+}
+
 .AVOption--content {
   min-width: 0;
 }
@@ -70,14 +75,7 @@
 
   @include media-breakpoint-up(md) {
     border-top: none;
-
-    [dir="ltr"] & {
-      border-left: 1px solid var(--bs-border-color);
-    }
-
-    [dir="rtl"] & {
-      border-right: 1px solid var(--bs-border-color);
-    }
+    border-inline-start: 1px solid var(--bs-border-color);
   }
 }
 
@@ -92,13 +90,7 @@
 }
 
 .AVOption--children {
-  [dir="ltr"] & {
-    padding-left: 2.5rem;
-  }
-
-  [dir="rtl"] & {
-    padding-right: 2.5rem;
-  }
+  padding-inline-start: 2.5rem;
 }
 
 .AVOption--children .AVOption {

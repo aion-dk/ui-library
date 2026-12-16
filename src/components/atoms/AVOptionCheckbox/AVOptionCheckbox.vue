@@ -93,6 +93,7 @@ const { t } = useLocalization(() => props.locale);
         {{ t("js.components.AVOptionCheckbox.exclusive_option") }}
       </div>
     </div>
+    <!-- eslint-disable vue/no-restricted-class -- float: inline-start/end is too new for our target browsers, so the side comes from isRtl -->
     <button
       role="checkbox"
       type="button"
@@ -127,6 +128,7 @@ const { t } = useLocalization(() => props.locale);
         data-test="select"
       />
     </button>
+    <!-- eslint-enable vue/no-restricted-class -->
   </div>
 </template>
 

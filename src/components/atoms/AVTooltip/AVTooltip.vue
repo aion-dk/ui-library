@@ -39,7 +39,7 @@ defineProps({
       ...options,
     }"
   >
-    <span v-if="text" class="me-1">{{ text }}</span>
+    <span v-if="text" class="AVTooltip--text">{{ text }}</span>
     <slot v-else name="text"></slot>
     <AVIcon v-if="icon" :icon="icon" class="AVTooltip--icon" aria-hidden="true" />
   </span>

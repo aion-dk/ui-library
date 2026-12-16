@@ -27,6 +27,7 @@
 .AVFileInput--preview-card {
   background-color: var(--bs-tertiary-bg);
   max-height: 3rem;
+  padding-inline: 1rem 0.25rem;
 }
 
 .AVFileInput--preview-card.error {

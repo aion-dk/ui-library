@@ -221,7 +221,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       <div
         v-for="file in files"
         :key="file.name"
-        class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2 ps-3 pe-1"
+        class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2"
         :class="{ error: error }"
       >
         <div class="AVFileInput--header hstack align-items-center gap-2">
@@ -264,7 +264,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
         <div
           v-else
-          class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2 ps-3 pe-1"
+          class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2"
         >
           <div class="AVFileInput--header hstack align-items-center gap-2">
             <AVIcon icon="file" class="text-body-70" data-test="file-preview-icon" />

@@ -26,10 +26,19 @@
               "/--bs-gray-/",
               "/--bs-(?:light|dark|white|black)(?![-\\w])/",
               "/(?:rgba?|hsla?)\\(\\s*[\\d.]/"
-            ]
+            ],
+            "text-align": ["left", "right"],
+            "float": ["left", "right"],
+            "clear": ["left", "right"]
           },
           {
-            "message": "Use var(--bs-*) tokens that follow the colour mode: no literal rgb()/hsl() colours, no --bs-gray-* or --bs-light/dark/white/black (use the body-opacity or body tokens), and var() must reference a --custom-property"
+            "message": "Use var(--bs-*) tokens that follow the colour mode: no literal rgb()/hsl() colours, no --bs-gray-* or --bs-light/dark/white/black (use the body-opacity or body tokens), and var() must reference a --custom-property. For RTL, use text-align: start/end; float and clear need a [dir] pair with a disable comment"
+          }
+        ],
+        "property-disallowed-list": [
+          ["/^(?:margin|padding|border)-(?:left|right)/", "left", "right"],
+          {
+            "message": "Not mirrored in RTL: use margin/padding/border-inline-start/end. left/right have no logical equivalent our target browsers support: use a [dir] pair with a disable comment"
           }
         ]
       }

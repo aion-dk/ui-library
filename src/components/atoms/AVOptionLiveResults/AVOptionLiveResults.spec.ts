@@ -33,7 +33,9 @@ describe("AVOptionLiveResults", () => {
     expect(wrapper.findAll("[data-test=partial-results-external]").length).to.eq(0);
     expect(wrapper.find("[data-test=partial-results-internal]").text()).to.not.contain("-");
     expect(wrapper.find("[data-test=partial-results-internal]").text()).to.not.contain("%");
-    expect(wrapper.find("[data-test=partial-results-internal]").classes()).to.not.contain("ms-1");
+    expect(wrapper.find("[data-test=partial-results-internal]").classes()).to.not.contain(
+      "AVOptionLiveResults--external",
+    );
     expect(wrapper.find("[data-test=partial-results-internal]").classes()).to.not.contain("mt-1");
 
     let isReady = false;
@@ -76,7 +78,9 @@ describe("AVOptionLiveResults", () => {
 
     expect(wrapper.find("[data-test=partial-results-external]")).to.exist;
     expect(wrapper.findAll("[data-test=partial-results-internal]").length).to.eq(0);
-    expect(wrapper.find("[data-test=partial-results-external]").classes()).to.contain("ms-1");
+    expect(wrapper.find("[data-test=partial-results-external]").classes()).to.contain(
+      "AVOptionLiveResults--external",
+    );
     expect(wrapper.find("[data-test=partial-results-external]").classes()).to.contain("mt-1");
   });
 

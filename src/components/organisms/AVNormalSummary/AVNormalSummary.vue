@@ -101,7 +101,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             </small>
           </div>
 
-          <div class="ms-4 vstack gap-2">
+          <div class="AVNormalSummary--children vstack gap-2">
             <AVResultOption
               v-for="child in item.children"
               :key="`result_for_${item.reference}_${child.reference}`"

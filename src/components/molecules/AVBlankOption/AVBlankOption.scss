@@ -7,13 +7,7 @@
 }
 
 .AVBlankOption--accent {
-  [dir="ltr"] & {
-    border-left-width: 8px;
-  }
-
-  [dir="rtl"] & {
-    border-right-width: 8px;
-  }
+  border-inline-start-width: 8px;
 }
 
 .AVBlankOption--title {

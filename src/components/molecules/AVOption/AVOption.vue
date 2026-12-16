@@ -267,8 +267,8 @@ const coloredEdgeStyle = computed(() => {
   if (props.option?.accentColor || props.parentColor || props.parentTitle) {
     const color = props.option.accentColor || props.parentColor || bsBorderColor.value;
     let baseStyleText = `
-      border-${isRtl.value ? "right" : "left"}-color: ${color};
-      border-${isRtl.value ? "right" : "left"}-width: 0.5rem;
+      border-inline-start-color: ${color};
+      border-inline-start-width: 0.5rem;
     `;
 
     if (props.option?.accentColor && !props.parentTitle) return baseStyleText;
@@ -440,8 +440,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             style="max-height: fit-content"
           >
             <div
-              class="ps-1 pe-2 pb-1 mt-n1 small rounded-0 text-wrap w-100"
-              :class="isRtl ? 'text-end' : 'text-start'"
+              class="AVOption--parent-badge pb-1 mt-n1 small rounded-0 text-wrap w-100"
               :style="parentStyle"
               data-test="parent-bagde"
             >
@@ -457,6 +456,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             data-test="option-container"
           >
             <!-- CROSS (GALLERY MODE - ONLY SUPPORTS SINGLE CROSS) -->
+            <!-- eslint-disable vue/no-restricted-class -- inset-inline-* is too new for our target browsers, so the side comes from isRtl -->
             <div
               v-if="contest.mode === 'gallery'"
               :ref="`crossesFor${option.reference}`"
@@ -485,6 +485,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                 />
               </div>
             </div>
+            <!-- eslint-enable vue/no-restricted-class -->
             <div
               class="AVOption--content vstack gap-2 p-3 align-items-start justify-content-center"
               :style="`max-width: calc(100% - ${getCrossesWidth}px);`"

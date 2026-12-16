@@ -13,6 +13,8 @@
   @include media-breakpoint-up(lg) {
     width: fit-content;
 
+    // float: inline-end is too new for our target browsers.
+    /* stylelint-disable declaration-property-value-disallowed-list */
     [dir="ltr"] & {
       float: right;
     }
@@ -20,5 +22,6 @@
     [dir="rtl"] & {
       float: left;
     }
+    /* stylelint-enable declaration-property-value-disallowed-list */
   }
 }

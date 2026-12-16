@@ -20,6 +20,11 @@
   overflow-wrap: break-word;
 }
 
+// !important to beat Bootstrap's .border utility.
+.AVPileSummary--assign-card-overview {
+  border-inline-end-width: 0 !important;
+}
+
 .AVPileSummary--grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

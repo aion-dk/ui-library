@@ -139,9 +139,22 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 6. Never `@import` Bootstrap SCSS inside a scoped `<style>` — it re-emits the whole
    utilities layer per component into `styles.css`. Four legacy offenders exist
    (AVOption, AVSubmissionHelper, AVSplitHelper, AVResourceSection); don't add a fifth.
-7. RTL: logical properties/utilities only (`ms-*/pe-*`, `margin-inline-start`); for
-   inline styles use the `isRtl` MutationObserver pattern (see `AVOption.vue`).
-   Arabic auto-flips in Storybook via `storybook-addon-rtl`.
+7. RTL: no consumer app builds an RTL Bootstrap, so the directional utilities (`ms-*`,
+   `pe-*`, `text-start`, `float-end`, `start-0`, `border-end`, ...) are plain left/right
+   and don't flip in Arabic. `vue/no-restricted-class` fails lint on them. Use `gap-*`
+   between siblings, or a class in the component's SCSS with logical properties
+   (`margin-inline-start`, `padding-inline-end`, `border-inline-start`,
+   `text-align: start`); in inline styles too (`border-inline-start-color: ${color}`).
+   Stylelint fails on `margin-left`, `padding-right`, `text-align: left` and the like in
+   SCSS, and ESLint in `style`, `:style` and style strings built in `<script>`. Not every
+   logical property works in our target browsers (see Pitfalls): `inset-inline-*` (for
+   `left`/`right`) and `float: inline-*` don't. For those
+   use a `[dir="ltr"]` / `[dir="rtl"]` pair in SCSS with a `stylelint-disable` comment, or
+   the `isRtl` MutationObserver pattern with an `eslint-disable` comment (see `AVOption.vue`).
+   Wrap data text (option titles, write-ins, values) that sits next to punctuation or
+   other text in `<bdi>`, so a Latin name in an Arabic sentence doesn't reorder the line.
+   In Storybook, the RTL toolbar toggle or the Arabic locale sets `dir` on `<html>`, as the
+   host apps do. Nothing in CI checks the result, so look at changed stories in RTL.
 8. Order inside `bootstrap.customized.scss` is load-bearing: flags/maps → `functions` →
    palette/overrides → `variables` → `$utilities`/`$theme-colors` merges → `bootstrap`.
    Insert changes at the correct layer.
@@ -194,6 +207,11 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
   or story-level `parameters` (see `AVIcon.stories.ts` for the pattern). Never give a
   disabled rule a `selector`: axe then limits the rule to that selector instead of
   skipping it, so it ends up off everywhere. To skip elements, use `context.exclude`.
+- **Layout stories:** components that render lists or lay out buttons get `Mobile` stories
+  (`globals: { viewport: { value: "mobile375" } }`) and, for lists, `ManyItems` and
+  `LongText` stories built from the `many` / `long_text` factory arguments. Give them
+  `play: expectNoOverflow` from `.storybook/checks.ts`: it fails when content is wider
+  than its box, which Storybook's padded canvas often hides.
 
 ## Release & branches
 
