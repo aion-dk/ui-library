@@ -184,7 +184,7 @@ const titleId = useId();
         <AVResultSummaryItem
           v-if="Number.isFinite(voteCounts.excludedCount)"
           :title="t('js.components.AVInstantRunoffSummary.summary.null_votes')"
-          :value="voteCounts.excludedCount"
+          :value="voteCounts.excludedCount ?? ''"
           reference="null_votes"
         />
 

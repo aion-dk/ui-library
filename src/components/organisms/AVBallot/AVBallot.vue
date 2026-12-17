@@ -310,7 +310,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
       <AVBlankOption
         v-if="contest.markingType.blankSubmission === 'active_choice'"
-        :checked="selectionPile.explicitBlank"
+        :checked="selectionPile.explicitBlank ?? false"
         :error="!isBelgianBallot && errors.some((err) => err.message.includes('blank'))"
         :disabled="disabled"
         :invalid="!isValid"
@@ -350,7 +350,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       </template>
       <AVBlankOption
         v-if="contest.markingType.blankSubmission === 'active_choice'"
-        :checked="selectionPile.explicitBlank"
+        :checked="selectionPile.explicitBlank ?? false"
         :error="!isBelgianBallot && errors.some((err) => err.message.includes('blank'))"
         :disabled="disabled"
         :invalid="!isValid"
