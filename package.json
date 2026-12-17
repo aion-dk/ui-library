@@ -1,6 +1,6 @@
 {
   "name": "@assemblyvoting/electa-ui",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "license": "MIT",
   "publishConfig": {
     "access": "public"
@@ -9,7 +9,17 @@
   "source": "./src/index.ts",
   "exports": {
     ".": "./dist/index.js",
-    "./styles": "./dist/styles.css"
+    "./styles": "./dist/styles.css",
+    "./eslint": {
+      "types": "./dist/config/eslint.d.ts",
+      "default": "./dist/config/eslint.js"
+    },
+    "./stylelint": "./dist/config/stylelint.js",
+    "./stylelint-dark-mode": "./dist/config/stylelint-dark-mode.js",
+    "./browsers": {
+      "types": "./dist/config/browsers.d.ts",
+      "default": "./dist/config/browsers.js"
+    }
   },
   "browser": {
     "./styles": "./dist/styles.css"
@@ -41,7 +51,7 @@
   },
   "dependencies": {
     "@assemblyvoting/js-client": "^7.1.4",
-    "@assemblyvoting/types": "^1.3.4",
+    "@assemblyvoting/types": "^1.3.5",
     "@fontsource/open-sans": "^5.3.0",
     "@fontsource/pt-mono": "^5.3.0",
     "@fontsource/rubik": "^5.3.0",

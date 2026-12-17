@@ -16,7 +16,8 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const shipsCode = (file) =>
-  file.startsWith("src/") && file !== "src/App.vue" && !/\.(stories|spec)\.ts$/.test(file);
+  file.startsWith("config/") ||
+  (file.startsWith("src/") && file !== "src/App.vue" && !/\.(stories|spec)\.ts$/.test(file));
 
 const SKIP_LABEL = "skip-version";
 const BOT_AUTHORS = new Set(["dependabot[bot]"]);

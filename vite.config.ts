@@ -4,6 +4,7 @@ import dts from "vite-plugin-dts";
 import { defineConfig, type ConfigEnv, type PluginOption } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { viteStaticCopy } from "vite-plugin-static-copy";
+import { cssTarget } from "./config/browsers.js";
 
 let vueDevToolsPlugin: unknown = null;
 try {
@@ -68,6 +69,11 @@ export default defineConfig((env: ConfigEnv) => {
           dest: "src/bootstrap",
           rename: { stripBase: true },
         },
+        // Lint and build settings shared with the apps (package.json exports ./eslint, ./stylelint, ...).
+        {
+          src: resolve(import.meta.dirname, "config"),
+          dest: ".",
+        },
       ],
     }),
   );
@@ -104,9 +110,7 @@ export default defineConfig((env: ConfigEnv) => {
       chunkSizeWarningLimit: 2000,
       minify: true,
       cssMinify: true,
-      // Oldest browsers conference supports (its browsers.json). Without this the CSS minifier
-      // emits syntax they ignore, e.g. `@media (width>=576px)` breakpoints.
-      cssTarget: ["chrome81", "edge81", "firefox76", "safari13.1", "ios13.3"],
+      cssTarget,
     },
     resolve: {
       alias: {
