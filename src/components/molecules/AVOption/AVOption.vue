@@ -59,7 +59,7 @@ const props = defineProps({
     default: null,
   },
   parentColor: {
-    type: String as PropType<`#${string}`>,
+    type: String as PropType<string | null>,
     default: null,
   },
   parentTitle: {

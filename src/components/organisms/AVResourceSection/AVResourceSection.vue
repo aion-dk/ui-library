@@ -349,7 +349,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                   <AVLinkVisualizer
                     v-for="link in item.form_content"
                     :key="(link as Url).attributes.name"
-                    :link="link"
+                    :link="link as Url"
                     :large="!summary"
                   />
                 </div>

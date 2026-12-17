@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { PropType, Url, AVLinkVisualizerKey, AVLinkVisualizerType } from "@/types";
+import type { PropType, Url, AVLinkVisualizerKey, AVLinkVisualizerType, IconName } from "@/types";
 
 const props = defineProps({
   link: {
@@ -25,10 +25,11 @@ const regexps: AVLinkVisualizerType = {
   tiktok: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?tiktok\.com\//gm),
 };
 
-const icon = computed(() => {
-  let tempIcon = "link";
+const icon = computed((): IconName => {
+  let tempIcon: IconName = "link";
   Object.keys(regexps).map((key) => {
-    if (regexps[key as AVLinkVisualizerKey].test(props.link.attributes.url)) tempIcon = key;
+    if (regexps[key as AVLinkVisualizerKey].test(props.link.attributes.url))
+      tempIcon = key as AVLinkVisualizerKey;
   });
   return tempIcon;
 });

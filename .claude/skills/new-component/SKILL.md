@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Scaffold a new AV component in electa-ui — all co-located files, the 7 wiring touchpoints, and verification. Use when adding any component to src/components.
+description: Scaffold a new AV component in electa-ui — all co-located files, the wiring touchpoints, and verification. Use when adding any component to src/components.
 ---
 
 # New component procedure
@@ -195,19 +195,16 @@ justified exclusion in `vitest.config.ts`.
 
 ## 2. Wire it up (the part everyone forgets)
 
-| #   | File                           | What                                                                                                    |
-| --- | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
-| 1   | `src/components/index.ts`      | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
-| 2   | `src/index.ts` — import list   | add `AVFoo` under the right section comment                                                             |
-| 3   | `src/index.ts` — `install()`   | `app.component("AVFoo", AVFoo);`                                                                        |
-| 4   | `src/index.ts` — named exports | add `AVFoo` to the final `export { ... }` block                                                         |
-| 5   | `src/i18n/LocalMessages.ts`    | translated only: import messages + add to the `components` object                                       |
-| 6   | `src/types/components.ts`      | only if `.types.ts` exists: re-export in the right section                                              |
-| 7   | `src/constants/components.ts`  | only if new option arrays: `as const` array under `// AVFoo`                                            |
-| 8   | `.storybook/preview.ts`        | only if other components' stories render AVFoo as a child                                               |
+| #   | File                          | What                                                                                                    |
+| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 1   | `src/components/index.ts`     | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
+| 2   | `src/i18n/LocalMessages.ts`   | translated only: import messages + add to the `components` object                                       |
+| 3   | `src/types/components.ts`     | only if `.types.ts` exists: re-export in the right section                                              |
+| 4   | `src/constants/components.ts` | only if new option arrays: `as const` array under `// AVFoo`                                            |
+| 5   | `.storybook/preview.ts`       | only if other components' stories render AVFoo as a child                                               |
 
-Spots 2–4 are all in `src/index.ts`; missing any one leaves the component working in some
-consumers and broken in others.
+`src/index.ts` registers, exports and types everything `src/components/index.ts` exports,
+so there is nothing to add there.
 
 ## 3. Verify
 

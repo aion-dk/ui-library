@@ -39,26 +39,27 @@ Components live in `src/components/{atoms,molecules,organisms,templates}/AVName/
 assets co-located. Everything public flows through two barrels — `src/components/index.ts`
 and `src/index.ts` — and the package installs as a Vue plugin whose `install()` globally
 registers every component and `provide`s the i18n instance and `iconNames` (DI contract —
-do not break it). Domain types come from `@assemblyvoting/types`, always imported via
+do not break it). `src/index.ts` registers, re-exports and declares in Vue's
+`GlobalComponents` (so host apps' `vue-tsc` checks the props they pass) whatever
+`src/components/index.ts` exports, so that barrel exports components and nothing else. Domain types come from `@assemblyvoting/types`, always imported via
 `@/types`. Story/spec fixtures come from factories in `src/examples` (`getOption`,
 `getContest`, ...) — never inline domain objects.
 
 ## Adding a component — definition of done
 
-Full procedure + file templates: `.claude/skills/new-component/SKILL.md`. The 7 touchpoints:
+Full procedure + file templates: `.claude/skills/new-component/SKILL.md`. The 6 touchpoints:
 
 1. `src/components/<level>/AVFoo/` — `AVFoo.vue`, `AVFoo.scss`, `AVFoo.stories.ts`,
    `AVFoo.spec.ts`, `index.ts` (3-line default export); plus `AVFoo.messages.ts` if it has
    text and `AVFoo.types.ts` if it has public prop types.
 2. `src/components/index.ts` — export in the correct `// ATOMS/MOLECULES/...` section.
-3. `src/index.ts` — **three** spots: the import list, `app.component("AVFoo", AVFoo)` in
-   `install()`, and the named-export block. Missing one leaves the component half-wired.
-4. Translated? Register the messages file in `src/i18n/LocalMessages.ts`
+   That alone registers, exports and types it in `src/index.ts`.
+3. Translated? Register the messages file in `src/i18n/LocalMessages.ts`
    (`src/i18n/messages.spec.ts` fails if you don't).
-5. Has `.types.ts`? Re-export from `src/types/components.ts`.
-6. New option unions? `as const` array in `src/constants/components.ts` (SCREAMING_SNAKE,
+4. Has `.types.ts`? Re-export from `src/types/components.ts`.
+5. New option unions? `as const` array in `src/constants/components.ts` (SCREAMING_SNAKE,
    grouped under a `// AVFoo` comment) + derived type; reuse the array as Storybook options.
-7. Rendered inside other components' stories? Also register in `.storybook/preview.ts`.
+6. Rendered inside other components' stories? Also register in `.storybook/preview.ts`.
 
 Missing `.spec.ts` will sink the coverage gate: thresholds are lines 90 / functions 90 /
 statements 80 / branches 70 over `src/components/**` + `src/helpers/**` (exclusions in

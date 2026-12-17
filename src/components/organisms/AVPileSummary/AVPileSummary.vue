@@ -119,7 +119,7 @@ const optionSummaries = computed(() => {
         title: optionContent.title,
         handle: selection.reference,
         image: optionContent.image,
-        accentColor: optionContent.accentColor as `#${string}`,
+        accentColor: optionContent.accentColor,
         crosses: 1,
         parent: optionContent.parentContent,
         writeIn: selection.text,
@@ -209,9 +209,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         v-for="(option, index) in orderedSummaryOptions"
         :key="index"
         :option="option"
-        :multiple-votes-allowed="
-          contest.markingType.votesAllowedPerOption && contest.markingType.votesAllowedPerOption > 1
-        "
+        :multiple-votes-allowed="(contest.markingType.votesAllowedPerOption ?? 0) > 1"
         :parents="
           option.parent ? getAllParents(option.parent, option.parent ? [option.parent] : []) : []
         "
