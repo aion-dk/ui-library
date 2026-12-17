@@ -12,7 +12,7 @@ const props = defineProps({
     required: true,
   },
   activeAssigned: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: null,
   },
   locale: {

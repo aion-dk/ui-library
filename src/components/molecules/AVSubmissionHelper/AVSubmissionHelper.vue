@@ -29,7 +29,7 @@ const props = defineProps({
     default: false,
   },
   voiceCredits: {
-    type: Object as PropType<VoiceCredits>,
+    type: Object as PropType<VoiceCredits | null>,
     default: null,
   },
   locale: {

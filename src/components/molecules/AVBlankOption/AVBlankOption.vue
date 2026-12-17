@@ -16,7 +16,7 @@ const props = defineProps({
     default: false,
   },
   partialResults: {
-    type: Object as PropType<PartialResult>,
+    type: Object as PropType<PartialResult | null>,
     default: null,
   },
   accentColor: {

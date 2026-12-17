@@ -46,7 +46,7 @@ const props = defineProps({
     default: "square",
   },
   writeIn: {
-    type: String,
+    type: String as PropType<string | null>,
     default: null,
   },
   counterInterface: {

@@ -38,7 +38,7 @@ const props = defineProps({
     required: true,
   },
   pileIndex: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: null,
   },
   isEditing: {
@@ -68,6 +68,8 @@ const props = defineProps({
 });
 
 const showAllOptions = ref(false);
+
+const selectionNumber = computed(() => (props.pileIndex ?? 0) + 1);
 
 const blankSelected = computed(() => {
   return props.selectionPile.optionSelections.length === 0;
@@ -174,7 +176,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         class="btn btn-link btn-sm stretched-link"
         :aria-label="
           t('js.components.AVPileSummary.aria_labels.edit_selection', {
-            ballot_selection: pileIndex + 1,
+            ballot_selection: selectionNumber,
           })
         "
         data-test="pile-summary-edit"
@@ -184,7 +186,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       </button>
       <template v-if="contest.markingType.maxPiles !== 1">
         <span
-          >{{ t("js.components.AVPileSummary.selection") }} {{ pileIndex + 1 }} /
+          >{{ t("js.components.AVPileSummary.selection") }} {{ selectionNumber }} /
           {{ totalPiles }}</span
         >
         <span class="AVPileSummary--summary-header-text my-0">
@@ -253,7 +255,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             class="btn btn-link btn-sm stretched-link"
             :aria-label="
               t('js.components.AVPileSummary.aria_labels.edit_selection', {
-                ballot_selection: pileIndex + 1,
+                ballot_selection: selectionNumber,
               })
             "
             data-test="pile-summary-edit"
@@ -261,7 +263,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           >
             <AVIcon icon="pen-to-square"></AVIcon>
           </button>
-          <span>{{ t("js.components.AVPileSummary.ballot_selection") }} {{ pileIndex + 1 }}</span>
+          <span>{{ t("js.components.AVPileSummary.ballot_selection") }} {{ selectionNumber }}</span>
         </div>
         <span v-if="activeState === 'overview' || isEditing" data-test="pile-summary-assigned">
           {{ t("js.components.AVPileSummary.assigned") }}
