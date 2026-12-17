@@ -59,6 +59,18 @@ describe("AVLinkVisualizer", () => {
     expect(wrapper.find("[data-test=icon]").attributes().icon).to.eq("twitter");
   });
 
+  it("recognises a new link of the same kind", async () => {
+    const instance = mount(AVLinkVisualizer, {
+      props: { link: getUrl("github") },
+      global: { stubs: { AVIcon: { template: "<span />" } } },
+    });
+    await instance.setProps({
+      link: { attributes: { name: "Other", url: "https://github.com/other" } },
+    });
+
+    expect(instance.find("[data-test=icon]").attributes().icon).to.eq("github");
+  });
+
   it("opens external link", async () => {
     expect(window.open).not.toBeCalled();
     await wrapper.trigger("click");

@@ -199,7 +199,7 @@ justified exclusion in `vitest.config.ts`.
 | --- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
 | 1   | `src/components/index.ts`     | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
 | 2   | `src/i18n/LocalMessages.ts`   | translated only: import messages + add to the `components` object                                       |
-| 3   | `src/types/components.ts`     | only if `.types.ts` exists: re-export in the right section                                              |
+| 3   | `src/types/components.ts`     | only if `.types.ts` exists: re-export in the right section (makes it public)                            |
 | 4   | `src/constants/components.ts` | only if new option arrays: `as const` array under `// AVFoo`                                            |
 | 5   | `.storybook/preview.ts`       | only if other components' stories render AVFoo as a child                                               |
 

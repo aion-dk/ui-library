@@ -31,12 +31,9 @@ export type {
   ResourceItem,
   ResourceData,
   Resource,
-  BootstrapColor,
-  BootstrapBasicSize,
-  BootstrapExpandedSize,
-  ImageOption,
-  CandidacyResource,
 } from "@/types";
+
+export type * from "@/types/components";
 
 export type {
   Alert as IAlert,

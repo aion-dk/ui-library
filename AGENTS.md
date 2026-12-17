@@ -56,7 +56,8 @@ Full procedure + file templates: `.claude/skills/new-component/SKILL.md`. The 6 
    That alone registers, exports and types it in `src/index.ts`.
 3. Translated? Register the messages file in `src/i18n/LocalMessages.ts`
    (`src/i18n/messages.spec.ts` fails if you don't).
-4. Has `.types.ts`? Re-export from `src/types/components.ts`.
+4. Has `.types.ts`? Re-export from `src/types/components.ts`, which `src/index.ts` exports
+   to consumers.
 5. New option unions? `as const` array in `src/constants/components.ts` (SCREAMING_SNAKE,
    grouped under a `// AVFoo` comment) + derived type; reuse the array as Storybook options.
 6. Rendered inside other components' stories? Also register in `.storybook/preview.ts`.
