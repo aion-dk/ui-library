@@ -1,6 +1,7 @@
 import { useEffect, useGlobals } from "storybook/preview-api";
 import type { Decorator } from "@storybook/vue3-vite";
 import { switchLocale } from "../src/i18n";
+import { isRtlLocale } from "@assemblyvoting/types/constants";
 import { computed, ref, watch, type ComputedRef, type Ref } from "vue";
 
 const sbLocale = ref<Locale>("en");
@@ -20,8 +21,8 @@ const decorators: Decorator[] = [
     useEffect(() => {
       const localeChanged = lastLocale !== null && locale !== lastLocale;
       lastLocale = locale;
-      if (!localeChanged && locale !== "ar") return;
-      const localeDir = locale === "ar" ? "rtl" : "ltr";
+      if (!localeChanged && !isRtlLocale(locale)) return;
+      const localeDir = isRtlLocale(locale) ? "rtl" : "ltr";
       if (addonRtl !== localeDir) updateGlobals({ addonRtl: localeDir });
     }, [locale]);
 

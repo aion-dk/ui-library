@@ -1,47 +1,14 @@
 {
-  "extends": ["stylelint-config-standard-scss"],
+  "extends": ["stylelint-config-standard-scss", "./config/stylelint.js"],
   "rules": {
     "selector-class-pattern": "^[A-Za-z][A-Za-z0-9]*(?:[-_]{1,2}[A-Za-z0-9]+)*$",
     "selector-id-pattern": "^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$",
-    "no-empty-source": null,
-    "declaration-property-value-disallowed-list": [
-      {
-        "/.*/": ["/var\\(\\s*(?!--)/"]
-      },
-      {
-        "message": "var() must reference a custom property starting with \"--\""
-      }
-    ]
+    "no-empty-source": null
   },
   "overrides": [
     {
       "files": ["src/components/**/*.scss"],
-      "rules": {
-        "color-no-hex": true,
-        "color-named": "never",
-        "declaration-property-value-disallowed-list": [
-          {
-            "/.*/": [
-              "/var\\(\\s*(?!--)/",
-              "/--bs-gray-/",
-              "/--bs-(?:light|dark|white|black)(?![-\\w])/",
-              "/(?:rgba?|hsla?)\\(\\s*[\\d.]/"
-            ],
-            "text-align": ["left", "right"],
-            "float": ["left", "right"],
-            "clear": ["left", "right"]
-          },
-          {
-            "message": "Use var(--bs-*) tokens that follow the colour mode: no literal rgb()/hsl() colours, no --bs-gray-* or --bs-light/dark/white/black (use the body-opacity or body tokens), and var() must reference a --custom-property. For RTL, use text-align: start/end; float and clear need a [dir] pair with a disable comment"
-          }
-        ],
-        "property-disallowed-list": [
-          ["/^(?:margin|padding|border)-(?:left|right)/", "left", "right"],
-          {
-            "message": "Not mirrored in RTL: use margin/padding/border-inline-start/end. left/right have no logical equivalent our target browsers support: use a [dir] pair with a disable comment"
-          }
-        ]
-      }
+      "extends": ["./config/stylelint-dark-mode.js"]
     }
   ]
 }

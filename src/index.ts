@@ -3,7 +3,13 @@ import type { I18n } from "vue-i18n";
 import localI18n from "@/i18n";
 import FloatingVue from "floating-vue";
 import "floating-vue/dist/style.css";
-import { iconNames, humanizeDate, getTextContrastColor, getMeaningfulLabel } from "@/helpers";
+import {
+  iconNames,
+  humanizeDate,
+  getTextContrastColor,
+  getMeaningfulLabel,
+  setDocumentLocale,
+} from "@/helpers";
 
 export {
   Alert,
@@ -66,7 +72,7 @@ export default {
 
 export * from "@/components";
 
-export { iconNames, getMeaningfulLabel, getTextContrastColor, humanizeDate };
+export { iconNames, getMeaningfulLabel, getTextContrastColor, humanizeDate, setDocumentLocale };
 
 // Lets the host apps' vue-tsc check the props passed to the globally registered components.
 type ElectaComponents = typeof components;

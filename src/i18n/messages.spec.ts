@@ -1,59 +1,23 @@
 import { chai, describe, it, expect } from "vitest";
 import { SUPPORTED_LOCALES } from "@/constants";
+import { localeCoverageProblems, type LocaleMessages } from "@assemblyvoting/types/testing";
 import messages from "./LocalMessages";
 
-type Messages = { [key: string]: string | Messages };
-
-const files = import.meta.glob<Record<string, Messages>>("../components/**/*.messages.ts", {
+const files = import.meta.glob<Record<string, LocaleMessages>>("../components/**/*.messages.ts", {
   eager: true,
   import: "default",
 });
 
 chai.config.truncateThreshold = 0;
 
-const registered = messages as Record<string, { js: { components: Messages } }>;
+const registered = messages as Record<string, { js: { components: LocaleMessages } }>;
 
-const keyPaths = (tree: Messages, prefix = ""): string[] =>
-  Object.entries(tree).flatMap(([key, value]) =>
-    typeof value === "string" ? [`${prefix}${key}`] : keyPaths(value, `${prefix}${key}.`),
-  );
-
-const valueAt = (tree: Messages, path: string): string | Messages | undefined =>
-  path
-    .split(".")
-    .reduce<string | Messages | undefined>(
-      (node, key) => (typeof node === "object" ? node[key] : undefined),
-      tree,
-    );
-
-const problemsIn = (component: string, translations: Record<string, Messages>): string[] => {
-  const problems: string[] = [];
-  const enKeys = keyPaths(translations.en ?? {});
-
-  if (!registered.en?.js.components[component]) {
-    problems.push(`${component}: not registered in LocalMessages`);
-  }
-
-  for (const locale of SUPPORTED_LOCALES) {
-    const tree = translations[locale];
-    if (!tree) {
-      problems.push(`${component} ${locale}: missing locale`);
-      continue;
-    }
-    const keys = keyPaths(tree);
-    for (const key of enKeys.filter((key) => !keys.includes(key))) {
-      problems.push(`${component} ${locale}: missing ${key}`);
-    }
-    for (const key of keys.filter((key) => !enKeys.includes(key))) {
-      problems.push(`${component} ${locale}: extra ${key}`);
-    }
-    for (const key of keys.filter((key) => String(valueAt(tree, key)).trim() === "")) {
-      problems.push(`${component} ${locale}: empty ${key}`);
-    }
-  }
-
-  return problems;
-};
+const problemsIn = (component: string, translations: Record<string, LocaleMessages>): string[] => [
+  ...(registered.en?.js.components[component]
+    ? []
+    : [`${component}: not registered in LocalMessages`]),
+  ...localeCoverageProblems(translations).map((problem) => `${component} ${problem}`),
+];
 
 const problems = Object.entries(files).flatMap(([path, translations]) =>
   problemsIn(path.split("/").pop()!.replace(".messages.ts", ""), translations),

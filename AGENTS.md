@@ -96,8 +96,8 @@ statements 80 / branches 70 over `src/components/**` + `src/helpers/**` (exclusi
   `eslint.config.js`: `vue/no-bare-strings-in-template` (plain text and static attributes
   such as `aria-label="..."`) and `@intlify/vue-i18n/no-raw-text` (string literals inside
   `{{ }}`, such as `{{ ok ? "Yes" : "No" }}`). Text made only of punctuation is allowed.
-  - If a new symbol trips them (say `±`), add it to the `ignorePattern` in
-    `eslint.config.js` instead of adding a disable comment on that line.
+  - If a new symbol trips them (say `±`), add it to `noRawTextIgnorePattern` in
+    `config/eslint.js` instead of adding a disable comment on that line.
   - A disable comment is only for text no voter ever sees (Storybook-only content). Name
     the rule and give a reason after `--`. When the text starts on the comment's own line,
     `disable-next-line` doesn't apply; use an `eslint-disable` / `eslint-enable` pair (see
@@ -130,7 +130,8 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
    `bundledDependencies: ["bootstrap"]` exists).
 3. Use `var(--bs-*)` tokens, not literal colors, and check the prefix character by
    character: `var(bg-gray-300)` compiles fine and renders nothing (commit `1760437`).
-   Stylelint (`.stylelintrc.json`) enforces this in component SCSS: no hex, named or
+   Stylelint (`config/stylelint-dark-mode.js`, applied to `src/components` by
+   `.stylelintrc.json`) enforces this in component SCSS: no hex, named or
    numeric `rgb()`/`hsl()` colours, no `--bs-gray-*` or `--bs-light/dark/white/black`
    (they ignore dark mode), and `var()` must name a `--` property. A token inside
    `rgb()` is fine, e.g. `rgb(var(--bs-black-rgb), 0.1)` for a shadow. A deliberate
@@ -204,6 +205,23 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
     deliberate fixed colour (e.g. a white card on a coloured hero), disable it on that line
     with a reason.
 
+## Shared with the apps
+
+`config/` holds lint and build settings that ui-library uses and the apps import, so the
+rules above aren't copied into every repo. The build copies it to `dist/config/`, and
+`package.json` exports it:
+
+- `@assemblyvoting/electa-ui/eslint`: `templateRules({ darkMode })` for Vue templates
+  (translated text, labelled controls, RTL-safe classes and inline styles; `darkMode` adds
+  the fixed-colour bans from styling rule 10). Apps register the plugins themselves.
+- `@assemblyvoting/electa-ui/stylelint` and `/stylelint-dark-mode`: the RTL and `var()`
+  rules, and those plus the colour rules from styling rule 3.
+- `@assemblyvoting/electa-ui/browsers`: `cssTarget` for Vite.
+
+A change in `config/` changes the apps' lint or build, so `version-check` counts it as
+shipped code. `setDocumentLocale(locale)` (main entry) sets `lang` and `dir` on `<html>`
+with types' `isRtlLocale()`: apps call it instead of keeping their own RTL list.
+
 ## Testing
 
 - **Unit** (`yarn test-coverage`): jsdom, chai-style assertions, co-located
@@ -256,7 +274,7 @@ compiled `dist/styles.css` (component styles only, no Bootstrap core) and the **
 ## Pitfalls
 
 - The library's compiled CSS targets the oldest browsers conference supports
-  (`build.cssTarget` in `vite.config.ts`, copied from conference's `browsers.json`), so the
+  (`cssTarget` in `config/browsers.js`, copied from conference's `browsers.json`), so the
   minifier writes `min-width` media queries and adds the vendor prefixes those browsers
   need. Don't hand-write vendor prefixes, and update the target when `browsers.json` changes.
 - `bootstrap.customized.scss` disables two stylelint rules at the top

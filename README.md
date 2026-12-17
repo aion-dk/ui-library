@@ -53,6 +53,65 @@ import { ComponentName } from "@assemblyvoting/electa-ui"
 
 ```
 
+## What the package exports
+
+| Import path                                     | What it is                                                                               |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `@assemblyvoting/electa-ui`                     | The Vue plugin (default export), every component, helpers, Bootstrap's JS and prop types |
+| `@assemblyvoting/electa-ui/styles`              | The compiled component styles (`styles.css`), without Bootstrap's core                   |
+| `@assemblyvoting/electa-ui/eslint`              | ESLint rule settings for Vue templates                                                   |
+| `@assemblyvoting/electa-ui/stylelint`           | Stylelint rules for RTL-safe SCSS                                                        |
+| `@assemblyvoting/electa-ui/stylelint-dark-mode` | The same, plus the colours that ignore dark mode                                         |
+| `@assemblyvoting/electa-ui/browsers`            | `cssTarget`, the oldest browsers conference supports, for Vite                           |
+
+The package also ships the raw Bootstrap theme, `dist/src/bootstrap/bootstrap.customized.scss`, for apps that compile Bootstrap themselves (conference adds `dist/src` to its Sass load paths and imports `bootstrap/bootstrap.customized`).
+
+### Main entry
+
+Besides the plugin and the components:
+
+- Helpers: `setDocumentLocale(locale)` sets `lang` and `dir` on `<html>` (the components read the text direction from there), `humanizeDate`, `getMeaningfulLabel`, `getTextContrastColor` and `iconNames`.
+- Bootstrap's JS components (`Modal`, `Collapse`, `Dropdown`, `Tooltip`, ...), with their types as `IModal`, `ICollapse`, ..., so apps don't need their own Bootstrap dependency.
+- `animate` from `motion`.
+- Types: the component prop types (`AVRecommendationListPublicType`, ...) and some domain types (`SupportedLocale`, `Resource`, ...). The components are declared in Vue's `GlobalComponents`, so an app's `vue-tsc` checks the props it passes to them.
+
+### Lint and build config
+
+The same rules this library lints itself with, so apps don't copy them. They're plain settings: the app installs the plugins and parsers.
+
+```js
+// eslint.config.js: register eslint-plugin-vue, eslint-plugin-vuejs-accessibility and
+// @intlify/eslint-plugin-vue-i18n, then:
+import { templateRules } from "@assemblyvoting/electa-ui/eslint";
+
+export default [
+  // ...
+  {
+    files: ["src/**/*.vue"],
+    plugins: { "@intlify/vue-i18n": vueI18n },
+    rules: templateRules(), // translated text, labelled controls, RTL-safe classes and inline styles
+  },
+];
+```
+
+`templateRules({ darkMode: true })` also bans the fixed colours that don't follow `data-bs-theme` (`bg-light`, `bg-white`, `text-muted`, ...). It's off by default, so apps without dark mode can opt in later. The module also exports the lists on their own: `rtlRestrictedClasses`, `darkModeRestrictedClasses` and `noRawTextIgnorePattern`.
+
+```json
+// .stylelintrc.json
+{
+  "extends": ["stylelint-config-standard-scss", "@assemblyvoting/electa-ui/stylelint"]
+}
+```
+
+Use `@assemblyvoting/electa-ui/stylelint-dark-mode` instead to also ban literal colours and the `--bs-*` tokens that ignore dark mode.
+
+```ts
+// vite.config.ts
+import { cssTarget } from "@assemblyvoting/electa-ui/browsers";
+
+export default defineConfig({ build: { cssTarget } });
+```
+
 ## Project Setup
 
 ```sh
