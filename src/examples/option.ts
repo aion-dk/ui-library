@@ -72,6 +72,15 @@ const video: LocalString = {
   sv: "https://www.youtube.com/watch?v=Lzmt-g4Xf6k",
 };
 
+// One long sentence plus a word with no break points, to show wrapping and overflow problems.
+const longText =
+  "with a very long title that keeps going well past the width of any card or column it sits in, Pneumonoultramicroscopicsilicovolcanoconiosis";
+
+const withLongText = (title: LocalString): LocalString => ({
+  ...title,
+  en: `${title.en} ${longText}`,
+});
+
 const getImage = (reference: string) => `https://robohash.org/${reference}?set=set5&bgset=bg1`;
 
 const colors: ExampleColor = {
@@ -152,6 +161,7 @@ const getOption = (
   };
 
   if (args.includes("write_in")) option.writeIn = { maxSize: 28, encoding: "utf8" };
+  if (args.includes("long_text")) option.title = withLongText(option.title);
 
   return option;
 };
@@ -172,4 +182,4 @@ const getOptions = (
   return options;
 };
 
-export { getOptions, getOption, getImage };
+export { getOptions, getOption, getImage, withLongText };

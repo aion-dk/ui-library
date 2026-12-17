@@ -1,11 +1,54 @@
 .AVSummaryOption {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 1px rgb(var(--bs-black-rgb), 0.1);
   min-height: 4rem;
 }
+
+// Isolating the card lets the credit bar sit above its background but below its content.
+.AVSummaryOption--quadratic {
+  isolation: isolate;
+}
+
+.AVSummaryOption--credit-usage {
+  z-index: -1;
+  opacity: 0.1;
+  background-color: var(--bs-ballot);
+
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-body-color);
+  }
+}
+
+// The logical version is too new for our target browsers. The LTR side is the default, so it
+// also works when the host app sets no dir.
+/* stylelint-disable property-disallowed-list */
+.AVSummaryOption--credit-usage {
+  left: 0;
+
+  [dir="rtl"] & {
+    right: 0;
+    left: auto;
+  }
+}
+/* stylelint-enable property-disallowed-list */
 
 .AVSummaryOption--img {
   max-width: 70px;
   max-height: 90px;
+  margin-inline-end: 0.5rem;
+
+  @media (width >= 576px) {
+    margin-inline-end: 1rem;
+  }
+}
+
+.AVSummaryOption--parent-badge {
+  padding-inline: 0.25rem 0.5rem;
+  text-align: start;
+}
+
+.AVSummaryOption--write-in-divider {
+  margin: 0;
+  margin-inline-end: 1.5rem;
 }
 
 .AVSummaryOption--img-square {
@@ -36,5 +79,23 @@
 }
 
 .AVSummaryOption--ancestry {
-  color: var(--bs-gray-700);
+  color: var(--bs-body-color-80);
+}
+
+// Breadcrumb items are flex items, which can't shrink below their longest word by default.
+.breadcrumb-item {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// Bootstrap's breadcrumb separator floats left with padding on the right, which breaks in RTL.
+.breadcrumb-item + .breadcrumb-item {
+  padding: 0;
+  padding-inline-start: var(--bs-breadcrumb-item-padding-x);
+
+  &::before {
+    float: none;
+    padding: 0;
+    padding-inline-end: var(--bs-breadcrumb-item-padding-x);
+  }
 }

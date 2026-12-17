@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, ref, onUnmounted } from "vue";
 import type { PropType, SupportedLocale, PartialResult } from "@/types";
 import { useLocalization } from "@/composables/useLocalization";
 
@@ -17,7 +16,7 @@ const props = defineProps({
     default: false,
   },
   partialResults: {
-    type: Object as PropType<PartialResult>,
+    type: Object as PropType<PartialResult | null>,
     default: null,
   },
   accentColor: {
@@ -44,29 +43,13 @@ const props = defineProps({
 
 const emits = defineEmits(["toggleBlank"]);
 
-const isRtl = ref<boolean>(false);
-
-const mutationObserver = ref<MutationObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
-
-onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-});
-
-onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
-
 const { t } = useLocalization(() => props.locale);
+
+const optionReference = "blank";
 </script>
 
 <template>
+  <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the checkbox inside is the keyboard control -->
   <div
     class="cursor-pointer"
     :class="{
@@ -82,7 +65,7 @@ const { t } = useLocalization(() => props.locale);
         'AVBlankOption--accent': accentColor,
         'h-100': galleryMode,
       }"
-      :style="accentColor ? `border-${isRtl ? 'right' : 'left'}-color: ${accentColor};` : ''"
+      :style="accentColor ? `border-inline-start-color: ${accentColor};` : ''"
       :aria-label="t('js.components.AVBlankOption.aria_labels.option')"
       data-test="option-container"
     >
@@ -90,10 +73,10 @@ const { t } = useLocalization(() => props.locale);
         <h5 id="option_blank_title" class="AVBlankOption--title m-0">
           {{ t("js.components.AVBlankOption.title") }}
         </h5>
-        <span id="option_blank_handle" class="visually-hidden">blank</span>
+        <span id="option_blank_handle" class="visually-hidden">{{ optionReference }}</span>
         <div class="p-1">
           <AVOptionCheckbox
-            option-reference="blank"
+            :option-reference="optionReference"
             :rank="null"
             :checked="checked"
             :exclusive-error="error"
@@ -106,7 +89,7 @@ const { t } = useLocalization(() => props.locale);
         </div>
         <AVOptionLiveResults
           v-if="partialResults && (observerMode || disabled)"
-          option-reference="blank"
+          :option-reference="optionReference"
           :partial-results="partialResults"
           mode="internal"
           :show-percentage="partialResults.showPercentage"
@@ -116,7 +99,7 @@ const { t } = useLocalization(() => props.locale);
 
     <AVOptionLiveResults
       v-if="!disabled && partialResults && !observerMode"
-      option-reference="blank"
+      :option-reference="optionReference"
       :partial-results="partialResults"
       mode="external"
       :show-percentage="partialResults.showPercentage"

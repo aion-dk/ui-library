@@ -151,10 +151,10 @@ describe("AVOption", () => {
 
   it("can display accent color", async () => {
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.not.include(
-      "border-left-width: 0.5rem;",
+      "border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.not.include(
-      "border-left-color: rgb(255, 0, 0);",
+      "border-inline-start-color: rgb(255, 0, 0);",
     );
 
     await wrapper.setProps({
@@ -163,10 +163,10 @@ describe("AVOption", () => {
     });
 
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-width: 0.5rem;",
+      "border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-color: rgb(255, 0, 0);",
+      "border-inline-start-color: rgb(255, 0, 0);",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.not.include(
       "border-top-width: 0.5rem;",
@@ -324,7 +324,7 @@ describe("AVOption", () => {
     expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain(
       "AVOption--singlevote",
     );
-    expect(wrapper.find("[data-test=option-multivote]").classes()).to.not.contain("bg-secondary");
+    expect(wrapper.find("[data-test=option-multivote]").classes()).to.not.contain("bg-body-alt-10");
 
     await wrapper.setProps({
       contest: getContest(["multiple_votes_sm"]),
@@ -337,7 +337,7 @@ describe("AVOption", () => {
     expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain(
       "AVOption--multivote-aside",
     );
-    expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain("bg-secondary");
+    expect(wrapper.find("[data-test=option-multivote]").classes()).to.contain("bg-body-alt-10");
 
     await wrapper.find("[data-test=option-section]").trigger("click");
     expect((wrapper.emitted().checked as VitestEmitted)[1][0].reference).to.eq("exampleOption1");
@@ -533,10 +533,10 @@ describe("AVOption", () => {
   it("can work on gallery mode", async () => {
     expect(wrapper.findAll("[data-test=parent-bagde]").length).to.eq(0);
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.not.include(
-      "border-left-width: 0.5rem;",
+      "border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.not.include(
-      "border-left-color: rgb(255, 0, 0);",
+      "border-inline-start-color: rgb(255, 0, 0);",
     );
 
     await wrapper.setProps({
@@ -551,10 +551,10 @@ describe("AVOption", () => {
     );
     expect(wrapper.find("[data-test=option-container]").classes()).to.include("position-relative");
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-width: 0.5rem;",
+      "border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-color: rgb(255, 0, 0);",
+      "border-inline-start-color: rgb(255, 0, 0);",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
       "border-top-width: 0.5rem;",
@@ -574,7 +574,7 @@ describe("AVOption", () => {
     });
 
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-color: rgb(255, 0, 0);",
+      "border-inline-start-color: rgb(255, 0, 0);",
     );
 
     await wrapper.setProps({
@@ -582,10 +582,10 @@ describe("AVOption", () => {
     });
 
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-width: 0.5rem;",
+      "border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
-      "border-left-color: rgb(0, 0, 255);",
+      "border-inline-start-color: rgb(0, 0, 255);",
     );
     expect(wrapper.find("[data-test=option-section]").attributes().style).to.include(
       "border-top-width: 0.5rem;",

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, computed, onMounted, onUnmounted } from "vue";
+import { computed } from "vue";
 import type {
   PropType,
   SupportedLocale,
@@ -46,7 +46,7 @@ const props = defineProps({
     default: "square",
   },
   writeIn: {
-    type: String,
+    type: String as PropType<string | null>,
     default: null,
   },
   counterInterface: {
@@ -57,13 +57,11 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  totalVoiceCredits: {
+    type: Number,
+    default: null,
+  },
 });
-
-const isRtl = ref<boolean>(false);
-
-const mutationObserver = ref<MutationObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
 
 const useFooter = computed(
   () =>
@@ -73,6 +71,12 @@ const useFooter = computed(
     !props.isQuadratic &&
     !props.blank,
 );
+
+const creditUsageStyle = computed(() => {
+  if (!props.isQuadratic || !props.totalVoiceCredits || !props.option?.crosses) return null;
+  const percentage = (props.option.crosses ** 2 / props.totalVoiceCredits) * 100;
+  return `width: ${Math.min(percentage, 100)}%;`;
+});
 
 const ancestryTitles = computed(() => {
   if (props.parents.length < 1) return null;
@@ -112,13 +116,11 @@ const bsBorderColor = computed(() =>
   getComputedStyle(document.documentElement).getPropertyValue("--bs-border-color"),
 );
 
-const rtlAttr = computed(() => (isRtl.value ? "right" : "left"));
-
 const coloredEdgeStyle = computed(() => {
   if (props.blank && props.blankAccentColor) {
     return `
-      border-${rtlAttr.value}-color: ${props.blankAccentColor};
-      border-${rtlAttr.value}-width: 0.5rem;
+      border-inline-start-color: ${props.blankAccentColor};
+      border-inline-start-width: 0.5rem;
     `;
   }
 
@@ -128,8 +130,8 @@ const coloredEdgeStyle = computed(() => {
   ) {
     const color = props.option.accentColor || props.parents[0]?.accentColor || bsBorderColor.value;
     let baseStyleText = `
-      border-${rtlAttr.value}-color: ${color};
-      border-${rtlAttr.value}-width: 0.5rem;
+      border-inline-start-color: ${color};
+      border-inline-start-width: 0.5rem;
     `;
 
     if (props.option?.accentColor && !ancestryTitles.value?.length) return baseStyleText;
@@ -156,32 +158,26 @@ const parentStyle = computed(() => {
   } else return "";
 });
 
-onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-});
-
-onUnmounted(() => mutationObserver.value && mutationObserver.value.disconnect());
-
 const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 </script>
 
 <template>
   <div
     class="AVSummaryOption card rounded-0 position-relative"
+    :class="{ 'AVSummaryOption--quadratic': creditUsageStyle }"
     :style="coloredEdgeStyle"
     :aria-label="t('js.components.AVSummaryOption.aria_label.option')"
     data-test="summary-option"
   >
+    <div
+      v-if="creditUsageStyle"
+      class="AVSummaryOption--credit-usage position-absolute top-0 bottom-0 pe-none"
+      :style="creditUsageStyle"
+      data-test="summary-option-credit-usage"
+    />
     <!-- ANCESTRY (NORMAL) -->
     <div v-if="ancestryTitles && !galleryMode" class="AVSummaryOption--ancestry card-header small">
-      <div aria-label="breadcrumb">
+      <div :aria-label="t('js.components.AVSummaryOption.aria_label.breadcrumb')">
         <ol class="breadcrumb mb-0" data-test="summary-option-ancestry">
           <li
             v-for="(title, index) in ancestryTitles"
@@ -198,7 +194,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <!-- ANCESTRY (GALLERY) -->
     <div v-if="ancestryTitles && galleryMode" class="vstack p-0" style="max-height: fit-content">
       <div
-        class="ps-1 pe-2 pb-1 mt-n1 small rounded-0 text-wrap text-start w-100"
+        class="AVSummaryOption--parent-badge pb-1 mt-n1 small rounded-0 text-wrap w-100"
         :style="parentStyle"
         data-test="parent-bagde"
       >
@@ -219,7 +215,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           <img
             v-if="option?.image"
             :src="option?.image"
-            class="AVSummaryOption--img me-2 me-sm-3"
+            class="AVSummaryOption--img"
             :class="{
               'mb-3': galleryMode,
               'AVSummaryOption--img-square': imageOption === 'square',
@@ -242,9 +238,9 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         ></div>
         <!-- WRITE-IN -->
         <div v-if="Boolean(writeIn)" class="pt-2" data-test="write-in-section">
-          <hr class="m-0 me-4" />
+          <hr class="AVSummaryOption--write-in-divider" />
           <div class="hstack mt-3 gap-2">
-            <div class="text-muted badge text-bg-secondary" data-test="write-in-badge">
+            <div class="badge bg-body-alt-10 text-body-70" data-test="write-in-badge">
               <AVIcon icon="signature" /> {{ t("js.components.AVSummaryOption.write_in") }}
             </div>
             <span>{{ writeIn }}</span>
@@ -271,7 +267,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <!-- IF MULTIVOTE -->
     <div
       v-if="useFooter"
-      class="card-footer bg-light d-flex gap-2 justify-content-end py-3 flex-wrap"
+      class="card-footer bg-body-alt-10 d-flex gap-2 justify-content-end py-3 flex-wrap"
     >
       <div
         v-for="groupIndex in optionGroups"

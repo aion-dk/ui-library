@@ -8,11 +8,13 @@ const translations: DefineLocaleMessage = {
       "حدد من بين {min_marks} و {max_marks} خياري. أو حدد خيارًا واحدًا (1) حصريًا.",
     select_single: "حدد خيارًا واحدًا (1).",
     selected: "المحدد: {selected}",
-    exceeded_list_limit:
-      "لقد تجاوز اختيارك الحد الأقصى لعدد الخيارات التي يمكن أن تكون في قائمة {list_name}. يرجى تحديد الحد الأقصى لعدد {max_list_marks} من الخيارات في هذه القائمة",
     go_to_bottom: "انتقل إلى الأسفل",
     remaining_credits: "الاعتمادات الصوتية المتبقية:",
     errors: {
+      below_list_limit:
+        'اختيارك أقل من الحد الأدنى لعدد الخيارات التي يجب تحديدها في قائمة "{list_name}". يرجى تحديد {min_list_marks} خيارات على الأقل من هذه القائمة.',
+      exceeded_list_limit:
+        "لقد تجاوز اختيارك الحد الأقصى لعدد الخيارات التي يمكن أن تكون في قائمة {list_name}. يرجى تحديد الحد الأقصى لعدد {max_list_marks} من الخيارات في هذه القائمة",
       too_many: "تم تحديد عدد كبير جدًا من الخيارات",
       blank: "فارغ حصري ولا يمكن دمجه مع خيارات أخرى.",
       write_in_required: 'أنت مطالب بتحديد طرف على الأقل عند تحديد "كتابة".',
@@ -44,11 +46,11 @@ const translations: DefineLocaleMessage = {
       write_in_empty: "El valor d'escriptura no pot estar buit.",
       exclusive: "Les opcions exclusives no es poden combinar amb altres opcions.",
       cross_party_voting:
-        "La teva selecció inclou més d'una lllista. Seleccionau només opcions dins d'una única lllista.",
+        "La teva selecció inclou més d'una llista. Seleccionau només opcions dins d'una única llista.",
       below_list_limit:
-        "La teva selecció està per sota de la quantitat mínima d'opcions que s'han poden triar a la lllista \"{list_name}\". Selecciona un mínim de ({min_list_marks}) opcions d'aquaquesta lllista.",
+        "La teva selecció està per sota de la quantitat mínima d'opcions que s'han poden triar a la llista \"{list_name}\". Selecciona un mínim de ({min_list_marks}) opcions d'aquesta llista.",
       exceeded_list_limit:
-        "La teva selecció ha superat la quantitat màxima d'opcions que es poden triar a la lllista {list_name}. Selecciona un màxim de ({max_list_marks}) opcions d'aquaquesta lllista.",
+        "La teva selecció ha superat la quantitat màxima d'opcions que es poden triar a la llista {list_name}. Selecciona un màxim de ({max_list_marks}) opcions d'aquesta llista.",
       too_many_credits:
         "La teva selecció de vots supera la quantitat de crèdits de veu disponibles per distribuir. Si us plau, ajusta la teva selecció.",
     },
@@ -74,7 +76,7 @@ const translations: DefineLocaleMessage = {
       cross_party_voting:
         "Roedd eich dewis yn cynnwys mwy nag un rhestr. Dewiswch o fewn un rhestr yn unig.",
       below_list_limit:
-        "Mae eich dewisiad yn is na'r lleiafswm o opsiynau y gellir eu dewis yn y rhestr \"{list_name}\". Dewiswch leiafswm o ({ min_list_marks}) opsiynau o'r rhestr hon.",
+        "Mae eich dewisiad yn is na'r lleiafswm o opsiynau y gellir eu dewis yn y rhestr \"{list_name}\". Dewiswch leiafswm o ({min_list_marks}) opsiynau o'r rhestr hon.",
       exceeded_list_limit:
         "Mae eich dewis yn fwy na’r uchafswm o opsiynau a all fod ar y rhestr {list_name}. Dewiswch uchafswm o ({max_list_marks}) o opsiynau o'r rhestr hon.",
       too_many_credits:
@@ -99,6 +101,8 @@ const translations: DefineLocaleMessage = {
         "Kun bogstaver, tal og følgende specialtegn er tilladt: '{',.()?!@€£¥'}",
       write_in_empty: "Indskrivningsværdien må ikke være tom.",
       exclusive: "Ekslusive valgmuligheder kan ikke kombineres med andre.",
+      below_list_limit:
+        'Dit valg er under det mindste antal muligheder, der skal vælges på listen "{list_name}". Vælg mindst {min_list_marks} muligheder på denne liste.',
       exceeded_list_limit:
         "Dit valg overskred det maksimale antal muligheder, der kan være på listen {list_name}. Vælg maks. {max_list_marks} muligheder på denne liste",
       cross_party_voting:
@@ -127,6 +131,8 @@ const translations: DefineLocaleMessage = {
         "Zulässig sind nur Buchstaben, Zahlen und die folgenden Sonderzeichen: '{',.()?!@€£¥'}",
       write_in_empty: "Der Eingabewert darf nicht leer sein.",
       exclusive: "Ungültige Kombination von Optionen.",
+      below_list_limit:
+        'Ihre Auswahl liegt unter der Mindestanzahl an Optionen, die in der Liste "{list_name}" ausgewählt werden müssen. Bitte wählen Sie mindestens {min_list_marks} Optionen aus dieser Liste aus.',
       exceeded_list_limit:
         "Ihre Auswahl hat die maximale Anzahl an Optionen überschritten, die in der Liste {list_name} enthalten sein können. Bitte wählen Sie für diese Liste maximal {max_list_marks} Optionen aus",
       cross_party_voting:
@@ -153,6 +159,8 @@ const translations: DefineLocaleMessage = {
       write_in_not_supported:
         "Only letters, numbers, and the following special characters are allowed: '{',.()?!@€£¥'}",
       write_in_empty: "The write-in value cannot be empty.",
+      below_list_limit:
+        'Your selection is below the minimum amount of options that must be selected on the "{list_name}" list. Please select at least {min_list_marks} options from this list.',
       exceeded_list_limit:
         "Your selection exceeded the maximum amount of options that can be on {list_name} list. Please select max {max_list_marks} options per this list",
       exclusive: "Exclusive options cannot be combined with other options.",
@@ -173,6 +181,8 @@ const translations: DefineLocaleMessage = {
     remaining_credits: "Créditos de voz restantes:",
     errors: {
       too_many: "Demasiadas opciones seleccionadas.",
+      below_list_limit:
+        'Su selección está por debajo de la cantidad mínima de opciones que deben elegirse en la lista "{list_name}". Seleccione al menos {min_list_marks} opciones de esta lista.',
       exceeded_list_limit:
         "Su selección superó la cantidad máxima de opciones que pueden estar en la lista {list_name}. Seleccione un máximo de {max_list_marks} opciones según esta lista",
       blank: "El voto en blanco es exclusivo y no se puede combinar con otras opciones.",
@@ -199,6 +209,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Siirry pohjaan",
     remaining_credits: "Jäljellä olevat äänipisteet:",
     errors: {
+      below_list_limit:
+        'Valintasi alittaa listalta "{list_name}" valittavien vaihtoehtojen vähimmäismäärän. Valitse tältä listalta vähintään {min_list_marks} vaihtoehtoa.',
       exceeded_list_limit:
         "Valintasi ylitti luettelossa {list_name} olevien vaihtoehtojen enimmäismäärän. Valitse enintään {max_list_marks} vaihtoehtoa tälle luettelolle",
       too_many: "Liian monta valittua vaihtoehtoa.",
@@ -225,6 +237,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Aller au bas de la page",
     remaining_credits: "Crédits de voix restants :",
     errors: {
+      below_list_limit:
+        'Votre sélection est inférieure au nombre minimum d\'options à choisir dans la liste "{list_name}". Veuillez sélectionner au moins {min_list_marks} options dans cette liste.',
       exceeded_list_limit:
         "Votre sélection a dépassé le nombre maximum d'options pouvant figurer sur la liste {list_name}. Veuillez sélectionner un maximum de {max_list_marks} options dans cette liste.",
       too_many: "Trop d'options sélectionnées.",
@@ -252,6 +266,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Fara til botns",
     remaining_credits: "Eftirstandandi raddkreditar:",
     errors: {
+      below_list_limit:
+        'Val þitt er undir lágmarksfjölda valkosta sem þarf að velja á listanum "{list_name}". Veldu að minnsta kosti {min_list_marks} valkosti af þessum lista.',
       exceeded_list_limit:
         "Val þitt fór yfir hámarksfjölda valkosta sem geta verið á listanum {list_name}. Vinsamlegast veldu hámark {max_list_marks} valkosti á þessum lista",
       too_many: "Of margir valkostir valdir.",
@@ -307,6 +323,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Naar beneden",
     remaining_credits: "Resterende stemkredieten:",
     errors: {
+      below_list_limit:
+        'Uw selectie ligt onder het minimumaantal opties dat op de lijst "{list_name}" moet worden gekozen. Selecteer minimaal {min_list_marks} opties van deze lijst.',
       exceeded_list_limit:
         "Je selectie heeft het maximale aantal opties overschreden dat op de lijst {list_name} kan staan. Selecteer maximaal {max_list_marks} opties per deze lijst",
       too_many: "Teveel opties geselecteerd.",
@@ -333,6 +351,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Przejdź na dół",
     remaining_credits: "Pozostałe kredyty głosowe:",
     errors: {
+      below_list_limit:
+        'Twój wybór jest poniżej minimalnej liczby opcji, które należy wybrać z listy "{list_name}". Wybierz co najmniej {min_list_marks} opcji z tej listy.',
       exceeded_list_limit:
         "Twój wybór przekroczył maksymalną liczbę opcji, które mogą znajdować się na liście {list_name}. Wybierz maksymalnie {max_list_marks} opcji z tej listy",
       too_many: "Zbyt wiele wybranych opcji.",
@@ -371,6 +391,8 @@ const translations: DefineLocaleMessage = {
       exclusive: "As opções exclusivas não podem ser combinadas com outras opções.",
       cross_party_voting:
         "A sua seleção incluiu mais do que uma lista. Por favor, seleccione apenas dentro de uma única lista.",
+      below_list_limit:
+        'A sua seleção está abaixo do número mínimo de opções que devem ser escolhidas na lista "{list_name}". Selecione pelo menos {min_list_marks} opções desta lista.',
       exceeded_list_limit:
         "A sua seleção excedeu o número máximo de opções que podem constar da lista {list_name}. Por favor, seleccione um máximo de ({max_list_marks}) opções desta lista.",
       too_many_credits:
@@ -387,6 +409,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Mergeți la partea de jos",
     remaining_credits: "Credite vocale rămase:",
     errors: {
+      below_list_limit:
+        'Selecția dvs. este sub numărul minim de opțiuni care trebuie alese din lista "{list_name}". Vă rugăm să selectați cel puțin {min_list_marks} opțiuni din această listă.',
       exceeded_list_limit:
         "Selecția dvs. a depășit numărul maxim de opțiuni care pot fi în lista {list_name}. Selectați maximum {max_list_marks} opțiuni din această listă",
       too_many: "Prea multe opțiuni selectate.",
@@ -415,6 +439,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Перейдите в нижнюю часть",
     remaining_credits: "Оставшиеся голосовые кредиты:",
     errors: {
+      below_list_limit:
+        'Ваш выбор меньше минимального количества вариантов, которые необходимо выбрать в списке "{list_name}". Выберите не менее {min_list_marks} вариантов из этого списка.',
       exceeded_list_limit:
         "Ваш выбор превысил максимальное количество вариантов, которые могут быть в списке {list_name}. Выберите максимальное количество параметров: {max_list_marks} в этом списке.",
       too_many: "Выбрано слишком много вариантов.",
@@ -442,6 +468,8 @@ const translations: DefineLocaleMessage = {
     go_to_bottom: "Gå till botten",
     remaining_credits: "Återstående röstpoäng:",
     errors: {
+      below_list_limit:
+        'Ditt val understiger det minsta antal alternativ som måste väljas på listan "{list_name}". Välj minst {min_list_marks} alternativ från denna lista.',
       exceeded_list_limit:
         "Ditt val överskred det maximala antalet alternativ som kan finnas på listan {list_name}. Välj max {max_list_marks} alternativ per den här listan",
       too_many: "För många alternativ är valda.",
@@ -475,6 +503,8 @@ const translations: DefineLocaleMessage = {
       write_in_not_supported:
         "Only letters, numbers, and the following special characters are allowed: '{',.()?!@€£¥'}",
       write_in_empty: "The write-in value cannot be empty.",
+      below_list_limit:
+        "選択数がリスト「{list_name}」で選択が必要な最小数を下回っています。このリストから {min_list_marks} 個以上のオプションを選択してください。",
       exceeded_list_limit:
         "Your selection exceeded the maximum amount of options that can be on {list_name} list. Please select max {max_list_marks} options per this list",
       exclusive: "Exclusive options cannot be combined with other options.",
@@ -502,6 +532,8 @@ const translations: DefineLocaleMessage = {
       write_in_not_supported:
         "Only letters, numbers, and the following special characters are allowed: '{',.()?!@€£¥'}",
       write_in_empty: "The write-in value cannot be empty.",
+      below_list_limit:
+        '선택한 항목이 "{list_name}" 목록에서 선택해야 하는 최소 옵션 수보다 적습니다. 이 목록에서 최소 {min_list_marks}개의 옵션을 선택하세요.',
       exceeded_list_limit:
         "Your selection exceeded the maximum amount of options that can be on {list_name} list. Please select max {max_list_marks} options per this list",
       exclusive: "Exclusive options cannot be combined with other options.",
@@ -529,6 +561,8 @@ const translations: DefineLocaleMessage = {
       write_in_not_supported:
         "Only letters, numbers, and the following special characters are allowed: '{',.()?!@€£¥'}",
       write_in_empty: "The write-in value cannot be empty.",
+      below_list_limit:
+        "您的选择低于“{list_name}”列表中必须选择的最少选项数。请从此列表中至少选择 {min_list_marks} 个选项。",
       exceeded_list_limit:
         "Your selection exceeded the maximum amount of options that can be on {list_name} list. Please select max {max_list_marks} options per this list",
       exclusive: "Exclusive options cannot be combined with other options.",

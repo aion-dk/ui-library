@@ -221,7 +221,6 @@ const translations: DefineLocaleMessage = {
       adding: "Passo 1: Faça a sua escolha para a seleção de voto {n}",
       editing: "Passo 1: Editar a sua escolha para seleção do boletim de voto {n}",
       can_assign_ballots: "Pode atribuir as suas escolhas até {n} boletins de voto.",
-      can_assign_ballots_pos: "",
       can_assign_description:
         "Pode optar por apresentar todos os {n} boletins com as mesmas escolhas ou pode decidir distribuí-los. Passo 1: Escolha as opções que pretende. Passo 2: Decida quantos boletins de voto devem ser registados para esta opção e repita a operação até ter utilizado todos os boletins. Passo 3: Verifique as suas escolhas e vote.",
     },
@@ -286,7 +285,7 @@ const translations: DefineLocaleMessage = {
     ballot: {
       adding: "ステップ 1: 投票第 {n} 番の選択を作成",
       editing: "ステップ 1: 投票第 {n} 番の選択を編集",
-      can_assign_ballots: "最大5票まで選択を適用できます",
+      can_assign_ballots: "最大{n}票まで選択を適用できます。",
       can_assign_description:
         "最大8票をすべて重ねて削正するか、分散することを選択できます。ステップ 1: 何を選択したいかを選択してください。ステップ 2: このオプションを何票に記載するかを選択し、適用表に追加します。ステップ 3: 選択結果を確認して投票。",
     },

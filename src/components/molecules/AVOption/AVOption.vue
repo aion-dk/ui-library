@@ -59,7 +59,7 @@ const props = defineProps({
     default: null,
   },
   parentColor: {
-    type: String as PropType<`#${string}`>,
+    type: String as PropType<string | null>,
     default: null,
   },
   parentTitle: {
@@ -128,7 +128,7 @@ const hasChildren = computed(() => props.option.children && props.option.childre
 const votesAllowedPerOption = computed(() => {
   if (!props.option.selectable) return 0;
   if (exclusive.value) return 1;
-  return props.option.voteLimit || props.contest.markingType.votesAllowedPerOption || 1;
+  return props.contest.markingType.votesAllowedPerOption || 1;
 });
 
 const subOptionSelected = computed(() => {
@@ -235,15 +235,9 @@ const handleHighlightOptionChange = (reference: string): void => {
   }
 };
 
-const isRtl = ref<boolean>(false);
-
 const writeInText = ref<string>("");
 
-const mutationObserver = ref<MutationObserver | null>(null);
-
 const resizeObserver = ref<ResizeObserver | null>(null);
-
-const mutationObserverTarget = document.getElementsByTagName("html")[0];
 
 const openChildrenCandidate = (contestReference: string, optionReference: string): void => {
   emits("view-candidate", contestReference, optionReference);
@@ -267,8 +261,8 @@ const coloredEdgeStyle = computed(() => {
   if (props.option?.accentColor || props.parentColor || props.parentTitle) {
     const color = props.option.accentColor || props.parentColor || bsBorderColor.value;
     let baseStyleText = `
-      border-${isRtl.value ? "right" : "left"}-color: ${color};
-      border-${isRtl.value ? "right" : "left"}-width: 0.5rem;
+      border-inline-start-color: ${color};
+      border-inline-start-width: 0.5rem;
     `;
 
     if (props.option?.accentColor && !props.parentTitle) return baseStyleText;
@@ -339,15 +333,6 @@ watch(
 );
 
 onMounted(() => {
-  mutationObserver.value = new MutationObserver(() => {
-    const dirAttr = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-    isRtl.value = !!dirAttr && dirAttr === "rtl";
-  });
-  mutationObserver.value.observe(mutationObserverTarget, { attributes: true });
-
-  const initialDir = mutationObserverTarget.attributes.getNamedItem("dir")?.value;
-  isRtl.value = !!initialDir && initialDir === "rtl";
-
   if (el.value) {
     resizeObserver.value = new ResizeObserver(() => {
       elHeight.value = el.value?.clientHeight ?? 0;
@@ -372,7 +357,6 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  mutationObserver.value?.disconnect();
   resizeObserver.value?.disconnect();
 });
 
@@ -413,11 +397,12 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <div
           class="position-absolute pointer-events-none"
           :class="{
-            'bg-ballot': !invalid,
+            'AVOption--credit-usage': !invalid,
             'bg-theme-danger': invalid,
           }"
           :style="`${usageOnBackground}; ${backgroundHeight}; opacity: 0.1;`"
         ></div>
+        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the checkbox or counter inside is the keyboard control -->
         <section
           ref="el"
           class="AVOption card"
@@ -440,8 +425,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             style="max-height: fit-content"
           >
             <div
-              class="ps-1 pe-2 pb-1 mt-n1 small rounded-0 text-wrap w-100"
-              :class="isRtl ? 'text-end' : 'text-start'"
+              class="AVOption--parent-badge pb-1 mt-n1 small rounded-0 text-wrap w-100"
               :style="parentStyle"
               data-test="parent-bagde"
             >
@@ -460,8 +444,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             <div
               v-if="contest.mode === 'gallery'"
               :ref="`crossesFor${option.reference}`"
-              class="AVOption--singlevote top-0 position-absolute"
-              :class="isRtl ? 'start-0' : 'end-0'"
+              class="AVOption--singlevote AVOption--gallery-cross top-0 position-absolute"
               data-test="option-multivote"
             >
               <div class="hstack gap-2 flex-nowrap">
@@ -486,7 +469,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
               </div>
             </div>
             <div
-              class="vstack gap-2 p-3 align-items-start justify-content-center"
+              class="AVOption--content vstack gap-2 p-3 align-items-start justify-content-center"
               :style="`max-width: calc(100% - ${getCrossesWidth}px);`"
               data-test="option-content"
             >
@@ -588,7 +571,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                   ></textarea>
                   <div
                     class="small"
-                    :class="writeInInvalid ? 'text-theme-danger' : 'text-muted'"
+                    :class="writeInInvalid ? 'text-theme-danger' : 'text-body-70'"
                     data-test="space-counter"
                   >
                     {{ `${writeInSize} / ${option.writeIn?.maxSize}` }}
@@ -615,9 +598,9 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
               v-else-if="votesAllowedPerOption >= 1 && contest.mode !== 'gallery'"
               :ref="`crossesFor${option.reference}`"
               :class="{
-                'AVOption--multivote-aside hstack gap-2 justify-content-end bg-secondary':
+                'AVOption--multivote-aside hstack gap-2 justify-content-end bg-body-alt-10':
                   votesAllowedPerOption <= 5 && votesAllowedPerOption !== 1,
-                'AVOption--multivote-footer hstack gap-2 flex-wrap justify-content-end border-top bg-secondary':
+                'AVOption--multivote-footer hstack gap-2 flex-wrap justify-content-end border-top bg-body-alt-10':
                   votesAllowedPerOption > 5,
                 'AVOption--singlevote': votesAllowedPerOption === 1,
               }"

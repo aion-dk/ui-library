@@ -20,10 +20,10 @@ defineProps({
   <div class="hstack gap-1">
     <div
       v-if="!hidePercentage"
-      class="AVProgressBar--percentage hstack justify-content-center small rounded-1 text-white text-rubik"
+      class="AVProgressBar--percentage hstack justify-content-center small rounded-1 text-rubik"
       :class="{
         'bg-success': value === 100,
-        'bg-brand-dark': value !== 100,
+        'AVProgressBar--in-progress': value !== 100,
       }"
     >
       <AVTweenedCount :id="`progress_for_${id}`" :count="Math.round(value)" />%
@@ -34,7 +34,7 @@ defineProps({
         class="AVProgressBar--filling progress-bar"
         :class="{
           'bg-success': value === 100,
-          'bg-brand-dark': value !== 100,
+          'AVProgressBar--in-progress': value !== 100,
         }"
         :aria-label="`${value}%`"
         role="progressbar"

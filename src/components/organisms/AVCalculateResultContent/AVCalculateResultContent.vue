@@ -93,10 +93,10 @@ const { t } = useLocalization(() => props.locale);
         <span class="AVCalculateResultContent--label">
           {{ t("js.components.AVCalculateResultContent.status.label") }}
         </span>
-        <span class="hstack align-items-end">
+        <span class="hstack gap-1 align-items-end">
           <AVIcon
             :icon="statusIcon"
-            class="AVCalculateResultContent--status-icon me-1"
+            class="AVCalculateResultContent--status-icon"
             :class="{
               'text-success': status === 'finished',
             }"

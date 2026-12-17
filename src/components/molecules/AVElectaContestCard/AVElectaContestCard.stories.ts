@@ -1,5 +1,6 @@
 import type { Meta } from "@/types";
 import { AVElectaContestCard } from "@/components";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVElectaContestCard> = {
   title: "Design System/Molecules/AVElectaContestCard",
@@ -33,4 +34,10 @@ export const Default = {
     contestTitle: "Contest title",
     votingRoundTitle: "Voting Round title",
   },
+};
+
+export const Mobile = {
+  ...Default,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

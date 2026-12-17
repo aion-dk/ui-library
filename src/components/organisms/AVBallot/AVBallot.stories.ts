@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVBallot } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getContest, getLiveResult, getSelectionPile } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVBallot> & {
   argTypes: { "onUpdate:selectionPile": { action: string } };
@@ -210,16 +211,6 @@ export const Disabled = {
   },
 };
 
-export const HugeContest = {
-  render: Template,
-
-  args: {
-    contest: getContest(["huge"]),
-    selectionPile: getSelectionPile([]),
-    weight: 1,
-  },
-};
-
 export const GalleryMode = {
   render: Template,
 
@@ -248,4 +239,49 @@ export const QuadraticVoting = {
     selectionPile: getSelectionPile([]),
     weight: 1,
   },
+};
+
+export const ManyItems = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: getContest(["many"]),
+    selectionPile: getSelectionPile([]),
+    weight: 1,
+  },
+};
+
+export const LongText = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: getContest(["long_text", "children_options", "description"]),
+    selectionPile: getSelectionPile([]),
+    weight: 1,
+  },
+};
+
+export const GalleryLongText = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    contest: getContest(["gallery", "long_text"]),
+    selectionPile: getSelectionPile([]),
+    weight: 1,
+  },
+};
+
+export const Mobile = {
+  ...Default,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
+};
+
+export const MobileGalleryLongText = {
+  ...GalleryLongText,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

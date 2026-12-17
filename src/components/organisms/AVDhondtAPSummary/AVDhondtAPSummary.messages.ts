@@ -2,6 +2,7 @@ import type { DefineLocaleMessage } from "@/types";
 
 const translations: DefineLocaleMessage = {
   ar: {
+    table_label: "النتائج",
     header: {
       title: "خيار",
       group: "قائمة",
@@ -18,6 +19,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ca: {
+    table_label: "Resultats",
     header: {
       title: "Opció",
       group: "Llista",
@@ -34,6 +36,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   cy: {
+    table_label: "Canlyniadau",
     header: {
       title: "Opsiwn",
       group: "Rhestr",
@@ -50,6 +53,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   da: {
+    table_label: "Resultater",
     header: {
       title: "Valgmulighed",
       group: "Liste",
@@ -66,6 +70,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   de: {
+    table_label: "Ergebnisse",
     header: {
       title: "Wahlmöglichkeit",
       group: "Liste",
@@ -82,6 +87,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   en: {
+    table_label: "Results",
     header: {
       title: "Option",
       group: "List",
@@ -98,6 +104,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   es: {
+    table_label: "Resultados",
     header: {
       title: "Opción",
       group: "Lista",
@@ -114,6 +121,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fi: {
+    table_label: "Tulokset",
     header: {
       title: "Vaihtoehto",
       group: "Lista",
@@ -130,6 +138,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   fr: {
+    table_label: "Résultats",
     header: {
       title: "Option",
       group: "Liste",
@@ -146,6 +155,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   is: {
+    table_label: "Niðurstöður",
     header: {
       title: "Valkostur",
       group: "Listi",
@@ -162,6 +172,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   it: {
+    table_label: "Risultati",
     header: {
       title: "Opzione",
       group: "Elenco",
@@ -178,6 +189,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   nl: {
+    table_label: "Resultaten",
     header: {
       title: "Optie",
       group: "Lijst",
@@ -194,6 +206,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pl: {
+    table_label: "Wyniki",
     header: {
       title: "Opcja",
       group: "Lista",
@@ -210,6 +223,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   pt: {
+    table_label: "Resultados",
     header: {
       title: "Opção",
       group: "Lista",
@@ -226,6 +240,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ro: {
+    table_label: "Rezultate",
     header: {
       title: "Opţiune",
       group: "Listă",
@@ -242,6 +257,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ru: {
+    table_label: "Результаты",
     header: {
       title: "Вариант",
       group: "Список",
@@ -258,6 +274,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   sv: {
+    table_label: "Resultat",
     header: {
       title: "Alternativ",
       group: "Lista",
@@ -274,6 +291,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ja: {
+    table_label: "結果",
     header: {
       title: "オプション",
       group: "リスト",
@@ -290,6 +308,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   ko: {
+    table_label: "결과",
     header: {
       title: "옵션",
       group: "목록",
@@ -306,6 +325,7 @@ const translations: DefineLocaleMessage = {
     },
   },
   zh: {
+    table_label: "结果",
     header: {
       title: "选项",
       group: "列表",

@@ -34,7 +34,7 @@ const { t } = useLocalization(() => props.locale);
     :id="`option_${optionReference}_partial_results`"
     class="AVOptionLiveResults hstack gap-2"
     :class="{
-      'mt-1 ms-1': mode === 'external',
+      'AVOptionLiveResults--external mt-1': mode === 'external',
     }"
     :data-test="`partial-results-${mode}`"
   >

@@ -128,7 +128,7 @@ describe("AVSummaryOption", () => {
 
   it("can display accent color", async () => {
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.not.contain(
-      "border-left-color: rgb(255, 0, 0); border-left-width: 0.5rem",
+      "border-inline-start-color: rgb(255, 0, 0); border-inline-start-width: 0.5rem",
     );
 
     await wrapper.setProps({
@@ -143,7 +143,7 @@ describe("AVSummaryOption", () => {
     });
 
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.contain(
-      "border-left-color: rgb(255, 0, 0); border-left-width: 0.5rem;",
+      "border-inline-start-color: rgb(255, 0, 0); border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.not.contain(
       "border-top-color: rgb(255, 0, 0); border-top-width: 0.5rem;",
@@ -152,7 +152,7 @@ describe("AVSummaryOption", () => {
 
   it("can render in gallery mode", async () => {
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.not.contain(
-      "border-left-color: rgb(255, 0, 255); border-left-width: 0.5rem",
+      "border-inline-start-color: rgb(255, 0, 255); border-inline-start-width: 0.5rem",
     );
     expect(wrapper.findAll("[data-test=parent-bagde]").length).to.eq(0);
 
@@ -170,7 +170,7 @@ describe("AVSummaryOption", () => {
     });
 
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.contain(
-      "border-left-color: rgb(255, 0, 255); border-left-width: 0.5rem;",
+      "border-inline-start-color: rgb(255, 0, 255); border-inline-start-width: 0.5rem;",
     );
     expect(wrapper.find("[data-test=summary-option]").attributes().style).to.contain(
       "border-top-color: rgb(255, 0, 255); border-top-width: 0.5rem;",
@@ -325,5 +325,18 @@ describe("AVSummaryOption", () => {
 
     expect(wrapper.findAll("[data-test=summary-cross]").length).to.eq(0);
     expect(wrapper.findAll("[data-test=option-counter]").length).to.eq(1);
+  });
+
+  it("draws the share of voice credits an option uses", async () => {
+    const bar = () => wrapper.find("[data-test=summary-option-credit-usage]");
+    await wrapper.setProps({ isQuadratic: true, totalVoiceCredits: 100 });
+
+    expect(bar().attributes("style")).to.contain("width: 25%");
+
+    await wrapper.setProps({ totalVoiceCredits: 10 });
+    expect(bar().attributes("style")).to.contain("width: 100%");
+
+    await wrapper.setProps({ totalVoiceCredits: undefined });
+    expect(bar().exists()).to.eq(false);
   });
 });

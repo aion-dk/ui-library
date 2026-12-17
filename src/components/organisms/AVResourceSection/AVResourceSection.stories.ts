@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVResourceSection } from "@/components";
 import { SUPPORTED_LOCALES, CANDIDACY_RESOURCES } from "@/constants";
 import { getCandidate } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVResourceSection> = {
   title: "Design System/Organisms/AVResourceSection",
@@ -194,4 +195,10 @@ export const LargeCard = {
     card: true,
     isStoryBook: true,
   },
+};
+
+export const Mobile = {
+  ...Default,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

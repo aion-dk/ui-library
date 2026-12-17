@@ -5,7 +5,7 @@
 }
 
 .AVOption {
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 1px rgb(var(--bs-black-rgb), 0.1);
 }
 
 .AVOption--disabled {
@@ -39,6 +39,15 @@
   width: 70px;
 }
 
+.AVOption--parent-badge {
+  padding-inline: 0.25rem 0.5rem;
+  text-align: start;
+}
+
+.AVOption--content {
+  min-width: 0;
+}
+
 .AVOption--title {
   font-size: 1.25rem;
   line-height: 1.25rem;
@@ -66,20 +75,26 @@
 
   @include media-breakpoint-up(md) {
     border-top: none;
-
-    [dir="ltr"] & {
-      border-left: 1px solid var(--bs-border-color);
-    }
-
-    [dir="rtl"] & {
-      border-right: 1px solid var(--bs-border-color);
-    }
+    border-inline-start: 1px solid var(--bs-border-color);
   }
 }
 
 .AVOption--multivote-footer {
   padding: 1.25rem;
 }
+
+// The logical version is too new for our target browsers. The LTR side is the default, so it
+// also works when the host app sets no dir.
+/* stylelint-disable property-disallowed-list */
+.AVOption--gallery-cross {
+  right: 0;
+
+  [dir="rtl"] & {
+    right: auto;
+    left: 0;
+  }
+}
+/* stylelint-enable property-disallowed-list */
 
 .AVOption--singlevote {
   align-items: flex-start;
@@ -88,13 +103,7 @@
 }
 
 .AVOption--children {
-  [dir="ltr"] & {
-    padding-left: 2.5rem;
-  }
-
-  [dir="rtl"] & {
-    padding-right: 2.5rem;
-  }
+  padding-inline-start: 2.5rem;
 }
 
 .AVOption--children .AVOption {
@@ -103,9 +112,30 @@
 
 @keyframes grow-in-highlight {
   from {
-    outline: var(--bs-gray-600) solid 0;
+    outline: var(--bs-body-color-60) solid 0;
   }
+
   to {
     outline: transparent solid 1rem;
   }
+}
+
+.AVOption--credit-usage {
+  background-color: var(--bs-ballot);
+
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-body-color);
+  }
+}
+
+// The ballot colour is near-black, so in dark mode the outline buttons use the body colour.
+[data-bs-theme="dark"] .AVOption--links-container .btn-outline-ballot {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-body-color);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--bs-body-color);
+  --bs-btn-hover-border-color: var(--bs-body-color);
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-body-color);
+  --bs-btn-active-border-color: var(--bs-body-color);
 }

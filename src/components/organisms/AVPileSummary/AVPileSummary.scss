@@ -4,22 +4,33 @@
 }
 
 .AVPileSummary--summary-header-text {
+  flex-grow: 1;
   font-weight: 500;
+  text-align: end;
 }
 
 .AVPileSummary--assign {
   &:has(header:hover) {
-    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.075);
+    box-shadow: 0 0.25rem 0.5rem rgb(var(--bs-black-rgb), 0.075);
   }
 }
 
 .AVPileSummary--assign-card {
   width: 100%;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+// !important to beat Bootstrap's .border utility.
+.AVPileSummary--assign-card-overview {
+  border-inline-end-width: 0 !important;
 }
 
 .AVPileSummary--grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  grid-gap: 1rem;
+  gap: 1rem;
+}
+
+.AVPileSummary--remaining-credits {
+  grid-column: 1 / -1;
 }

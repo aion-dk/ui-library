@@ -38,7 +38,7 @@ const props = defineProps({
     required: true,
   },
   pileIndex: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: null,
   },
   isEditing: {
@@ -68,6 +68,8 @@ const props = defineProps({
 });
 
 const showAllOptions = ref(false);
+
+const selectionNumber = computed(() => (props.pileIndex ?? 0) + 1);
 
 const blankSelected = computed(() => {
   return props.selectionPile.optionSelections.length === 0;
@@ -117,7 +119,7 @@ const optionSummaries = computed(() => {
         title: optionContent.title,
         handle: selection.reference,
         image: optionContent.image,
-        accentColor: optionContent.accentColor as `#${string}`,
+        accentColor: optionContent.accentColor,
         crosses: 1,
         parent: optionContent.parentContent,
         writeIn: selection.text,
@@ -133,6 +135,14 @@ const optionSummaries = computed(() => {
   }
 
   return summaryOptions;
+});
+
+const remainingCredits = computed(() => {
+  const { quadraticVoting, quadraticVotingVoiceCredits } = props.contest.markingType;
+  if (!quadraticVoting || !quadraticVotingVoiceCredits) return 0;
+
+  const usedCredits = optionSummaries.value.reduce((sum, option) => sum + option.crosses ** 2, 0);
+  return Math.max(quadraticVotingVoiceCredits - usedCredits, 0);
 });
 
 const getWriteInOption = (reference: string): string | undefined => {
@@ -157,7 +167,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 <template>
   <div v-if="activeState === 'summary'" class="d-grid flex-grow-1">
     <header
-      class="bg-secondary hstack gap-2 px-3 py-2 position-relative"
+      class="bg-body-alt-10 hstack gap-2 px-3 py-2 position-relative"
       data-test="pile-summary-header"
     >
       <button
@@ -166,7 +176,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         class="btn btn-link btn-sm stretched-link"
         :aria-label="
           t('js.components.AVPileSummary.aria_labels.edit_selection', {
-            ballot_selection: pileIndex + 1,
+            ballot_selection: selectionNumber,
           })
         "
         data-test="pile-summary-edit"
@@ -176,10 +186,10 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       </button>
       <template v-if="contest.markingType.maxPiles !== 1">
         <span
-          >{{ t("js.components.AVPileSummary.selection") }} {{ pileIndex + 1 }} /
+          >{{ t("js.components.AVPileSummary.selection") }} {{ selectionNumber }} /
           {{ totalPiles }}</span
         >
-        <span class="AVPileSummary--summary-header-text my-0 ms-auto">
+        <span class="AVPileSummary--summary-header-text my-0">
           {{ selectionPile.multiplier }} {{ t("js.components.AVPileSummary.ballots") }}
         </span>
       </template>
@@ -199,9 +209,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         v-for="(option, index) in orderedSummaryOptions"
         :key="index"
         :option="option"
-        :multiple-votes-allowed="
-          contest.markingType.votesAllowedPerOption && contest.markingType.votesAllowedPerOption > 1
-        "
+        :multiple-votes-allowed="(contest.markingType.votesAllowedPerOption ?? 0) > 1"
         :parents="
           option.parent ? getAllParents(option.parent, option.parent ? [option.parent] : []) : []
         "
@@ -210,12 +218,21 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         :write-in="option.writeIn"
         :counter-interface="contest.multipleVotingInterface === 'counter'"
         :is-quadratic="contest.markingType.quadraticVoting"
+        :total-voice-credits="contest.markingType.quadraticVotingVoiceCredits"
       />
       <AVSummaryOption
         v-if="blankSelected"
         :blank="blankSelected"
         :blank-accent-color="contest.blankOptionColor"
       />
+      <p
+        v-if="remainingCredits > 0"
+        class="AVPileSummary--remaining-credits text-body-70 small mb-0"
+        data-test="pile-summary-remaining-credits"
+      >
+        {{ t("js.components.AVSubmissionHelper.remaining_credits") }}
+        <strong>{{ remainingCredits }}</strong>
+      </p>
     </div>
   </div>
 
@@ -223,20 +240,20 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <div
       class="AVPileSummary--assign-card vstack border pb-0"
       :class="{
-        'border-end-0': activeState === 'overview',
+        'AVPileSummary--assign-card-overview': activeState === 'overview',
       }"
     >
       <header
-        class="hstack justify-content-between gap-2 py-2 px-3 mb-0 rounded-0 btn btn-secondary border-0 border-bottom position-relative"
+        class="hstack justify-content-between gap-2 py-2 px-3 mb-0 rounded-0 btn bg-body-alt-10 border-0 border-bottom position-relative"
         data-test="pile-summary-header"
       >
-        <div class="hstack gap-2 text-dark">
+        <div class="hstack gap-2">
           <button
             type="button"
             class="btn btn-link btn-sm stretched-link"
             :aria-label="
               t('js.components.AVPileSummary.aria_labels.edit_selection', {
-                ballot_selection: pileIndex + 1,
+                ballot_selection: selectionNumber,
               })
             "
             data-test="pile-summary-edit"
@@ -244,7 +261,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           >
             <AVIcon icon="pen-to-square"></AVIcon>
           </button>
-          <span>{{ t("js.components.AVPileSummary.ballot_selection") }} {{ pileIndex + 1 }}</span>
+          <span>{{ t("js.components.AVPileSummary.ballot_selection") }} {{ selectionNumber }}</span>
         </div>
         <span v-if="activeState === 'overview' || isEditing" data-test="pile-summary-assigned">
           {{ t("js.components.AVPileSummary.assigned") }}
@@ -252,65 +269,59 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         </span>
       </header>
 
-      <div class="bg-white p-3" data-test="pile-summary-body">
+      <div class="bg-body p-3" data-test="pile-summary-body">
         <p v-if="blankSelected" class="mb-0">
           {{ t("js.components.AVPileSummary.blank") }}
         </p>
         <p v-for="(option, index) in shownOptions" :key="index" class="mb-0">
           {{ option.rank ? `${option.rank}: ` : "" }}
-          {{
+          <bdi>{{
             getMeaningfulLabel(
               option as unknown as IterableObject,
               i18nLocale,
               t("js.components.AVOption.aria_labels.option"),
             )
-          }}
+          }}</bdi>
           <span v-if="!!getWriteInOption(option.reference)">
             -
-            <span class="text-muted badge text-bg-secondary">
+            <span class="badge bg-body-alt-10 text-body-70">
               <AVIcon icon="signature" />
               {{ t("js.components.AVSummaryOption.write_in") }}
             </span>
-            {{ getWriteInOption(option.reference) }}
+            <bdi>{{ getWriteInOption(option.reference) }}</bdi>
           </span>
         </p>
-        <p
+        <button
           v-if="remainingOptions > 0"
-          role="button"
-          class="mb-0 text-dark"
+          type="button"
+          class="btn btn-link d-block p-0 text-reset"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = true"
         >
-          <u>
-            <em>
-              {{ t("js.components.AVPileSummary.and_n_more", { n: remainingOptions }) }}
-            </em>
-          </u>
-        </p>
-        <p
+          <em>{{ t("js.components.AVPileSummary.and_n_more", { n: remainingOptions }) }}</em>
+        </button>
+        <button
           v-if="showAllOptions"
-          role="button"
-          class="mb-0 text-dark"
+          type="button"
+          class="btn btn-link d-block p-0 text-reset"
           data-test="pile-summary-more"
           @click.stop.prevent="showAllOptions = false"
         >
-          <u
-            ><em>{{ t("js.components.AVPileSummary.show_less") }}</em></u
-          >
-        </p>
+          <em>{{ t("js.components.AVPileSummary.show_less") }}</em>
+        </button>
       </div>
     </div>
 
-    <div
+    <button
       v-if="activeState === 'overview'"
+      type="button"
       class="hstack btn btn-theme-danger-outline rounded-0"
-      role="button"
       :aria-label="t('js.components.AVPileSummary.aria_labels.delete_selection')"
       data-test="pile-summary-delete"
       @click.stop.prevent="emits('deleteSelection')"
     >
       <AVIcon icon="trash-can" />
-    </div>
+    </button>
   </div>
 </template>
 

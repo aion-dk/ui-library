@@ -1,19 +1,30 @@
 .AVCollapser {
   cursor: pointer;
   transition: all 300ms ease-in-out;
-  box-shadow: 0 0 0 0.125rem rgb(82 88 93 / 0%);
+  box-shadow: 0 0 0 0.125rem transparent;
 
   &:hover {
-    box-shadow: 0 0 0 0.125rem rgb(82 88 93 / 50%);
+    box-shadow: 0 0 0 0.125rem var(--bs-body-color-40);
   }
 }
 
 .AVCollapser-collapse-btn {
-  background-color: var(--bs-light);
+  background-color: var(--bs-tertiary-bg);
 }
 
 .AVCollapser-collapse-btn:hover {
-  background-color: var(--bs-gray-200);
+  background-color: var(--bs-body-color-10);
+}
+
+.AVCollapser--selected-badge {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- navy badge kept in light mode; dark mode overrides it below */
+  background-color: var(--bs-dark);
+
+  // Same light navy tint as the dark-mode links ($link-color-dark).
+  [data-bs-theme="dark"] & {
+    background-color: var(--bs-link-color);
+    color: var(--bs-body-bg);
+  }
 }
 
 .AVCollapser--expander-icon {

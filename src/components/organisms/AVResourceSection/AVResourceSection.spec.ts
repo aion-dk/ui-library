@@ -90,14 +90,14 @@ describe("AVResourceSection", () => {
       "Jutland Zealandshow less",
     );
 
-    await wrapper.find("[data-test=heading-group] a").trigger("click");
+    await wrapper.find("[data-test=heading-group] button").trigger("click");
 
     expect(wrapper.find("[data-test=heading-group]").text()).to.contain("Jutland Zealandshow less");
     expect(wrapper.find("[data-test=heading-group]").text()).to.not.contain(
       "Jutland & 1 moreshow all",
     );
 
-    await wrapper.find("[data-test=heading-group] a").trigger("click");
+    await wrapper.find("[data-test=heading-group] button").trigger("click");
 
     expect(wrapper.find("[data-test=heading-group]").text()).to.not.contain(
       "Jutland Zealandshow less",

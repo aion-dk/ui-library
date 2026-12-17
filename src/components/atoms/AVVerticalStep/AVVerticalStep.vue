@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from "vue";
-import type { PropType, Theme } from "@/types";
+import type { PropType, Theme, IconName } from "@/types";
 import { useLocalization } from "@/composables/useLocalization";
 
 const props = defineProps({
@@ -60,6 +60,11 @@ const acronym = computed(() => {
 const verticalStepItem = ref<HTMLDivElement | null>(null);
 
 const currentStepHeight = ref<number>(0);
+
+// Font Awesome has an icon for each digit, which IconName can't express for a number.
+const stepIcon = computed((): IconName =>
+  props.status === "done" ? "check" : (`${props.stepNumber}` as IconName),
+);
 
 const currentDistance = computed(() => Math.ceil((currentStepHeight.value - 32) / 2));
 
@@ -165,11 +170,7 @@ watch(i18nLocale, () => {
 
         <!-- Step -->
         <div v-else class="AVVerticalStep--bullet-wrapper">
-          <AVIcon
-            :icon="status === 'done' ? 'check' : `${stepNumber}`"
-            class="AVVerticalStep--icon"
-            data-test="step-icon"
-          />
+          <AVIcon :icon="stepIcon" class="AVVerticalStep--icon" data-test="step-icon" />
         </div>
       </div>
 

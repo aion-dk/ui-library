@@ -1,6 +1,6 @@
 # Electa UI — architecture and the reasoning behind it
 
-This is the "why" companion to [CLAUDE.md](../CLAUDE.md) (rules) and
+This is the "why" companion to [AGENTS.md](../AGENTS.md) (rules) and
 [.github/copilot-instructions.md](../.github/copilot-instructions.md) (style). Read this
 before changing the build, styling, i18n, or release machinery — most of what looks odd
 here is deliberate, and most of it broke something once before reaching its current shape.

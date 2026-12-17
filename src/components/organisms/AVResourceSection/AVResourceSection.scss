@@ -17,6 +17,19 @@
   margin-bottom: 0;
 }
 
+// Lets long text wrap instead of pushing the section wider than its container.
+.AVResourceSection--content {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+// Next to the text, the image may shrink to two thirds of its 350px, but no further.
+.AVResourceSection--image-container {
+  @include media-breakpoint-up(sm) {
+    min-width: 233px;
+  }
+}
+
 .AVResourceSection--image {
   width: 100%;
 
@@ -31,4 +44,8 @@
 
 .AVResourceSection--party-leader-badge {
   width: fit-content;
+}
+
+.AVResourceSection--check-icon {
+  margin-inline-start: 0.25rem;
 }

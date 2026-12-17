@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Scaffold a new AV component in electa-ui — all co-located files, the 7 wiring touchpoints, and verification. Use when adding any component to src/components.
+description: Scaffold a new AV component in electa-ui — all co-located files, the wiring touchpoints, and verification. Use when adding any component to src/components.
 ---
 
 # New component procedure
@@ -40,11 +40,11 @@ import { useLocalization } from "@/composables/useLocalization";
 const props = defineProps({
   someProp: {
     type: String as PropType<SomeUnion>,
-    default: "value",           // runtime object form; NEVER withDefaults / defineProps<T>()
+    default: "value", // runtime object form; NEVER withDefaults / defineProps<T>()
   },
   locale: {
     type: String as PropType<SupportedLocale>,
-    default: null,              // only for translated components
+    default: null, // only for translated components
   },
 });
 
@@ -72,14 +72,19 @@ Untranslated components omit the composable, the `locale` prop, and the messages
 
 Template/style rules: Bootstrap utilities for layout; class names `AVFoo--modifier`;
 `data-test="kebab-case"` on anything a test will touch; `var(--bs-*)` tokens, never color
-literals (typo'd prefixes compile silently — see CLAUDE.md styling rules); RTL via logical
-properties (`ms-*`, `margin-inline-start`), never `left/right`; do NOT `@import` any
-bootstrap scss inside this scoped file.
+literals (typo'd prefixes compile silently — see AGENTS.md styling rules); neutrals with the
+body-opacity utilities (`text-body-70`, `bg-body-alt-10`), never `text-muted` or
+`bg-secondary`; RTL with `gap-*` or logical properties in the SCSS
+(`margin-inline-start`), never `ms-*`/`pe-*`/`text-start` or `left/right` (AGENTS.md
+styling rule 7); a real `<button>` for anything clickable; do NOT `@import` any
+bootstrap scss inside this scoped file. Lint fails on all of these except the `@import`.
 
 ### `AVFoo.messages.ts` (translated components)
 
-All 20 locales, alphabetical: ar ca cy da de en es fi fr is it ja ko nl pl pt ro ru sv zh.
-snake_case keys; `_html` suffix if the string carries markup.
+Every locale in `SUPPORTED_LOCALES`, alphabetical, each translated (never empty or English).
+snake_case keys; `_html` suffix if the string carries markup. `src/i18n/messages.spec.ts`
+fails on a missing locale, a key that differs from `en`, an empty value, or a file not
+registered in `LocalMessages.ts`.
 
 ```ts
 import type { DefineLocaleMessage } from "@/types";
@@ -141,8 +146,21 @@ export const Default = {
 ```
 
 Every story runs in CI as a real Chromium render with **axe checks failing on violation**
-(`a11y.test: "error"`). Design for WCAG AA; if a rule genuinely can't apply, disable it
-per-story with a justification comment (pattern in `AVIcon.stories.ts`).
+(`a11y.test: "error"`), in light and in dark mode. Design for WCAG AA; if a rule genuinely
+can't apply, disable it per-story with a justification comment (pattern in
+`AVIcon.stories.ts`).
+
+If the component renders a list or lays out buttons, also add:
+
+- `Mobile`: `globals: { viewport: { value: "mobile375" } }`;
+- for lists, `ManyItems` and `LongText`, built from the `many` / `long_text` factory
+  arguments (`getContest(["many"])`, `getOption(["selectable", "long_text"])`);
+- a voting-type story for each type it renders differently (ranked, quadratic, write-in,
+  children, multiple votes, gallery).
+
+Give the `Mobile`, `ManyItems` and `LongText` stories `play: expectNoOverflow`,
+imported from `.storybook/checks.ts` with a relative path. It fails when content is wider
+than its box.
 
 ### `AVFoo.spec.ts`
 
@@ -177,19 +195,16 @@ justified exclusion in `vitest.config.ts`.
 
 ## 2. Wire it up (the part everyone forgets)
 
-| # | File | What |
-|---|------|------|
-| 1 | `src/components/index.ts` | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
-| 2 | `src/index.ts` — import list | add `AVFoo` under the right section comment |
-| 3 | `src/index.ts` — `install()` | `app.component("AVFoo", AVFoo);` |
-| 4 | `src/index.ts` — named exports | add `AVFoo` to the final `export { ... }` block |
-| 5 | `src/i18n/LocalMessages.ts` | translated only: import messages + add to the `components` object |
-| 6 | `src/types/components.ts` | only if `.types.ts` exists: re-export in the right section |
-| 7 | `src/constants/components.ts` | only if new option arrays: `as const` array under `// AVFoo` |
-| 8 | `.storybook/preview.ts` | only if other components' stories render AVFoo as a child |
+| #   | File                          | What                                                                                                    |
+| --- | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 1   | `src/components/index.ts`     | `export { default as AVFoo } from "@/components/<level>/AVFoo";` in the matching `// ATOMS/...` section |
+| 2   | `src/i18n/LocalMessages.ts`   | translated only: import messages + add to the `components` object                                       |
+| 3   | `src/types/components.ts`     | only if `.types.ts` exists: re-export in the right section (makes it public)                            |
+| 4   | `src/constants/components.ts` | only if new option arrays: `as const` array under `// AVFoo`                                            |
+| 5   | `.storybook/preview.ts`       | only if other components' stories render AVFoo as a child                                               |
 
-Spots 2–4 are all in `src/index.ts`; missing any one leaves the component working in some
-consumers and broken in others.
+`src/index.ts` registers, exports and types everything `src/components/index.ts` exports,
+so there is nothing to add there.
 
 ## 3. Verify
 
@@ -198,5 +213,5 @@ yarn lint && yarn test-coverage && yarn build && yarn test-storybook
 ```
 
 Then eyeball it: `yarn storybook` → check the story in `en` and `ar` (RTL) via the locale
-toolbar, light and dark backgrounds. Optionally exercise it in `yarn dev` via
+toolbar (or the RTL toggle), light and dark backgrounds. CI doesn't check RTL layout. Optionally exercise it in `yarn dev` via
 `src/App.vue`'s PLAYGROUND region — but never commit `App.vue`.

@@ -13,7 +13,8 @@ type OptionArg =
   | "candidacy"
   | "gallery"
   | "gallery_parents"
-  | "write_in";
+  | "write_in"
+  | "long_text";
 
 type ContestArg =
   | "description"
@@ -32,7 +33,6 @@ type ContestArg =
   | "default_options"
   | "complete_options"
   | "many_options"
-  | "huge"
   | "gallery"
   | "gallery_parents"
   | "gallery_short"
@@ -40,10 +40,12 @@ type ContestArg =
   | "write_in"
   | "belgian_rules"
   | "quadratic_voting"
-  | "counter";
+  | "counter"
+  | "many"
+  | "long_text";
 
 type SelectionPileArg =
-  "single" | "multi" | "weighted" | "blank" | "many" | "children" | "multivote";
+  "single" | "multi" | "weighted" | "blank" | "many" | "children" | "multivote" | "quadratic";
 
 type ContestSelectionArg = "half" | "complete";
 

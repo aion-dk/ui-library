@@ -11,6 +11,15 @@ const parameters = {
       dark: { name: "Dark", value: "#2A3034" },
     },
   },
+  viewport: {
+    options: {
+      mobile375: {
+        name: "Mobile 375",
+        styles: { width: "375px", height: "667px" },
+        type: "mobile",
+      },
+    },
+  },
   controls: {
     matchers: {
       color: /(background|color)$/i,
@@ -19,19 +28,18 @@ const parameters = {
   },
   // See https://github.com/dequelabs/axe-core/blob/develop/doc/API.md#options-parameter
   a11y: {
-    context: "body",
+    // A rule entry with a `selector` doesn't exclude that selector: it limits the rule to it, so
+    // with `enabled: false` the rule is off everywhere. Exclude elements here instead.
+    context: {
+      include: ["body"],
+      // Vue devtools' floating button, not ours.
+      exclude: [".panel-entry-btn"],
+    },
     config: {
       rules: [
         {
-          // Don't show accesibility warnings regarding VUE devtools.
-          id: "aria-prohibited-attr",
-          selector: ".panel-entry-btn",
-          enabled: false,
-        },
-        {
-          // Don't show accesibility warnings on Playwright messups.
+          // Isolated components are never inside a page landmark, so this would flag every story.
           id: "region",
-          selector: "#storybook-root",
           enabled: false,
         },
         {
@@ -42,12 +50,6 @@ const parameters = {
         {
           // These will always be Youtube/Vimeo embedded videos that we cannot change/fix, so we also don't care about accessibility inside them.
           id: "frame-tested",
-          enabled: false,
-        },
-        {
-          // Storybook doesn't know the actual background color when "dark mode" is enabled, as the table has a transparent background. This is why it incorrectly tags the contrast ratio as low.
-          id: "color-contrast",
-          selector: "[data-test=candidate-ranked-result]",
           enabled: false,
         },
       ],

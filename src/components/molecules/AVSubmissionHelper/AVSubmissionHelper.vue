@@ -29,7 +29,7 @@ const props = defineProps({
     default: false,
   },
   voiceCredits: {
-    type: Object as PropType<VoiceCredits>,
+    type: Object as PropType<VoiceCredits | null>,
     default: null,
   },
   locale: {
@@ -78,7 +78,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <button
       v-if="displayScrollToBottom"
       type="button"
-      class="btn bg-gray-300 rounded-0 border-0 w-100"
+      class="btn bg-body-alt-10 rounded-0 border-0 w-100"
       data-test="scroll-bottom"
       @click="scrollToBottom"
     >
@@ -88,8 +88,8 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <div
       class="p-3"
       :class="{
-        'bg-gray-700': !errors.length,
-        'text-white': !errors.length,
+        'bg-body-alt-80': !errors.length,
+        'text-body-alt': !errors.length,
         'bg-theme-danger': errors.length > 0,
       }"
       data-test="submission-helper"
@@ -99,7 +99,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         v-if="voiceCredits"
         class="AVSubmissionHelper--quadratic"
         :class="{
-          'text-white': !errors.length,
+          'text-body-alt': !errors.length,
         }"
         data-test="submission-helper-quadratic"
       >

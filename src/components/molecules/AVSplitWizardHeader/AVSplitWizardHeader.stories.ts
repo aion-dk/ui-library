@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVSplitWizardHeader } from "@/components";
 import { SPLIT_HELPER_STATE, SUPPORTED_LOCALES } from "@/constants";
 import { getSelectionPile } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVSplitWizardHeader> = {
   title: "Design System/Molecules/AVSplitWizardHeader",
@@ -99,4 +100,10 @@ export const Overview = {
     totalWeight: 10,
     isEditing: false,
   },
+};
+
+export const Mobile = {
+  ...Overview,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

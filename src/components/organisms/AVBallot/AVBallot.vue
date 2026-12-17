@@ -279,7 +279,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <!-- WEIGHT -->
     <div
       v-if="!contest.disregardVoterWeight && weight"
-      class="hstack justify-content-end py-1 text-gray-700 small"
+      class="hstack justify-content-end py-1 text-body-80 small"
       data-test="ballot-voter-weight"
     >
       <span>{{ t("js.components.AVBallot.your_vote_weight", { weight }) }}</span>
@@ -310,7 +310,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
       <AVBlankOption
         v-if="contest.markingType.blankSubmission === 'active_choice'"
-        :checked="selectionPile.explicitBlank"
+        :checked="selectionPile.explicitBlank ?? false"
         :error="!isBelgianBallot && errors.some((err) => err.message.includes('blank'))"
         :disabled="disabled"
         :invalid="!isValid"
@@ -350,7 +350,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       </template>
       <AVBlankOption
         v-if="contest.markingType.blankSubmission === 'active_choice'"
-        :checked="selectionPile.explicitBlank"
+        :checked="selectionPile.explicitBlank ?? false"
         :error="!isBelgianBallot && errors.some((err) => err.message.includes('blank'))"
         :disabled="disabled"
         :invalid="!isValid"

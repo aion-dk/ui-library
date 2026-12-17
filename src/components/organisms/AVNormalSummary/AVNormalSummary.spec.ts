@@ -265,13 +265,13 @@ describe("AVNormalSummary", () => {
   });
 
   it("can switch language", async () => {
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes:  8");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes: 8");
 
     await wrapper.setProps({
       locale: "cy",
     });
 
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Pleidleisiau gwag:  8");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Pleidleisiau gwag: 8");
   });
 
   describe("when voteCounts don't include excludedCount", async () => {

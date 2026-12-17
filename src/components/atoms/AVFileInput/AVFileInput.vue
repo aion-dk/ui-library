@@ -160,6 +160,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
 <template>
   <div class="w-100 h-100 vstack">
+    <!-- eslint-disable-next-line vuejs-accessibility/no-static-element-interactions -- drag-and-drop only; the file input it labels handles keyboard and click -->
     <label
       :for="id"
       class="AVFileInput--dropzone-container rounded vstack justify-content-center align-items-center"
@@ -221,12 +222,13 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       <div
         v-for="file in files"
         :key="file.name"
-        class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2 ps-3 pe-1"
+        class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2"
         :class="{ error: error }"
       >
         <div class="AVFileInput--header hstack align-items-center gap-2">
           <img
             v-if="showPreview"
+            alt=""
             class="AVFileInput--preview-img rounded-1"
             :src="generateURL(file)"
           />
@@ -264,7 +266,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 
         <div
           v-else
-          class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2 ps-3 pe-1"
+          class="AVFileInput--preview-card rounded border hstack justify-content-between align-content-center py-2"
         >
           <div class="AVFileInput--header hstack align-items-center gap-2">
             <AVIcon icon="file" class="text-body-70" data-test="file-preview-icon" />

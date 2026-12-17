@@ -1,9 +1,11 @@
 .AVOptionCounter--base {
+  --av-ballot-mark: var(--bs-ballot);
+
   height: 1.875rem;
   width: 1.875rem;
   border-width: 0.125rem;
   border-style: solid;
-  border-color: var(--bs-gray-600);
+  border-color: var(--bs-body-color-60);
   display: grid;
   place-content: center;
   font-family: Arial, monospace;
@@ -12,17 +14,22 @@
   line-height: 1.625rem;
   user-select: none;
   font-variant-numeric: tabular-nums;
-  color: var(--bs-ballot);
+  color: var(--av-ballot-mark);
+
+  [data-bs-theme="dark"] & {
+    --av-ballot-mark: var(--bs-body-color);
+  }
 
   &.AVOptionCounter--checked {
-    background-color: var(--bs-ballot);
-    border-color: var(--bs-ballot);
-    color: white;
+    background-color: var(--av-ballot-mark);
+    border-color: var(--av-ballot-mark);
+    color: var(--bs-body-bg);
   }
 
   &.AVOptionCounter--error {
     background-color: var(--av-theme-danger-background);
-    color: white;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- white text on the danger fill, which does not change with the colour mode */
+    color: var(--bs-white);
   }
 }
 
@@ -36,24 +43,24 @@
 }
 
 .AVOptionCounter--add {
-  color: white;
-  border-color: var(--bs-ballot);
-  background-color: var(--bs-ballot);
+  color: var(--bs-body-bg);
+  border-color: var(--av-ballot-mark);
+  background-color: var(--av-ballot-mark);
 
   &:disabled {
-    background-color: var(--bs-gray-500);
-    border-color: var(--bs-gray-500);
+    background-color: var(--bs-body-color-30);
+    border-color: var(--bs-body-color-30);
   }
 }
 
 .AVOptionCounter--subtract {
-  border-color: var(--bs-gray-600);
-  background-color: white;
-  color: var(--bs-gray-600);
+  border-color: var(--bs-body-color-60);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color-60);
 
   &:disabled {
-    background-color: var(--bs-gray-100);
-    border-color: var(--bs-gray-400);
-    color: var(--bs-gray-400);
+    background-color: var(--bs-tertiary-bg);
+    border-color: var(--bs-body-color-20);
+    color: var(--bs-body-color-20);
   }
 }

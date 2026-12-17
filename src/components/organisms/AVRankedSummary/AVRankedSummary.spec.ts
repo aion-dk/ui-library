@@ -127,11 +127,11 @@ describe("AVRankedSummary", () => {
     expect(wrapper.find("[data-test=table]").text()).to.contain("Example option 1011");
     expect(wrapper.find("[data-test=table]").text()).to.contain("Example option 4001");
 
-    expect(wrapper.find("[data-test=seats]").text()).to.contain("Seats:  1");
-    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Distribution number:  5");
-    expect(wrapper.find("[data-test=elected]").text()).to.contain("Elected:  Example option 2");
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes:  8");
-    expect(wrapper.find("[data-test=blank_votes]").text()).to.contain("Blank votes:  10");
+    expect(wrapper.find("[data-test=seats]").text()).to.contain("Seats: 1");
+    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Distribution number: 5");
+    expect(wrapper.find("[data-test=elected]").text()).to.contain("Elected: Example option 2");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes: 8");
+    expect(wrapper.find("[data-test=blank_votes]").text()).to.contain("Blank votes: 10");
   });
 
   it("renders in correct order", async () => {
@@ -528,15 +528,15 @@ describe("AVRankedSummary", () => {
     expect(wrapper.find("[data-test=table]").text()).to.contain("Opción de ejemplo 2");
     expect(wrapper.find("[data-test=table]").text()).to.contain("Opción de ejemplo 1");
 
-    expect(wrapper.find("[data-test=seats]").text()).to.contain("Escaños:  1");
+    expect(wrapper.find("[data-test=seats]").text()).to.contain("Escaños: 1");
     expect(wrapper.find("[data-test=distribution_n]").text()).to.contain(
-      "Número de distribución:  5",
+      "Número de distribución: 5",
     );
     expect(wrapper.find("[data-test=tied]").text()).to.contain(
-      "Empatado:  Opción de ejemplo 2, Opción de ejemplo 3",
+      "Empatado: Opción de ejemplo 2, Opción de ejemplo 3",
     );
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Votos nulos:  8");
-    expect(wrapper.find("[data-test=blank_votes]").text()).to.contain("Votos en blanco:  10");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Votos nulos: 8");
+    expect(wrapper.find("[data-test=blank_votes]").text()).to.contain("Votos en blanco: 10");
   });
 
   it("prioritizes elected color", async () => {

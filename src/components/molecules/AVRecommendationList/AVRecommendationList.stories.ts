@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { RECOMMENDATION_PUBLIC_TYPES, SUPPORTED_LOCALES, CANDIDACY_RESOURCES } from "@/constants";
 import { AVRecommendationList } from "@/components";
 import { getRecommendationsList } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVRecommendationList> = {
   title: "Design System/Molecules/AVRecommendationList",
@@ -122,4 +123,21 @@ export const Private = {
     recommendationsPublic: "private",
     recommendations: getRecommendationsList(),
   },
+};
+
+export const ManyItems = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    recommendationsPublic: "public",
+    summaryRecommenders: 4,
+    recommendations: getRecommendationsList(50),
+  },
+};
+
+export const Mobile = {
+  ...PublicCollapsible,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

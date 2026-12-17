@@ -13,7 +13,7 @@ describe("AVResultSummaryItem", () => {
   });
 
   it("renders properly", async () => {
-    expect(wrapper.text()).to.eq("Some number:  50");
+    expect(wrapper.text()).to.eq("Some number: 50");
     expect(wrapper.html()).to.contain('class="m-0 text-body-80"');
     expect(wrapper.html()).to.contain('data-test="test-ref"');
   });
@@ -25,7 +25,7 @@ describe("AVResultSummaryItem", () => {
       reference: "test-ref2",
     });
 
-    expect(wrapper.text()).to.eq("Other stuff:  Text instead");
+    expect(wrapper.text()).to.eq("Other stuff: Text instead");
     expect(wrapper.html()).to.contain('class="m-0 text-body-80"');
     expect(wrapper.html()).to.contain('data-test="test-ref2"');
   });

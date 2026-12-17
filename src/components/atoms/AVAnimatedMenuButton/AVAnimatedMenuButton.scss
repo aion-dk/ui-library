@@ -10,8 +10,8 @@
   background-color: transparent;
 
   &:hover {
-    background-color: white;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+    background-color: var(--bs-body-bg);
+    box-shadow: 0 0 6px rgb(var(--bs-black-rgb), 0.1);
   }
 }
 
@@ -19,7 +19,7 @@
   background-color: transparent;
 
   &:hover .AVAnimatedMenuButton--icon-dark > * {
-    background-color: var(--bs-gray-500);
+    background-color: rgb(var(--bs-white-rgb), 0.7);
   }
 }
 
@@ -36,8 +36,6 @@
   height: 0.25rem;
   border-radius: 0.5rem;
   margin: 0.5rem auto;
-  -webkit-transition: all 300ms ease-in-out;
-  -o-transition: all 300ms ease-in-out;
   transition: all 300ms ease-in-out;
 }
 
@@ -46,6 +44,7 @@
 }
 
 .AVAnimatedMenuButton--icon-dark > * {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- legacy theme="dark" always sits on a dark surface; remove with AB#31421 */
   background-color: var(--bs-white);
 }
 
@@ -56,9 +55,6 @@
 // CROSS
 .AVAnimatedMenuButton--icon.AVAnimatedMenuButton--cross-opened
   .AVAnimatedMenuButton--line:nth-child(1) {
-  -webkit-transform: translateY(0.75rem) rotate(45deg);
-  -ms-transform: translateY(0.75rem) rotate(45deg);
-  -o-transform: translateY(0.75rem) rotate(45deg);
   transform: translateY(0.75rem) rotate(45deg);
 }
 
@@ -69,33 +65,21 @@
 
 .AVAnimatedMenuButton--icon.AVAnimatedMenuButton--cross-opened
   .AVAnimatedMenuButton--line:nth-child(3) {
-  -webkit-transform: translateY(-0.75rem) rotate(-45deg);
-  -ms-transform: translateY(-0.75rem) rotate(-45deg);
-  -o-transform: translateY(-0.75rem) rotate(-45deg);
   transform: translateY(-0.75rem) rotate(-45deg);
 }
 
 // ARROW DOWN
 .AVAnimatedMenuButton--icon.AVAnimatedMenuButton--arrow-down-opened
   .AVAnimatedMenuButton--line:nth-child(1) {
-  -webkit-transform: translateY(1.25rem) translateX(-0.5rem) rotate(45deg) scaleX(70%);
-  -ms-transform: translateY(1.25rem) translateX(-0.5rem) rotate(45deg) scaleX(70%);
-  -o-transform: translateY(1.25rem) translateX(-0.5rem) rotate(45deg) scaleX(70%);
   transform: translateY(1.25rem) translateX(-0.5rem) rotate(45deg) scaleX(70%);
 }
 
 .AVAnimatedMenuButton--icon.AVAnimatedMenuButton--arrow-down-opened
   .AVAnimatedMenuButton--line:nth-child(2) {
-  -webkit-transform: rotate(90deg);
-  -ms-transform: rotate(90deg);
-  -o-transform: rotate(90deg);
   transform: rotate(90deg);
 }
 
 .AVAnimatedMenuButton--icon.AVAnimatedMenuButton--arrow-down-opened
   .AVAnimatedMenuButton--line:nth-child(3) {
-  -webkit-transform: translateY(-0.25rem) translateX(0.5rem) rotate(-45deg) scaleX(70%);
-  -ms-transform: translateY(-0.25rem) translateX(0.5rem) rotate(-45deg) scaleX(70%);
-  -o-transform: translateY(-0.25rem) translateX(0.5rem) rotate(-45deg) scaleX(70%);
   transform: translateY(-0.25rem) translateX(0.5rem) rotate(-45deg) scaleX(70%);
 }

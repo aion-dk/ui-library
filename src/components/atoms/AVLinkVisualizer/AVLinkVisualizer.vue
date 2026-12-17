@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { PropType, Url, AVLinkVisualizerKey, AVLinkVisualizerType } from "@/types";
+import type { PropType, Url, AVLinkVisualizerKey, AVLinkVisualizerType, IconName } from "@/types";
 
 const props = defineProps({
   link: {
@@ -14,21 +14,22 @@ const props = defineProps({
 });
 
 const regexps: AVLinkVisualizerType = {
-  github: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?github\.com\//gm),
-  instagram: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?instagram\.com\//gm),
-  linkedin: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?linkedin\.com\/(in|profile|pub)\//gm),
-  twitter: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?(twitter\.|x\.)com\//gm),
-  envelope: new RegExp(/mailto:([^]*)/gm),
-  facebook: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?facebook.com\//gm),
-  vimeo: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?vimeo\.com\//gm),
-  youtube: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?((?:youtube(-nocookie)?\.com|youtu.be))\//gm),
-  tiktok: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?tiktok\.com\//gm),
+  github: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?github\.com\//m),
+  instagram: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?instagram\.com\//m),
+  linkedin: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?linkedin\.com\/(in|profile|pub)\//m),
+  twitter: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?(twitter\.|x\.)com\//m),
+  envelope: new RegExp(/mailto:([^]*)/m),
+  facebook: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?facebook.com\//m),
+  vimeo: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?vimeo\.com\//m),
+  youtube: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?((?:youtube(-nocookie)?\.com|youtu.be))\//m),
+  tiktok: new RegExp(/^(http(s)?:\/\/)?([A-Za-z]+\.)?tiktok\.com\//m),
 };
 
-const icon = computed(() => {
-  let tempIcon = "link";
+const icon = computed((): IconName => {
+  let tempIcon: IconName = "link";
   Object.keys(regexps).map((key) => {
-    if (regexps[key as AVLinkVisualizerKey].test(props.link.attributes.url)) tempIcon = key;
+    if (regexps[key as AVLinkVisualizerKey].test(props.link.attributes.url))
+      tempIcon = key as AVLinkVisualizerKey;
   });
   return tempIcon;
 });

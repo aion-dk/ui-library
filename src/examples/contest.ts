@@ -1,5 +1,5 @@
 import type { LocalString, ContestContent, OptionContent, ContestArg } from "@/types";
-import { getOptions, getOption } from "@/examples/option";
+import { getOptions, getOption, withLongText } from "@/examples/option";
 
 const description: LocalString = {
   ar: "<p>هذا وصف...</p>",
@@ -38,6 +38,16 @@ const question: LocalString = {
 };
 
 const getContestOptions = (args: ContestArg[]): OptionContent[] => {
+  const options = getBaseOptions(args);
+  if (!args.includes("long_text")) return options;
+  return options.map((option) => ({
+    ...option,
+    title: withLongText(option.title),
+    children: option.children?.map((child) => ({ ...child, title: withLongText(child.title) })),
+  }));
+};
+
+const getBaseOptions = (args: ContestArg[]): OptionContent[] => {
   if (args.includes("gallery_short")) return getOptions(["gallery"], 2);
   if (args.includes("gallery_parents")) return getOptions(["gallery_parents"], 2);
   if (args.includes("gallery")) return getOptions(["gallery"], 9);
@@ -48,7 +58,7 @@ const getContestOptions = (args: ContestArg[]): OptionContent[] => {
   else if (args.includes("complete_options"))
     return getOptions(["selectable", "description", "image"], 3);
   else if (args.includes("many_options")) return getOptions(["selectable"], 8);
-  else if (args.includes("huge")) return getOptions(["selectable"], 20);
+  else if (args.includes("many")) return getOptions(["selectable"], 100);
   else return getOptions(["selectable"], 3);
 };
 
@@ -69,25 +79,27 @@ const getMaxMarks = (args: ContestArg[]) => {
 };
 
 const getContest = (args: ContestArg[]): ContestContent => {
+  const title: LocalString = {
+    ar: "مثال الاقتراع",
+    ca: "Exemple de papereta",
+    da: "Eksempel valgseddel",
+    de: "Beispielwahlzettel",
+    en: "Example ballot",
+    es: "Boleta de ejemplo",
+    fi: "Esimerkkiäänestys",
+    fr: "Exemple de bulletin de vote",
+    is: "Dæmi um atkvæðagreiðslu",
+    nl: "Voorbeeld stembiljet",
+    pl: "Przykładowa karta do głosowania",
+    pt: "Cédula de exemplo",
+    ro: "Exemplu de vot",
+    ru: "Пример бюллетеня",
+    sv: "Exempel omröstning",
+  };
+
   return {
     reference: "exampleContest",
-    title: {
-      ar: "مثال الاقتراع",
-      ca: "Exemple de papereta",
-      da: "Eksempel valgseddel",
-      de: "Beispielwahlzettel",
-      en: "Example ballot",
-      es: "Boleta de ejemplo",
-      fi: "Esimerkkiäänestys",
-      fr: "Exemple de bulletin de vote",
-      is: "Dæmi um atkvæðagreiðslu",
-      nl: "Voorbeeld stembiljet",
-      pl: "Przykładowa karta do głosowania",
-      pt: "Cédula de exemplo",
-      ro: "Exemplu de vot",
-      ru: "Пример бюллетеня",
-      sv: "Exempel omröstning",
-    },
+    title: args.includes("long_text") ? withLongText(title) : title,
     description: args.includes("description") ? description : {},
     question: args.includes("question") ? question : {},
     collapsable: args.includes("collapsable"),
@@ -113,7 +125,7 @@ const getContest = (args: ContestArg[]): ContestContent => {
     },
     resultType: { name: "regular" },
     options: getContestOptions(args),
-    displayScrollToBottomBtn: args.includes("huge"),
+    displayScrollToBottomBtn: args.includes("many"),
     customRulesets: args.includes("belgian_rules") ? ["belgian_ballot_rules"] : undefined,
     multipleVotingInterface:
       args.includes("quadratic_voting") || args.includes("counter") ? "counter" : "crosses",

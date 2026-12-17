@@ -201,4 +201,31 @@ describe("AVPileSummary", () => {
       "Usuń ten wybór",
     );
   });
+
+  it("shows the voice credits a quadratic summary leaves unused", async () => {
+    const quadratic = mount(AVPileSummary, {
+      props: {
+        selectionPile: getSelectionPile(["quadratic", "weighted"]),
+        contest: getContest(["multiple_votes_lg", "counter", "quadratic_voting"]),
+        activeState: "summary",
+        pileIndex: 0,
+        totalPiles: 1,
+        locale: "en",
+      },
+      global: {
+        components: { AVSummaryOption },
+        provide: { i18n: localI18n },
+        stubs: { AVIcon: { template: "<span />" }, AVOptionCounter: { template: "<span />" } },
+      },
+    });
+    const remaining = () => quadratic.find("[data-test=pile-summary-remaining-credits]");
+
+    expect(remaining().text()).to.contain("30");
+
+    const allCredits = Array.from({ length: 10 }, () => ({ reference: "exampleOption1" }));
+    await quadratic.setProps({
+      selectionPile: { ...getSelectionPile(["weighted"]), optionSelections: allCredits },
+    });
+    expect(remaining().exists()).to.eq(false);
+  });
 });

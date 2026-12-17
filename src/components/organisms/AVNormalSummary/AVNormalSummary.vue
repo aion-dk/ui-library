@@ -79,6 +79,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
                 :src="item.imageUrl"
                 style="object-fit: cover; max-height: 35px; max-width: 35px"
                 class="AVResultOption--image ratio ratio-1x1"
+                alt=""
                 aria-hidden="true"
                 data-test="result-image"
               />
@@ -101,7 +102,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
             </small>
           </div>
 
-          <div class="ms-4 vstack gap-2">
+          <div class="AVNormalSummary--children vstack gap-2">
             <AVResultOption
               v-for="child in item.children"
               :key="`result_for_${item.reference}_${child.reference}`"

@@ -1,6 +1,7 @@
 import type { Meta } from "@/types";
 import { AVCalculateResultContent } from "@/components";
 import { CALCULATE_RESULT_ROLE, CALCULATE_RESULT_STATUS, SUPPORTED_LOCALES } from "@/constants";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVCalculateResultContent> = {
   title: "Design System/Organisms/AVCalculateResultContent",
@@ -115,4 +116,10 @@ export const Completed = {
     decryptions: [20, 20],
     elapsed: "00:05:41",
   },
+};
+
+export const Mobile = {
+  ...Mixer,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
 };

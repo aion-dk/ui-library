@@ -4,7 +4,7 @@ import { useLocalization } from "@/composables/useLocalization";
 
 const props = defineProps({
   activeSelectionPileIndex: {
-    type: Number,
+    type: Number as PropType<number | null>,
     default: 0,
   },
   activeState: {
@@ -38,7 +38,7 @@ const { t } = useLocalization(() => props.locale);
       {{
         isEditing
           ? t("js.components.AVSplitWizardHeader.ballot.editing", {
-              n: activeSelectionPileIndex + 1,
+              n: (activeSelectionPileIndex ?? 0) + 1,
             })
           : t("js.components.AVSplitWizardHeader.ballot.adding", { n: selectionPiles.length + 1 })
       }}
@@ -48,10 +48,10 @@ const { t } = useLocalization(() => props.locale);
       {{
         isEditing
           ? t("js.components.AVSplitWizardHeader.assign.header_edit_mode", {
-              n: (isEditing ? activeSelectionPileIndex : selectionPiles.length) + 1,
+              n: (isEditing ? (activeSelectionPileIndex ?? 0) : selectionPiles.length) + 1,
             })
           : t("js.components.AVSplitWizardHeader.assign.header", {
-              n: (isEditing ? activeSelectionPileIndex : selectionPiles.length) + 1,
+              n: (isEditing ? (activeSelectionPileIndex ?? 0) : selectionPiles.length) + 1,
             })
       }}
     </p>

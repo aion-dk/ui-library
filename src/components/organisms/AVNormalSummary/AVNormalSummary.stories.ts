@@ -1,7 +1,8 @@
-import type { Meta, NormalResultListGroup, OptionContent } from "@/types";
+import type { Meta, NormalResultListGroup, OptionArg, OptionContent } from "@/types";
 import { AVNormalSummary } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
-import { getOption, getVoteCounts } from "@/examples";
+import { getOption, getOptions, getVoteCounts } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVNormalSummary> = {
   title: "Design System/Organisms/AVNormalSummary",
@@ -459,3 +460,41 @@ function toGroup(
     ),
   };
 }
+
+const getResults = (args: OptionArg[], quantity: number) =>
+  getOptions(args, quantity).map((option, index) => ({
+    reference: option.reference,
+    title: option.title,
+    imageUrl: option.image || null,
+    count: (quantity - index) * 3,
+    elected: index === 0,
+    tied: false,
+  }));
+
+export const ManyItems = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    sortedResult: getResults(["selectable", "image"], 50),
+    totalCount: 3825,
+    voteCounts: getVoteCounts(),
+  },
+};
+
+export const LongText = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    sortedResult: getResults(["selectable", "image", "long_text"], 3),
+    totalCount: 18,
+    voteCounts: getVoteCounts(),
+  },
+};
+
+export const Mobile = {
+  ...OptionsWithImage,
+  play: expectNoOverflow,
+  globals: { viewport: { value: "mobile375" } },
+};

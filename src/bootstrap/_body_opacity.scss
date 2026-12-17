@@ -4,8 +4,9 @@
   @for $i from 1 through 9 {
     $step: $i * 10;
     $opacity: math.div($i, 10);
-    --bs-body-color-#{$step}: rgba(var(--bs-body-color-rgb), #{$opacity});
-    --bs-body-color-alt-#{$step}: rgba(var(--bs-body-color-alt-rgb), #{$opacity});
+
+    --bs-body-color-#{$step}: rgb(var(--bs-body-color-rgb), #{$opacity});
+    --bs-body-color-alt-#{$step}: rgb(var(--bs-body-color-alt-rgb), #{$opacity});
   }
 }
 

@@ -111,9 +111,14 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
 </script>
 
 <template>
-  <div class="table-responsive">
+  <div
+    class="table-responsive"
+    tabindex="0"
+    role="region"
+    :aria-label="t('js.components.AVDhondtSummary.table_label')"
+  >
     <table class="table border" id="dhondt_summary_table" data-test="table">
-      <thead class="bg-body-80 border-bottom">
+      <thead class="bg-body-alt-10 border-bottom">
         <tr>
           <th>{{ t("js.components.AVDhondtSummary.header.party") }}</th>
 
@@ -187,14 +192,14 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
     <AVResultSummaryItem
       v-if="sortedData.blank"
       :title="t('js.components.AVDhondtSummary.summary.blank')"
-      :value="sortedData.blank.count"
+      :value="sortedData.blank.count ?? ''"
       reference="blank_votes"
     />
 
     <AVResultSummaryItem
       v-if="Number.isFinite(voteCounts.excludedCount)"
       :title="t('js.components.AVDhondtSummary.summary.null_votes')"
-      :value="voteCounts.excludedCount"
+      :value="voteCounts.excludedCount ?? ''"
       reference="null_votes"
     />
 

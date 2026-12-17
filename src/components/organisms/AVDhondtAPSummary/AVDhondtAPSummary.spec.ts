@@ -115,12 +115,12 @@ describe("AVDhondtAPSummary", () => {
     expect(wrapper.find("[data-test=table]").text()).to.contain("Blank vote0");
     expect(wrapper.find("[data-test=table]").text()).to.contain("Total count10");
 
-    expect(wrapper.find("[data-test=seats]").text()).to.contain("Seats:  2");
-    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Distribution number:  5");
+    expect(wrapper.find("[data-test=seats]").text()).to.contain("Seats: 2");
+    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Distribution number: 5");
     expect(wrapper.find("[data-test=elected]").text()).to.contain(
-      "Elected:  Child option 2.2, Child option 1.1",
+      "Elected: Child option 2.2, Child option 1.1",
     );
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes:  8");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Null votes: 8");
   });
 
   it("renders in correct order", async () => {
@@ -289,7 +289,7 @@ describe("AVDhondtAPSummary", () => {
       "Child option 2.1Example option 246.00Child option 1.2Example option 134.00Child option 1.1Example option 123.00Child option 2.2Example option 222.00Example option 26Example option 14Blank vote0Total count10",
     );
     expect(wrapper.find("[data-test=summary]").text()).to.contain(
-      "Seats:  1Distribution number:  4Elected:  Child option 2.1Null votes:  8",
+      "Seats: 1Distribution number: 4Elected: Child option 2.1Null votes: 8",
     );
     expect(wrapper.find("[data-test=table]").text()).to.not.contain(
       "Seats: 2Distribution number: 5Elected: Child option 2.1, Child option 1.2",
@@ -438,11 +438,11 @@ describe("AVDhondtAPSummary", () => {
     expect(wrapper.find("[data-test=table]").text()).to.contain(
       "Barnakostur 2.2Dæmi um valmöguleika 245.00Barnakostur 1.1Dæmi um valmöguleika 145.00Barnakostur 1.2Dæmi um valmöguleika 123.00Barnakostur 2.1Dæmi um valmöguleika 222.00Dæmi um valmöguleika 26Dæmi um valmöguleika 15Blank vote0Heildarfjöldi999",
     );
-    expect(wrapper.find("[data-test=seats]").text()).to.contain("Sæti:  1");
-    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Dreifingarnúmer:  4");
-    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Núll atkvæði:  8");
+    expect(wrapper.find("[data-test=seats]").text()).to.contain("Sæti: 1");
+    expect(wrapper.find("[data-test=distribution_n]").text()).to.contain("Dreifingarnúmer: 4");
+    expect(wrapper.find("[data-test=null_votes]").text()).to.contain("Núll atkvæði: 8");
     expect(wrapper.find("[data-test=tied]").text()).to.contain(
-      "Jafnt:  Barnakostur 2.2, Barnakostur 1.1",
+      "Jafnt: Barnakostur 2.2, Barnakostur 1.1",
     );
   });
 

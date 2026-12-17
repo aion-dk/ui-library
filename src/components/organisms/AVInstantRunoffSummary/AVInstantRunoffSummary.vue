@@ -8,6 +8,7 @@ import type {
   OptionResult,
 } from "@/types";
 
+import { useId } from "vue";
 import { getMeaningfulLabel } from "@/helpers/meaningfulLabel";
 import { useLocalization } from "@/composables/useLocalization";
 
@@ -63,22 +64,28 @@ const isEliminatedOrElected = (reference: string, roundIndex: number): boolean =
   isElected(reference, roundIndex) || isEliminated(reference, roundIndex);
 
 const { locale: i18nLocale, t } = useLocalization(() => props.locale);
+const titleId = useId();
 </script>
 
 <template>
   <div class="AVInstantRunoffSummary vstack">
-    <h5 class="AVInstantRunoffSummary--title text-body" data-test="seat-title">
+    <h5 :id="titleId" class="AVInstantRunoffSummary--title text-body" data-test="seat-title">
       {{ t("js.components.AVInstantRunoffSummary.seat_n", { n: seatNumber }) }}
     </h5>
 
     <div class="AVInstantRunoffSummary--container">
-      <div class="AVInstantRunoffSummary--table-container table-responsive">
+      <div
+        class="AVInstantRunoffSummary--table-container table-responsive"
+        tabindex="0"
+        role="region"
+        :aria-labelledby="titleId"
+      >
         <table
           class="AVInstantRunoffSummary--table table border"
           id="ranked_summary_table"
           data-test="table"
         >
-          <thead class="AVInstantRunoffSummary--heading bg-body-80 border-bottom">
+          <thead class="AVInstantRunoffSummary--heading bg-body-alt-10 border-bottom">
             <tr>
               <th>
                 {{ t("js.components.AVInstantRunoffSummary.header.candidate") }}
@@ -177,7 +184,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
         <AVResultSummaryItem
           v-if="Number.isFinite(voteCounts.excludedCount)"
           :title="t('js.components.AVInstantRunoffSummary.summary.null_votes')"
-          :value="voteCounts.excludedCount"
+          :value="voteCounts.excludedCount ?? ''"
           reference="null_votes"
         />
 

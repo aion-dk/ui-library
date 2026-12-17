@@ -9,13 +9,13 @@ interface AVSummaryOptionObject {
   crosses: number;
   rank?: number;
   parent?: OptionContent;
-  accentColor?: `#${string}`;
+  accentColor?: string;
   writeIn?: string | undefined | null;
 }
 
 interface AVSummaryOptionParent {
   title: LocalString;
-  accentColor?: `#${string}`;
+  accentColor?: string;
 }
 
 export type { AVSummaryOptionObject, AVSummaryOptionParent };

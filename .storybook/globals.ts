@@ -2,10 +2,6 @@ import { GlobalTypes } from "storybook/internal/types";
 
 const globals: GlobalTypes = {
   backgrounds: { value: "Light" },
-  rtlDirection: {
-    autoLocales: ["ar"],
-    reload: true,
-  },
   locale: {
     name: "locale",
     description: "Internationalization locale",

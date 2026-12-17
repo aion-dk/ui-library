@@ -17,7 +17,10 @@ defineProps({
 
 <template>
   <p class="m-0 text-body-80" :data-test="reference">
-    <strong> {{ title }}: </strong>
-    {{ value }}
+    <strong
+      ><bdi>{{ title }}</bdi
+      >:
+    </strong>
+    <bdi>{{ value }}</bdi>
   </p>
 </template>

@@ -284,7 +284,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           @view-candidate="viewCandidate"
         />
 
-        <div id="ballot-action-buttons" class="mt-3 row">
+        <div id="ballot-action-buttons" class="mt-3 row g-0">
           <div class="col-12 col-sm-6 order-2 order-sm-1 d-flex justify-content-sm-start">
             <button
               v-if="selectionPiles.length > 0"
@@ -312,7 +312,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
       </div>
 
       <div v-else-if="activeState === 'assign'">
-        <div class="card bg-gray-300 p-3 mb-2 text-break">
+        <div class="card bg-body-alt-10 p-3 mb-2 text-break">
           <h4 class="h5 mb-3 mt-1" data-test="split-helper-contest-question">
             {{ t("js.components.AVSplitHelper.assign.split_question") }}
           </h4>
@@ -340,7 +340,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           <input
             :id="`${contest.reference}-ballot-selector`"
             v-model="activePile.multiplier"
-            class="AVSplitHelper--assign-input form-control py-3 px-4 w-100 text-dark rounded-0"
+            class="AVSplitHelper--assign-input form-control py-3 px-4 w-100 rounded-0"
             type="number"
             :max="maxAssignable"
             data-test="split-helper-assign-input"
@@ -354,7 +354,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           "
         />
 
-        <div class="mt-3 row gap-3 gap-sm-0">
+        <div class="mt-3 row g-0 gap-3 gap-sm-0">
           <div class="col-12 col-sm-6 order-2 order-sm-1 d-flex justify-content-sm-start">
             <button
               type="button"
@@ -390,7 +390,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           <AVIcon icon="circle-check" />
           {{ t("js.components.AVSplitHelper.overview.all_ballots_assigned") }}
         </div>
-        <div v-else class="vstack border bg-secondary text-center p-3 mb-3">
+        <div v-else class="vstack border bg-body-alt-10 text-center p-3 mb-3">
           <p class="h5 mb-3">
             <strong>{{ unusedWeight }}</strong>
             {{ t("js.components.AVSplitHelper.overview.ballots_left") }}
@@ -398,7 +398,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           <button
             type="button"
             key="newSelection"
-            class="AVSplitHelper--overview-new-ballot-btn btn bg-white border rounded-0 p-3"
+            class="AVSplitHelper--overview-new-ballot-btn btn bg-body border rounded-0 p-3"
             :disabled="unusedWeight === 0"
             data-test="split-helper-new-selection"
             @click="newSplit"
@@ -408,6 +408,7 @@ const { locale: i18nLocale, t } = useLocalization(() => props.locale);
           </button>
         </div>
 
+        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -- a bigger target for the mouse; the pile's edit button inside is the keyboard control, and its click bubbles up here -->
         <article
           v-for="(pile, index) in selectionPiles"
           :key="`preview-${index}`"

@@ -147,6 +147,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
       <div
         v-if="summary && image"
         :class="{
+          'AVResourceSection--image-container': !card,
           'px-3': card,
           'pt-3': card,
         }"
@@ -172,6 +173,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
       </div>
 
       <div
+        class="AVResourceSection--content"
         :class="{
           vstack: summary,
           'w-100': !summary && !card,
@@ -189,7 +191,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             h5: card,
             'mb-0': card && !subtitle,
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
           }"
           data-test="heading-title"
         >
@@ -204,7 +206,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             h6: card,
             'mb-0': card,
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
           }"
           data-test="heading-subtitle"
         >
@@ -217,7 +219,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
           class="gap-2"
           :class="{
             'AVResourceSection--header-text': !card && !forceLightTheme,
-            'text-gray-800': card || forceLightTheme,
+            'text-body': card || forceLightTheme,
             'd-flex flex-column flex-md-row': groups?.surplus && !groupsOpened,
             vstack: groups?.surplus && groupsOpened,
             'mb-3': groups?.remaining.length,
@@ -243,12 +245,13 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             </h6>
           </template>
 
-          <a
+          <button
             v-if="groups?.remaining.length"
-            class="small w-fit cursor-pointer"
+            type="button"
+            class="btn btn-link p-0 small w-fit"
             :class="{
               'AVResourceSection--header-text': !forceLightTheme,
-              'text-gray-800': forceLightTheme,
+              'text-body': forceLightTheme,
             }"
             style="font-size: 14px"
             @click="toggleGroups"
@@ -258,7 +261,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                 ? t("js.components.AVResourceSection.show_less")
                 : t("js.components.AVResourceSection.show_all")
             }}
-          </a>
+          </button>
         </div>
 
         <!-- Party leader tag (when is party profile) -->
@@ -280,7 +283,7 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
             v-else
             :class="{
               'AVResourceSection--header-text': !forceLightTheme,
-              'text-gray-800': forceLightTheme,
+              'text-body': forceLightTheme,
             }"
           >
             <AVIcon icon="certificate" />
@@ -318,7 +321,8 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                 <AVIcon
                   v-if="item.item_type === 'check_box'"
                   :icon="item.form_content ? 'square-check' : 'square-xmark'"
-                  :class="item.form_content ? 'text-success ms-1' : 'text-danger ms-1'"
+                  :class="item.form_content ? 'text-success' : 'text-danger'"
+                  class="AVResourceSection--check-icon"
                   :aria-label="
                     item.form_content
                       ? t('js.components.AVResourceSection.true')
@@ -332,13 +336,20 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
 
               <template v-if="item.item_type === 'link_list' && itemHasContent(item)">
                 <div class="hstack gap-1 flex-wrap" data-test="resource-link-list">
-                  <span v-if="summary">{{
-                    `${getMeaningfulLabel(item as unknown as IterableObject, i18nLocale, `${t("js.components.AVResourceSection.human")} ${item.item_type}`)}:`
-                  }}</span>
+                  <span v-if="summary"
+                    ><bdi>{{
+                      getMeaningfulLabel(
+                        item as unknown as IterableObject,
+                        i18nLocale,
+                        `${t("js.components.AVResourceSection.human")} ${item.item_type}`,
+                      )
+                    }}</bdi
+                    >:</span
+                  >
                   <AVLinkVisualizer
                     v-for="link in item.form_content"
                     :key="(link as Url).attributes.name"
-                    :link="link"
+                    :link="link as Url"
                     :large="!summary"
                   />
                 </div>
@@ -357,7 +368,8 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                 }}</span>
                 <AVIcon
                   :icon="item.form_content ? 'square-check' : 'square-xmark'"
-                  :class="item.form_content ? 'text-success ms-1' : 'text-danger ms-1'"
+                  :class="item.form_content ? 'text-success' : 'text-danger'"
+                  class="AVResourceSection--check-icon"
                   :aria-label="
                     item.form_content
                       ? t('js.components.AVResourceSection.true')
@@ -370,10 +382,17 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                 v-else-if="item.item_type === 'select' && itemHasContent(item)"
                 data-test="resource-selection"
               >
-                <span v-if="summary">{{
-                  `${getMeaningfulLabel(item as unknown as IterableObject, i18nLocale, `${t("js.components.AVResourceSection.human")} ${item.item_type}`)}:`
-                }}</span>
-                {{ (item.form_content as LocalString)[i18nLocale] }}
+                <span v-if="summary"
+                  ><bdi>{{
+                    getMeaningfulLabel(
+                      item as unknown as IterableObject,
+                      i18nLocale,
+                      `${t("js.components.AVResourceSection.human")} ${item.item_type}`,
+                    )
+                  }}</bdi
+                  >:</span
+                >
+                <bdi>{{ (item.form_content as LocalString)[i18nLocale] }}</bdi>
               </div>
 
               <div
@@ -385,13 +404,15 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
                   class="bg-black text-white text-center p-4"
                   style="width: 100%; height: 100%; min-height: 400px"
                 >
+                  <!-- eslint-disable vue/no-bare-strings-in-template, @intlify/vue-i18n/no-raw-text -- Storybook only, never shown to voters -->
                   Video not available in Storybook.
+                  <!-- eslint-enable vue/no-bare-strings-in-template, @intlify/vue-i18n/no-raw-text -->
                 </div>
                 <iframe
                   v-else
                   style="width: 100%; height: 100%; min-height: 400px"
                   :src="item.form_content.toString()"
-                  :aria-label="t('js.components.AVResourceSection.video')"
+                  :title="t('js.components.AVResourceSection.video')"
                 ></iframe>
               </div>
 
@@ -409,24 +430,25 @@ const { locale: i18nLocale, t, d } = useLocalization(() => props.locale);
               <template
                 v-else-if="item.item_type !== 'rich_text_area' && item.item_type !== 'check_box'"
               >
-                <p
-                  class="AVResourceSection--regular-content"
-                  :class="{ 'text-truncate': summary }"
-                  data-test="resource-regular-content"
-                >
-                  <span v-if="summary">{{
-                    `${getMeaningfulLabel(item as unknown as IterableObject, i18nLocale, `${t("js.components.AVResourceSection.human")} ${item.item_type}`)}: `
-                  }}</span>
-                  <template v-if="item.item_type === 'date' || item.item_type === 'date_time'">{{
+                <p class="AVResourceSection--regular-content" data-test="resource-regular-content">
+                  <span v-if="summary"
+                    ><bdi>{{
+                      getMeaningfulLabel(
+                        item as unknown as IterableObject,
+                        i18nLocale,
+                        `${t("js.components.AVResourceSection.human")} ${item.item_type}`,
+                      )
+                    }}</bdi
+                    >:
+                  </span>
+                  <bdi v-if="item.item_type === 'date' || item.item_type === 'date_time'">{{
                     d(item.form_content as string, item.item_type === "date" ? null : "long")
-                  }}</template>
-                  <template v-else>
-                    {{
-                      item.localised
-                        ? (item.form_content as LocalString)[i18nLocale]
-                        : item.form_content
-                    }}
-                  </template>
+                  }}</bdi>
+                  <bdi v-else>{{
+                    item.localised
+                      ? (item.form_content as LocalString)[i18nLocale]
+                      : item.form_content
+                  }}</bdi>
                 </p>
               </template>
             </div>

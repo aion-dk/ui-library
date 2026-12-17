@@ -2,6 +2,7 @@ import type { Meta } from "@/types";
 import { AVSummaryOption } from "@/components";
 import { SUPPORTED_LOCALES } from "@/constants";
 import { getOption } from "@/examples";
+import { expectNoOverflow } from "../../../../.storybook/checks";
 
 const meta: Meta<typeof AVSummaryOption> = {
   title: "Design System/Molecules/AVSummaryOption",
@@ -28,6 +29,9 @@ const meta: Meta<typeof AVSummaryOption> = {
     },
     isQuadratic: {
       control: { type: "boolean" },
+    },
+    totalVoiceCredits: {
+      control: { type: "number", min: 1, step: 1 },
     },
     locale: {
       control: { type: "select" },
@@ -211,14 +215,16 @@ export const QuadraticVoting = {
     multipleVotesAllowed: true,
     counterInterface: true,
     isQuadratic: true,
+    totalVoiceCredits: 100,
   },
 };
 
 export const GalleryMode = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -237,9 +243,10 @@ export const GalleryMode = {
 
 export const GalleryModeWithDescription = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -259,9 +266,10 @@ export const GalleryModeWithDescription = {
 
 export const GalleryModeWithImageAndDescription = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -281,9 +289,10 @@ export const GalleryModeWithImageAndDescription = {
 
 export const GalleryModeWithoutImage = {
   render: Template,
+  play: expectNoOverflow,
 
   globals: {
-    viewport: { value: "mobile1" },
+    viewport: { value: "mobile375" },
   },
   args: {
     option: {
@@ -296,5 +305,22 @@ export const GalleryModeWithoutImage = {
     multipleVotesAllowed: false,
     galleryMode: true,
     parents: [{ title: { en: "Parent 1" }, accentColor: "#FF00FF" }],
+  },
+};
+
+export const LongText = {
+  render: Template,
+  play: expectNoOverflow,
+
+  args: {
+    option: {
+      title: getOption(["long_text"], 1).title,
+      handle: getOption([], 1).reference,
+      crosses: 1,
+      rank: null,
+    },
+    blank: false,
+    multipleVotesAllowed: false,
+    writeIn: "A write-in answer that is also far longer than anything a card was designed to hold",
   },
 };
